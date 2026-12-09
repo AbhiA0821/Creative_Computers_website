@@ -1,0 +1,304 @@
+import React, { Component, Suspense, useEffect, useRef, useState } from 'react';
+import { m } from 'framer-motion';
+import { ArrowRight, ChevronDown, Sparkles } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { AiChipBadge } from '@/components/AiChipBadge';
+import { MagneticButton } from '@/components/MagneticButton';
+import {
+  useCanRender3D,
+  useIsDesktop,
+  useIsTouchDevice,
+  useReducedMotion,
+} from '@/hooks/useReducedMotion';
+import { FOUNDED_YEAR, getYearsOfExperience, siteConfig } from '@/config/siteConfig';
+import { COURSES } from '@/data/courses';
+import { MOTION_DURATION, MOTION_EASE, SplitTextReveal } from '@/motion';
+
+const HeroScene3D = React.lazy(() => import('@/components/HeroScene3D'));
+
+const FLOATING_CHIPS = [
+  { label: 'CAD', pos: 'top-2.5 left-2.5 sm:top-4 sm:left-4', delay: '0s' },
+  { label: 'CAM', pos: 'top-2.5 right-2.5 sm:top-4 sm:right-4', delay: '1.3s' },
+  { label: 'CNC', pos: 'bottom-2.5 left-2.5 sm:bottom-4 sm:left-4', delay: '2.6s' },
+  { label: 'AI', pos: 'bottom-2.5 right-2.5 sm:bottom-4 sm:right-4', delay: '3.9s' },
+];
+
+class HeroSceneErrorBoundary extends Component<
+  { children: React.ReactNode; onError: () => void },
+  { hasError: boolean }
+> {
+  state = { hasError: false };
+
+  static getDerivedStateFromError(): { hasError: boolean } {
+    return { hasError: true };
+  }
+
+  componentDidCatch() {
+    this.props.onError();
+  }
+
+  render() {
+    if (this.state.hasError) return null;
+    return this.props.children;
+  }
+}
+
+export const HeroSection: React.FC = () => {
+  const canRender3D = useCanRender3D();
+  const isDesktop = useIsDesktop();
+  const isTouch = useIsTouchDevice();
+  const reducedMotion = useReducedMotion();
+  const [parallax, setParallax] = useState({ x: 0, y: 0 });
+  const [sceneReady, setSceneReady] = useState(false);
+  const [sceneFailed, setSceneFailed] = useState(false);
+  const [isHeroInView, setIsHeroInView] = useState(true);
+  const [isTabHidden, setIsTabHidden] = useState(() =>
+    typeof document !== 'undefined' ? document.hidden : false
+  );
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const years = getYearsOfExperience();
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]) {
+          setIsHeroInView(entries[0].isIntersecting);
+        }
+      },
+      { threshold: 0.01 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const onVisibilityChange = () => {
+      setIsTabHidden(document.hidden);
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', onVisibilityChange);
+  }, []);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (reducedMotion || isTouch) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 16;
+    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 16;
+    setParallax({ x: nx, y: ny });
+  };
+
+  const scrollToCourses = () => {
+    const el = document.getElementById('courses');
+    if (el) el.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+  };
+
+  const show3DScene = canRender3D && !sceneFailed;
+  const is3DPaused = !isHeroInView || isTabHidden;
+
+  return (
+    <section
+      ref={sectionRef}
+      onMouseMove={handleMouseMove}
+      className="relative min-h-[92vh] pt-28 pb-20 sm:pb-24 flex items-center overflow-hidden hero-gradient-bg text-white"
+    >
+      {/* Subtle 3.5% film-grain noise overlay (desktop only via CSS) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 film-grain" />
+
+      {/* Reduced orbs on mobile; full 3-orb ambient glow on desktop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-20 -left-20 w-56 h-56 md:w-[440px] md:h-[440px] md:-top-28 md:-left-24 rounded-full bg-[#29B6FF]/20 md:bg-[#29B6FF]/25 blur-2xl md:blur-[130px] animate-orb-slow"
+      />
+      <div
+        aria-hidden="true"
+        className="hidden md:block pointer-events-none absolute top-1/3 right-1/4 w-[460px] h-[460px] rounded-full bg-[#0B5FB5]/35 blur-[150px] animate-orb-reverse"
+      />
+      <div
+        aria-hidden="true"
+        className="hidden md:block pointer-events-none absolute bottom-10 left-1/4 w-[280px] h-[280px] rounded-full bg-[#D8403C]/15 blur-[120px]"
+      />
+
+      <div className="max-w-container mx-auto px-4 sm:px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
+        {/* Left Column — Choreographed < 1.4s sequence */}
+        <div className="lg:col-span-6 space-y-6">
+          <m.div
+            initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: MOTION_DURATION.micro, delay: 0.04, ease: MOTION_EASE }}
+          >
+            <AiChipBadge label={`Since ${FOUNDED_YEAR} • ${years}+ Years of Experience`} />
+          </m.div>
+
+          <div>
+            <h1 className="font-heading font-extrabold text-white max-w-[18ch]">
+              <SplitTextReveal
+                text="Now Learn with"
+                delay={0.12}
+                wordStagger={0.05}
+                duration={0.45}
+                immediate
+                className="block"
+              />
+              <SplitTextReveal
+                text="Advanced AI Technology"
+                delay={0.28}
+                wordStagger={0.05}
+                duration={0.48}
+                immediate
+                className="block gradient-text-hero"
+              />
+            </h1>
+
+            <m.p
+              initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: MOTION_DURATION.micro, delay: 0.46, ease: MOTION_EASE }}
+              className="mt-4 text-lg sm:text-xl font-semibold text-[#29B6FF]"
+            >
+              {siteConfig.brand.primaryTagline}
+            </m.p>
+          </div>
+
+          <m.p
+            initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: MOTION_DURATION.micro, delay: 0.56, ease: MOTION_EASE }}
+            className="text-base text-[#DCE6F7] leading-relaxed max-w-[62ch]"
+          >
+            <strong className="text-white font-semibold">Unlock Your Power by Learning</strong> —
+            Global Technology for Innovative Engineers in Ichalkaranji. Master in CAD, CAM, CAE,
+            CNC/VMC/HMC programming, CAD-Architecture & Civil, CAD-Interior, SketchUp with V-Ray, and AI-assisted smart manufacturing.
+          </m.p>
+
+          <m.div
+            initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: MOTION_DURATION.micro, delay: 0.66, ease: MOTION_EASE }}
+            className="flex flex-wrap items-center gap-4 pt-1"
+          >
+            <MagneticButton
+              type="button"
+              onClick={scrollToCourses}
+              className="inline-flex items-center gap-2.5 px-6 py-3.5 btn-primary-red text-sm sm:text-base font-semibold"
+            >
+              <span>Explore Courses</span>
+              <ChevronDown className="w-4 h-4" />
+            </MagneticButton>
+
+            <Link
+              to="/enquiry"
+              className="inline-flex items-center gap-2.5 px-6 py-3.5 btn-secondary-cyan text-sm sm:text-base font-semibold press-feedback"
+            >
+              <span>Enquire Now</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </m.div>
+
+          <m.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: MOTION_DURATION.micro, delay: 0.78, ease: MOTION_EASE }}
+            className="pt-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-[#B8C4DB]"
+          >
+            <span className="inline-flex items-center gap-1.5 text-[#DCE6F7]">
+              <Sparkles className="w-3.5 h-3.5 text-[#29B6FF]" />
+              {COURSES.length} Industry-Focused Tracks
+            </span>
+            <span>• Mahasatta Chowk, Ichalkaranji</span>
+            <span>• Hands-On CNC / VMC Lab</span>
+          </m.div>
+        </div>
+
+        {/* Right Column — 3D Gear / Monitor Showcase with Radial Spotlight + Floating Glass Chips */}
+        <m.div
+          initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: MOTION_DURATION.reveal, delay: 0.24, ease: MOTION_EASE }}
+          className="lg:col-span-6 relative"
+        >
+          {/* Radial spotlight behind 3D gear / monitor (desktop only blur) */}
+          <div
+            aria-hidden="true"
+            className="hidden md:block pointer-events-none absolute -inset-6 rounded-full bg-[radial-gradient(circle,rgba(41,182,255,0.28)_0%,rgba(11,95,181,0.12)_45%,transparent_72%)] blur-2xl"
+          />
+
+          <div
+            style={{
+              transform:
+                reducedMotion || isTouch
+                  ? undefined
+                  : `translate3d(${parallax.x * 0.45}px, ${parallax.y * 0.45}px, 0)`,
+              transition: 'transform 0.25s ease-out',
+            }}
+            className="relative rounded-[20px] glass-card-dark overflow-hidden aspect-[16/9] sm:aspect-[16/11] flex items-center justify-center border border-white/15 shadow-[0_24px_60px_rgba(6,18,48,0.65)]"
+          >
+            {/* Static WebP hero placeholder (stays visible until 3D initializes or on fallback) */}
+            <picture
+              className={`w-full h-full block transition-opacity duration-500 ${
+                show3DScene && sceneReady ? 'opacity-0 pointer-events-none' : 'opacity-100'
+              }`}
+            >
+              <source media="(min-width: 768px)" srcSet="/assets/site/banner-blueprint-monitor.webp" />
+              <img
+                src="/assets/site/hero-monitor-mobile.webp"
+                alt="Creative Computers — Now Learn with Advanced AI Technology"
+                width={720}
+                height={370}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                className="w-full h-full object-cover"
+              />
+            </picture>
+
+            {show3DScene && (
+              <HeroSceneErrorBoundary onError={() => setSceneFailed(true)}>
+                <Suspense fallback={null}>
+                  <div
+                    className={`absolute inset-0 w-full h-full transition-opacity duration-500 ${
+                      sceneReady ? 'opacity-100' : 'opacity-0 pointer-events-none'
+                    }`}
+                  >
+                    <HeroScene3D
+                      isMobile={!isDesktop}
+                      isTouch={isTouch}
+                      reducedMotion={reducedMotion}
+                      isPaused={is3DPaused}
+                      onReady={() => setSceneReady(true)}
+                      onError={() => setSceneFailed(true)}
+                    />
+                  </div>
+                </Suspense>
+              </HeroSceneErrorBoundary>
+            )}
+
+            {/* Floating glass chips with slow drift */}
+            {FLOATING_CHIPS.map((chip) => (
+              <div
+                key={chip.label}
+                style={{ animationDelay: chip.delay }}
+                className={`pointer-events-none z-20 absolute ${chip.pos} animate-drift px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl bg-[#061230]/80 backdrop-blur-md border border-white/15 text-[11px] sm:text-xs font-semibold text-[#DCE6F7] shadow-lg`}
+              >
+                {chip.label}
+              </div>
+            ))}
+          </div>
+        </m.div>
+      </div>
+
+      {/* Scroll-Down Indicator */}
+      <button
+        type="button"
+        onClick={scrollToCourses}
+        aria-label="Scroll down to explore stats and courses"
+        className="hidden md:flex flex-col items-center gap-1.5 absolute bottom-5 left-1/2 -translate-x-1/2 text-xs font-medium text-[#B8C4DB] hover:text-[#29B6FF] transition-colors z-10"
+      >
+        <span>Scroll to explore</span>
+        <ChevronDown className="w-4 h-4 animate-bounce text-[#29B6FF]" />
+      </button>
+    </section>
+  );
+};

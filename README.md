@@ -74,3 +74,61 @@
   Replace the clearly marked placeholders in [`src/data/statsAndTestimonials.ts`](src/data/statsAndTestimonials.ts).
 - **"Ask Creative AI" FAQ Knowledge Base:**  
   Update responses in [`src/data/aiKnowledgeBase.ts`](src/data/aiKnowledgeBase.ts) or point `VITE_AI_API_ENDPOINT` to a real LLM backend.
+
+---
+
+## Receiving enquiries
+
+Enquiries submitted from [`/enquiry`](src/pages/EnquiryPage.tsx) run in parallel via [`src/services/enquiry.ts`](src/services/enquiry.ts) across all configured online channels (Google Form + EmailJS), with a direct **Send via WhatsApp** option.
+
+### 1. Google Form setup (`VITE_GOOGLE_FORM_URL` + `VITE_GF_*`)
+1. Open [Google Forms](https://forms.google.com) and create an enquiry form with fields for **Name**, **Phone**, **Email**, **Course** (dropdown matching the 13 options in `GOOGLE_FORM_COURSE_OPTIONS` in [`src/config/siteConfig.ts`](src/config/siteConfig.ts)), **Qualification**, and **Message**.
+2. Link the form to a Google Sheet from the **Responses** tab if you want responses logged automatically into a spreadsheet.
+3. Click the three-dots menu (**⋮**) > **Get pre-filled link**, enter dummy values in each field, click **Get link**, and inspect the URL query parameters (`entry.<digits>`) for each field.
+4. Change the form URL ending from `/viewform` to `/formResponse` for `VITE_GOOGLE_FORM_URL`, and put the six `entry.<digits>` field IDs into `.env`:
+   - `VITE_GOOGLE_FORM_URL=https://docs.google.com/forms/d/e/YOUR_FORM_ID/formResponse`
+   - `VITE_GF_NAME=entry.000000`
+   - `VITE_GF_PHONE=entry.000000`
+   - `VITE_GF_EMAIL=entry.000000`
+   - `VITE_GF_COURSE=entry.000000`
+   - `VITE_GF_QUALIFICATION=entry.000000`
+   - `VITE_GF_MESSAGE=entry.000000`
+
+### 2. EmailJS setup (`VITE_EMAILJS_*`)
+1. Create a free account at [EmailJS](https://www.emailjs.com/) and add an Email Service (Gmail, Outlook, etc.). Copy the **Service ID** to `VITE_EMAILJS_SERVICE_ID`.
+2. Create an **Email Template** for owner notifications:
+   - Set **Reply To** to `{{reply_to}}` (the visitor's email so you can reply directly).
+   - Include all enquiry fields in the template body:
+     `{{name}}`, `{{phone}}`, `{{email}}`, `{{course}}`, `{{qualification}}`, `{{message}}`, `{{timestamp}}`.
+   - Copy the **Template ID** to `VITE_EMAILJS_TEMPLATE_ID`.
+3. Copy your **Public Key** from EmailJS **Account > General** into `VITE_EMAILJS_PUBLIC_KEY`.
+4. *(Optional)* Create a second template for visitor auto-reply (using `{{to_email}}`, `{{name}}`, `{{course}}`) and set `VITE_EMAILJS_AUTOREPLY_TEMPLATE_ID`.
+
+### 3. Adding variables in Vercel or Netlify
+Because `.env` is excluded by `.gitignore` and never uploaded to Git:
+- **Vercel:** Project **Settings > Environment Variables** — add `VITE_GOOGLE_FORM_URL`, `VITE_GF_NAME`, `VITE_GF_PHONE`, `VITE_GF_EMAIL`, `VITE_GF_COURSE`, `VITE_GF_QUALIFICATION`, `VITE_GF_MESSAGE` (and optionally `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, `VITE_EMAILJS_PUBLIC_KEY`, `VITE_EMAILJS_AUTOREPLY_TEMPLATE_ID`), then redeploy.
+- **Netlify:** **Site configuration > Environment variables** — add the exact same `VITE_*` variables and trigger a new deploy.
+
+### 4. Testing channels & rotating keys
+- **Testing each channel:** In development (`npm run dev`), use the dev-only **Send test enquiry** button at the bottom of `/enquiry` to verify Google Form / EmailJS delivery and inspect console warnings for env format or course option mismatches. Test **Send via WhatsApp** after filling only Name & Phone to confirm the prefilled `https://wa.me/919372555234` message opens cleanly.
+- **Rotating keys:** If keys are exposed or changed, create a new EmailJS Public Key or replace the Google Form URL / entry IDs in `.env` locally and in your hosting dashboard (Vercel/Netlify), then trigger a redeploy.
+
+---
+
+## Updating contact emails
+
+All department contact emails are managed centrally in `CONTACT_EMAILS` inside [`src/config/siteConfig.ts`](src/config/siteConfig.ts).
+
+1. Open [`src/config/siteConfig.ts`](src/config/siteConfig.ts) and replace each `address` in `CONTACT_EMAILS` (`info`, `admissions`, `courses`, `support`, `careers`, `admin`) with the real institute mailbox once created.
+2. Set `isPlaceholder: false` on each updated department entry.
+3. To hide every email address across Contact Us, Footer, Enquiry, FAQ chatbot, and structured JSON-LD data, set `SHOW_EMAILS = false`.
+4. Rebuild (`npm run build`) and redeploy so the updated addresses take effect.
+
+---
+
+## Design: fixed theme
+
+The site uses a single fixed navy-and-light design system defined in [`src/styles/index.css`](src/styles/index.css):
+- **Dark bands** (`.surface-dark`: Navbar, Heroes, Quote Banners, Learning Path, Final CTA Banner, Footer): `#061230` to `#0A1A3F` navy surfaces, `#FFFFFF` headings, `#DCE6F7` body text, `#B8C4DB` secondary text, `#29B6FF` cyan accents.
+- **Light content sections** (`.surface-light`: Stats, Courses grid & table, Why Choose Us, About sections, Gallery, Workshops, Contact cards, Enquiry form): `#F4F8FF` / `#FFFFFF` backgrounds, `#0A1A3F` navy headings, `#334766` body text, `#0B5FB5` royal blue links, and `#D8403C` brand red reserved for primary CTA buttons and subtle highlights.
+

@@ -114,20 +114,20 @@ const GalleryPage: React.FC = () => {
 
   return (
     <div className="pt-28 pb-20">
-      <div className="max-w-container mx-auto px-4 sm:px-6">
+      <div className="site-container">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div className="space-y-3">
             <AiChipBadge label="Institute Photo Archive" />
-            <h1 className="font-heading font-extrabold text-white [.light_&]:text-[#0A1A3F]">
+            <h1 className="font-heading font-extrabold text-[#0A1A3F]">
               <SplitTextReveal text="Institute & Lab" delay={0.04} immediate />{' '}
               <SplitTextReveal
                 text="Gallery"
                 delay={0.14}
                 immediate
-                className="gradient-text-cyan"
+                className="text-gradient"
               />
             </h1>
-            <p className="text-base text-[#DCE6F7] [.light_&]:text-[#334766] max-w-[65ch]">
+            <p className="text-base text-[#334766] max-w-[65ch]">
               Browse real moments from industrial visits, hands-on practical batches, and
               institute events. Click any photo to open the viewer.
             </p>
@@ -147,15 +147,15 @@ const GalleryPage: React.FC = () => {
                   className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-[12px] text-xs sm:text-sm font-semibold transition-all press-feedback ${
                     isSelected
                       ? 'bg-[#0B5FB5] text-white shadow-royal-glow'
-                      : 'glass-card text-[#DCE6F7] [.light_&]:text-[#0A1A3F] hover:border-[#29B6FF]'
+                      : 'bg-white border border-[#0B5FB5]/18 text-[#0A1A3F] hover:border-[#29B6FF]'
                   }`}
                 >
                   <span>{tab.label}</span>
                   <span
                     className={`px-1.5 py-0.5 rounded-full text-[11px] font-bold ${
                       isSelected
-                        ? 'bg-white/20 text-white'
-                        : 'bg-white/10 [.light_&]:bg-[#0B5FB5]/10 text-[#29B6FF] [.light_&]:text-[#0B5FB5]'
+                        ? 'bg-[#061230]/45 text-white'
+                        : 'bg-[#0B5FB5]/10 text-[#0B5FB5]'
                     }`}
                   >
                     {tab.count}
@@ -176,13 +176,13 @@ const GalleryPage: React.FC = () => {
             transition={{ duration: 0.2, ease: MOTION_EASE }}
           >
             {items.length === 0 ? (
-              <div className="glass-card p-12 text-center space-y-3 max-w-lg mx-auto">
-                <FolderOpen className="w-10 h-10 text-[#29B6FF] [.light_&]:text-[#0B5FB5] mx-auto" />
-                <h2 className="font-heading text-lg font-bold text-white [.light_&]:text-[#0A1A3F]">
+              <div className="light-card p-12 text-center space-y-3 max-w-lg mx-auto">
+                <FolderOpen className="w-10 h-10 text-[#0B5FB5] mx-auto" />
+                <h2 className="font-heading text-lg font-bold text-[#0A1A3F]">
                   No Photos in This Folder Yet
                 </h2>
-                <p className="text-sm text-[#DCE6F7] [.light_&]:text-[#334766]">
-                  Drop images into <code className="text-[#29B6FF]">/public/assets/gallery/{activeTab}/</code> to display them here automatically.
+                <p className="text-sm text-[#334766]">
+                  Drop images into <code className="text-[#0B5FB5]">/public/assets/gallery/{activeTab}/</code> to display them here automatically.
                 </p>
               </div>
             ) : (

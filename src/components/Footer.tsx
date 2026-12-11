@@ -1,11 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Clock, Mail } from 'lucide-react';
-import { FaLinkedin, FaInstagram, FaYoutube, FaWhatsapp } from 'react-icons/fa';
+import { ArrowRight, Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { FaInstagram, FaLinkedin, FaWhatsapp, FaYoutube } from 'react-icons/fa';
 import { BrandLogo } from './BrandLogo';
 import {
   FOUNDED_YEAR,
-  hasVerifiedEmail,
+  buildDepartmentMailtoHref,
+  getContactEmailById,
   siteConfig,
 } from '@/config/siteConfig';
 import { COURSES } from '@/data/courses';
@@ -13,6 +14,11 @@ import { TRUST_BADGE_TEXT, getFooterAboutSummary } from '@/data/aboutContent';
 
 export const Footer: React.FC = () => {
   const footerSummary = getFooterAboutSummary();
+  const infoEmail = getContactEmailById('info');
+  const admissionsEmail = getContactEmailById('admissions');
+  const footerEmails = [infoEmail, admissionsEmail].filter(
+    (entry): entry is NonNullable<typeof entry> => Boolean(entry)
+  );
 
   const socialItems = [
     {
@@ -43,23 +49,22 @@ export const Footer: React.FC = () => {
   ].filter((item) => Boolean(item.href && item.href.trim()));
 
   return (
-    <footer className="relative z-10 border-t border-white/10 [.light_&]:border-[#0B5FB5]/15 bg-[#061230] [.light_&]:bg-[#E8EDF5] text-[#DCE6F7] [.light_&]:text-[#334766]">
-      <div className="max-w-container mx-auto px-4 sm:px-6 py-16">
+    <footer
+      data-surface="dark"
+      className="relative z-10 border-t border-white/10 dark-section-bg surface-dark text-[#DCE6F7]"
+    >
+      <div className="site-container py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand Column */}
           <div className="space-y-4">
             <Link to="/">
-              <BrandLogo />
+              <BrandLogo variant="dark-surface" />
             </Link>
-            <p className="text-sm font-semibold text-[#29B6FF] [.light_&]:text-[#0B5FB5]">
+            <p className="text-sm font-semibold text-[#29B6FF]">
               {siteConfig.brand.primaryTagline}
             </p>
-            <p className="text-sm leading-relaxed text-[#B8C4DB] [.light_&]:text-[#334766]">
-              {footerSummary}
-            </p>
-            <p className="text-xs font-semibold text-[#DCE6F7] [.light_&]:text-[#0A1A3F]">
-              {TRUST_BADGE_TEXT}
-            </p>
+            <p className="text-sm leading-relaxed text-[#B8C4DB]">{footerSummary}</p>
+            <p className="text-xs font-semibold text-white">{TRUST_BADGE_TEXT}</p>
             <div className="flex items-center gap-2.5 pt-2">
               {socialItems.map((item) => {
                 const Icon = item.icon;
@@ -70,7 +75,7 @@ export const Footer: React.FC = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Creative Computers on ${item.name}`}
-                    className={`w-10 h-10 rounded-xl flex items-center justify-center border border-white/15 [.light_&]:border-[#0B5FB5]/20 bg-white/5 [.light_&]:bg-white text-white [.light_&]:text-[#0A1A3F] transition-all duration-200 hover:scale-105 press-feedback ${item.hoverClass}`}
+                    className={`w-10 h-10 rounded-xl flex items-center justify-center border border-white/15 bg-white/5 text-white transition-all duration-200 hover:scale-105 press-feedback ${item.hoverClass}`}
                   >
                     <Icon className="w-5 h-5" />
                   </a>
@@ -81,13 +86,14 @@ export const Footer: React.FC = () => {
 
           {/* Quick Links */}
           <div>
-            <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-white [.light_&]:text-[#0A1A3F] mb-4">
+            <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-white mb-4">
               Quick Links
             </h3>
             <ul className="space-y-2.5 text-sm">
               {[
                 { label: 'Home', to: '/' },
                 { label: 'About Us', to: '/about' },
+                { label: 'Courses', to: '/courses' },
                 { label: 'Gallery', to: '/gallery' },
                 { label: 'Workshops', to: '/workshops' },
                 { label: 'Contact Us', to: '/contact' },
@@ -96,7 +102,7 @@ export const Footer: React.FC = () => {
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="text-[#DCE6F7] [.light_&]:text-[#334766] hover:text-[#29B6FF] [.light_&]:hover:text-[#0B5FB5] transition-colors"
+                    className="text-[#DCE6F7] hover:text-[#29B6FF] transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -107,15 +113,15 @@ export const Footer: React.FC = () => {
 
           {/* Courses Column */}
           <div>
-            <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-white [.light_&]:text-[#0A1A3F] mb-4">
+            <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-white mb-4">
               Our {COURSES.length} Courses
             </h3>
             <ul className="space-y-2 text-xs sm:text-sm">
               {COURSES.map((course) => (
                 <li key={course.id}>
                   <Link
-                    to={`/enquiry?course=${encodeURIComponent(course.name)}`}
-                    className="text-[#DCE6F7] [.light_&]:text-[#334766] hover:text-[#29B6FF] [.light_&]:hover:text-[#0B5FB5] transition-colors line-clamp-1"
+                    to={`/courses#${course.id}`}
+                    className="text-[#DCE6F7] hover:text-[#29B6FF] transition-colors line-clamp-1"
                   >
                     {course.name}
                   </Link>
@@ -126,54 +132,60 @@ export const Footer: React.FC = () => {
 
           {/* Contact Column */}
           <div>
-            <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-white [.light_&]:text-[#0A1A3F] mb-4">
+            <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-white mb-4">
               Reach Us
             </h3>
             <ul className="space-y-3.5 text-sm">
               <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#D8403C] shrink-0 mt-1" />
-                <span className="text-[#DCE6F7] [.light_&]:text-[#334766]">
-                  {siteConfig.contact.address}
-                </span>
+                <MapPin className="w-4 h-4 text-[#FF9C99] shrink-0 mt-1" aria-hidden="true" />
+                <span className="text-[#DCE6F7]">{siteConfig.contact.address}</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#29B6FF] [.light_&]:text-[#0B5FB5] shrink-0" />
+                <Phone className="w-4 h-4 text-[#29B6FF] shrink-0" aria-hidden="true" />
                 <a
                   href={siteConfig.contact.phoneHref}
-                  className="font-semibold text-white [.light_&]:text-[#0A1A3F] hover:text-[#29B6FF] transition-colors"
+                  className="font-semibold text-white hover:text-[#29B6FF] transition-colors"
                 >
                   {siteConfig.contact.phoneDisplay}
                 </a>
               </li>
-              {hasVerifiedEmail() && (
-                <li className="flex items-center gap-2.5">
-                  <Mail className="w-4 h-4 text-[#29B6FF] [.light_&]:text-[#0B5FB5] shrink-0" />
+              {footerEmails.map((entry) => (
+                <li key={entry.id} className="flex items-center gap-2.5">
+                  <Mail className="w-4 h-4 text-[#29B6FF] shrink-0" aria-hidden="true" />
                   <a
-                    href={`mailto:${siteConfig.contact.email}`}
-                    className="truncate hover:text-[#29B6FF] transition-colors"
+                    href={buildDepartmentMailtoHref(entry)}
+                    aria-label={`Email ${entry.label} at ${entry.address}`}
+                    className="truncate text-[#DCE6F7] hover:text-[#29B6FF] transition-colors"
                   >
-                    {siteConfig.contact.email}
+                    {entry.address}
                   </a>
+                </li>
+              ))}
+              {footerEmails.length > 0 && (
+                <li>
+                  <Link
+                    to="/contact#write-to-us"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#29B6FF] hover:underline"
+                  >
+                    <span>More contacts</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </Link>
                 </li>
               )}
               <li className="flex items-start gap-2.5">
-                <Clock className="w-4 h-4 text-[#D8403C] shrink-0 mt-1" />
-                <span className="text-xs text-[#B8C4DB] [.light_&]:text-[#334766]">
-                  {siteConfig.contact.workingHours}
-                </span>
+                <Clock className="w-4 h-4 text-[#FF9C99] shrink-0 mt-1" aria-hidden="true" />
+                <span className="text-xs text-[#B8C4DB]">{siteConfig.contact.workingHours}</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-white/10 [.light_&]:border-[#0B5FB5]/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#B8C4DB] [.light_&]:text-[#334766]">
+        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#B8C4DB]">
           <p>
             &copy; {new Date().getFullYear()} Creative Computers, Ichalkaranji. Since{' '}
             {FOUNDED_YEAR}. All rights reserved.
           </p>
-          <p className="font-semibold text-[#29B6FF] [.light_&]:text-[#0B5FB5]">
-            Now Learn with Advanced AI Technology
-          </p>
+          <p className="font-semibold text-[#29B6FF]">Now Learn with Advanced AI Technology</p>
         </div>
       </div>
     </footer>

@@ -36,7 +36,7 @@ const CounterValue: React.FC<{ target: number; suffix: string; active: boolean }
   return (
     <span className="font-heading text-3xl sm:text-4xl font-extrabold text-[#0A1A3F]">
       {target >= 1900 && target <= 2100 ? val : val.toLocaleString()}
-      <span className="gradient-text-cyan">{suffix}</span>
+      <span className="text-gradient">{suffix}</span>
     </span>
   );
 };
@@ -59,7 +59,7 @@ export const StatsSection: React.FC = () => {
 
   return (
     <section ref={ref} className="relative z-10 py-10 sm:py-12">
-      <div className="max-w-container mx-auto px-4 sm:px-6">
+      <div className="site-container">
         <div className={`grid ${gridCols} gap-6`}>
           {stats.map((stat, idx) => (
             <m.div

@@ -127,10 +127,7 @@ export const AskCreativeAiWidget: React.FC = () => {
             </div>
 
             {/* Messages */}
-            <div
-              ref={listRef}
-              className="h-72 overflow-y-auto p-3.5 space-y-3 bg-[#061230]/95 [.light_&]:bg-white"
-            >
+            <div ref={listRef} className="h-72 overflow-y-auto p-3.5 space-y-3 bg-white">
               {messages.map((msg) => (
                 <div
                   key={msg.id}
@@ -142,7 +139,7 @@ export const AskCreativeAiWidget: React.FC = () => {
                     className={`max-w-[85%] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm whitespace-pre-line leading-relaxed ${
                       msg.sender === 'user'
                         ? 'bg-[#0B5FB5] text-white rounded-br-none'
-                        : 'bg-white/10 [.light_&]:bg-[#F4F8FF] border border-white/15 [.light_&]:border-[#0B5FB5]/20 text-[#DCE6F7] [.light_&]:text-[#0A1A3F] rounded-bl-none'
+                        : 'bg-[#F4F8FF] border border-[#0B5FB5]/15 text-[#0A1A3F] rounded-bl-none'
                     }`}
                   >
                     {msg.text}
@@ -151,7 +148,7 @@ export const AskCreativeAiWidget: React.FC = () => {
                     <Link
                       to={msg.suggestedAction.to}
                       onClick={() => setOpen(false)}
-                      className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#29B6FF] [.light_&]:text-[#0B5FB5] hover:underline"
+                      className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B5FB5] hover:underline"
                     >
                       <span>{msg.suggestedAction.label}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -161,22 +158,22 @@ export const AskCreativeAiWidget: React.FC = () => {
               ))}
 
               {isTyping && (
-                <div className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 [.light_&]:bg-[#F4F8FF] border border-white/15 w-fit">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#29B6FF] animate-bounce [animation-delay:0ms]" />
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#29B6FF] animate-bounce [animation-delay:150ms]" />
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#29B6FF] animate-bounce [animation-delay:300ms]" />
+                <div className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#F4F8FF] border border-[#0B5FB5]/15 w-fit">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#0B5FB5] animate-bounce [animation-delay:0ms]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#0B5FB5] animate-bounce [animation-delay:150ms]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#0B5FB5] animate-bounce [animation-delay:300ms]" />
                 </div>
               )}
             </div>
 
             {/* Quick Reply Chips */}
-            <div className="px-3 py-2 bg-[#0A1A3F] [.light_&]:bg-[#F4F8FF] border-t border-white/10 [.light_&]:border-[#0B5FB5]/15 flex gap-1.5 overflow-x-auto">
+            <div className="px-3 py-2 bg-[#F4F8FF] border-t border-[#0B5FB5]/12 flex gap-1.5 overflow-x-auto">
               {AI_QUICK_REPLIES.map((chip) => (
                 <button
                   key={chip}
                   type="button"
                   onClick={() => sendMessage(chip)}
-                  className="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium border border-[#29B6FF]/40 text-[#29B6FF] [.light_&]:text-[#0B5FB5] hover:bg-[#29B6FF]/15 transition-colors"
+                  className="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium bg-white border border-[#0B5FB5]/30 text-[#0B5FB5] hover:bg-[#0B5FB5]/10 transition-colors"
                 >
                   {chip}
                 </button>
@@ -189,14 +186,14 @@ export const AskCreativeAiWidget: React.FC = () => {
                 e.preventDefault();
                 sendMessage(input);
               }}
-              className="p-2.5 bg-[#061230] [.light_&]:bg-white border-t border-white/15 [.light_&]:border-[#0B5FB5]/15 flex items-center gap-2"
+              className="p-2.5 bg-white border-t border-[#0B5FB5]/15 flex items-center gap-2"
             >
               <input
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask about CAD, CNC, timings..."
-                className="flex-1 px-3 py-2 rounded-lg bg-white/10 [.light_&]:bg-[#F4F8FF] text-xs sm:text-sm text-white [.light_&]:text-[#0A1A3F] placeholder:text-[#B8C4DB] [.light_&]:placeholder:text-[#334766]/65 border border-white/15 [.light_&]:border-[#0B5FB5]/20 focus:border-[#29B6FF] focus:outline-none"
+                placeholder="Ask about CAD, CNC, fees..."
+                className="flex-1 px-3 py-2 rounded-lg bg-[#F4F8FF] text-xs sm:text-sm text-[#0A1A3F] placeholder:text-[#475569]/70 border border-[#0B5FB5]/20 focus:border-[#29B6FF] focus:outline-none"
               />
               <button
                 type="submit"

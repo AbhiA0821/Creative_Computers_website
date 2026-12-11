@@ -4,6 +4,8 @@ export interface CourseItem {
   id: string;
   name: string;
   category: CourseCategory;
+  /** Standard fee in INR — verify before publishing */
+  feeInr: number;
   duration: string;
   level: string;
   shortDesc: string;
@@ -11,7 +13,15 @@ export interface CourseItem {
   tools: string[];
   outcomes: string[];
   modules: string[];
+  /** Marks feeInr, duration, level, outcomes, and modules for institute verification */
+  needsReview: boolean;
   featured?: boolean;
+}
+
+const inrFormatter = new Intl.NumberFormat('en-IN');
+
+export function formatFeeInr(feeInr: number): string {
+  return `₹${inrFormatter.format(feeInr)}`;
 }
 
 export const COURSES: CourseItem[] = [
@@ -19,7 +29,9 @@ export const COURSES: CourseItem[] = [
     id: 'cad-mechanical-design',
     name: 'CAD Mechanical Design',
     category: 'CAD',
+    feeInr: 25000,
     duration: '3 – 4 Months',
+    needsReview: true,
     level: 'Beginner to Industry Pro',
     shortDesc:
       'Master 2D drafting, parametric 3D part modeling, assembly design, GD&T, and production-ready manufacturing drawings.',
@@ -42,7 +54,9 @@ export const COURSES: CourseItem[] = [
     id: 'cad-sheet-metal',
     name: 'CAD Sheet Metal',
     category: 'CAD',
+    feeInr: 22000,
     duration: '1.5 – 2 Months',
+    needsReview: true,
     level: 'Intermediate',
     shortDesc:
       'Design precision enclosures, brackets, cabinets, and industrial housings with bend allowances, K-factor, and flat-pattern DXFs.',
@@ -64,7 +78,9 @@ export const COURSES: CourseItem[] = [
     id: 'cad-civil-architecture',
     name: 'CAD Civil & Architecture Design',
     category: 'CAD',
+    feeInr: 25000,
     duration: '3 Months',
+    needsReview: true,
     level: 'Beginner to Pro',
     shortDesc:
       'Draft residential, commercial, and industrial floor plans, elevations, sections, structural layouts, and municipal submission sheets.',
@@ -86,7 +102,9 @@ export const COURSES: CourseItem[] = [
     id: 'cad-interior-design',
     name: 'CAD Interior Design',
     category: 'CAD',
+    feeInr: 25000,
     duration: '2.5 – 3 Months',
+    needsReview: true,
     level: 'Beginner to Pro',
     shortDesc:
       'Create detailed interior layouts, modular furniture drawings, false-ceiling electrical plans, lighting, and material schedules.',
@@ -108,7 +126,9 @@ export const COURSES: CourseItem[] = [
     id: 'cad-electrical-design',
     name: 'CAD Electrical Design',
     category: 'CAD',
+    feeInr: 18000,
     duration: '2 Months',
+    needsReview: true,
     level: 'Intermediate',
     shortDesc:
       'Design single-line diagrams, control panel schematics, PLC wiring layouts, cable schedules, and industrial power distribution plans.',
@@ -130,7 +150,9 @@ export const COURSES: CourseItem[] = [
     id: 'cad-textile-design',
     name: 'CAD Textile Design',
     category: 'CAD',
+    feeInr: 20000,
     duration: '2 Months',
+    needsReview: true,
     level: 'Specialized (Ichalkaranji Industry)',
     shortDesc:
       'Tailored for Ichalkaranji’s textile hub — weave structure CAD, jacquard/dobby graph design, repeat patterns, and fabric simulation.',
@@ -152,7 +174,9 @@ export const COURSES: CourseItem[] = [
     id: 'cad-packaging-design',
     name: 'CAD Packaging Design',
     category: 'CAD',
+    feeInr: 18000,
     duration: '1.5 – 2 Months',
+    needsReview: true,
     level: 'Specialized',
     shortDesc:
       'Structural die-line engineering for corrugated boxes, folding cartons, FMCG packaging, 3D folding previews, and print-ready layouts.',
@@ -174,7 +198,9 @@ export const COURSES: CourseItem[] = [
     id: 'sketchup-vray',
     name: 'SketchUp with V-Ray',
     category: 'CAE & Visualization',
+    feeInr: 18000,
     duration: '2 Months',
+    needsReview: true,
     level: 'Beginner to Pro',
     shortDesc:
       'Build fast architectural & interior 3D models in SketchUp and render photorealistic daylight, night scenes, and walkthroughs with V-Ray.',
@@ -197,7 +223,9 @@ export const COURSES: CourseItem[] = [
     id: 'cam-programming',
     name: 'CAM Programming',
     category: 'CAM & CNC',
+    feeInr: 22000,
     duration: '2.5 Months',
+    needsReview: true,
     level: 'Intermediate to Pro',
     shortDesc:
       'Generate collision-free 2.5D, 3-axis, and multi-axis toolpaths, stock simulations, and machine-ready G-code post-processing.',
@@ -220,7 +248,9 @@ export const COURSES: CourseItem[] = [
     id: 'cnc-vmc-hmc-programming',
     name: 'CNC / VMC / HMC Programming & Operation',
     category: 'CAM & CNC',
+    feeInr: 30000,
     duration: '3 Months',
+    needsReview: true,
     level: 'Hands-on Job-Oriented',
     shortDesc:
       'Complete G-code & M-code programming, canned cycles, work offsets (G54–G59), tool setting, and live CNC/VMC/HMC shop-floor practice.',
@@ -243,7 +273,9 @@ export const COURSES: CourseItem[] = [
     id: 'cae-analysis',
     name: 'CAE (Analysis)',
     category: 'CAE & Visualization',
+    feeInr: 22000,
     duration: '2.5 Months',
+    needsReview: true,
     level: 'Engineering Graduates & Diploma',
     shortDesc:
       'Finite Element Analysis (FEA) covering geometry cleanup, meshing, linear static stress, modal, thermal, and factor-of-safety validation.',
@@ -265,7 +297,9 @@ export const COURSES: CourseItem[] = [
     id: 'ai-assisted-design-smart-manufacturing',
     name: 'AI-assisted design and smart manufacturing',
     category: 'AI & Smart Tech',
+    feeInr: 30000,
     duration: '2 Months',
+    needsReview: true,
     level: 'Next-Gen Industry 4.0',
     shortDesc:
       'Future-proof your engineering career with AI generative design, automated CAD scripting, AI-optimized CNC toolpaths, and predictive quality workflows.',

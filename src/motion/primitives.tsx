@@ -86,46 +86,54 @@ export const SplitTextReveal: React.FC<SplitTextRevealProps> = ({
   const active = immediate || inView;
   const words = text.trim().split(/\s+/);
 
-  if (reducedMotion) {
+  const effectiveStagger = isDesktop ? wordStagger : Math.min(wordStagger, 0.03);
+  const effectiveDuration = isDesktop ? duration : Math.min(duration, 0.52);
+  const totalAnimMs = Math.round((delay + effectiveDuration + words.length * effectiveStagger) * 1000) + 180;
+  const [settled, setSettled] = useState(false);
+
+  // Guarantee text always settles to static opacity 1, transform none, zero will-change
+  useEffect(() => {
+    if (!active || settled) return;
+    const t = window.setTimeout(() => setSettled(true), reducedMotion ? 120 : totalAnimMs);
+    return () => window.clearTimeout(t);
+  }, [active, settled, reducedMotion, totalAnimMs]);
+
+  if (reducedMotion || settled) {
     return (
-      <m.span
-        ref={ref}
-        initial={{ opacity: 0 }}
-        animate={active ? { opacity: 1 } : undefined}
-        transition={{ duration: MOTION_DURATION.micro, delay, ease: MOTION_EASE }}
-        className={`inline-block ${className}`}
-      >
+      <span ref={ref} className={`inline-block ${className}`}>
         {text}
-      </m.span>
+      </span>
     );
   }
 
-  const effectiveStagger = isDesktop ? wordStagger : Math.min(wordStagger, 0.03);
-  const effectiveDuration = isDesktop ? duration : Math.min(duration, 0.52);
   const hasGradientClass =
-    className.includes('gradient-text-cyan') || className.includes('gradient-text-hero');
+    className.includes('text-gradient') ||
+    className.includes('gradient-text-cyan') ||
+    className.includes('gradient-text-hero');
   const outerClass = hasGradientClass
-    ? className.replace(/\bgradient-text-(cyan|hero)\b/g, '').trim()
+    ? className.replace(/\b(text-gradient|gradient-text-(cyan|hero))\b/g, '').trim()
     : className;
-  const wordGradientClass = className.includes('gradient-text-hero')
-    ? 'gradient-text-hero'
-    : className.includes('gradient-text-cyan')
-      ? 'gradient-text-cyan'
-      : '';
+  const wordGradientClass = hasGradientClass ? 'text-gradient' : '';
 
   return (
     <span ref={ref} className={`${outerClass ? `${outerClass} ` : 'inline '}`}>
       {words.map((word, idx) => (
-        <span key={`${word}-${idx}`} className="inline-block overflow-hidden align-bottom">
+        <span
+          key={`${word}-${idx}`}
+          className="inline-block overflow-hidden align-bottom pb-[0.14em] -mb-[0.14em]"
+        >
           <m.span
             initial={{ opacity: 0, y: '105%' }}
             animate={active ? { opacity: 1, y: '0%' } : undefined}
+            onAnimationComplete={() => {
+              if (idx === words.length - 1) setSettled(true);
+            }}
             transition={{
               duration: effectiveDuration,
               delay: delay + idx * effectiveStagger,
               ease: MOTION_EASE,
             }}
-            className={`inline-block will-change-transform ${wordGradientClass}`}
+            className={`inline-block ${wordGradientClass}`}
           >
             {word}
           </m.span>

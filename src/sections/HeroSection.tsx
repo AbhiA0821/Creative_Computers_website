@@ -14,7 +14,8 @@ import { FOUNDED_YEAR, getYearsOfExperience, siteConfig } from '@/config/siteCon
 import { COURSES } from '@/data/courses';
 import { MOTION_DURATION, MOTION_EASE, SplitTextReveal } from '@/motion';
 
-const HeroScene3D = React.lazy(() => import('@/components/HeroScene3D'));
+const heroScenePromise = import('@/components/HeroScene3D');
+const HeroScene3D = React.lazy(() => heroScenePromise);
 
 const FLOATING_CHIPS = [
   { label: 'CAD', pos: 'top-2.5 left-2.5 sm:top-4 sm:left-4', delay: '0s' },
@@ -43,6 +44,88 @@ class HeroSceneErrorBoundary extends Component<
   }
 }
 
+const COMPANY_WORDS = ['CREATIVE', 'COMPUTERS'] as const;
+
+/**
+ * Appearing letter-by-letter company name reveal (< 1.2s total) with a thin red underline
+ * and instant display under prefers-reduced-motion. Collapses to plain crisp text once settled.
+ */
+const CompanyBrandHeading: React.FC<{ reducedMotion: boolean }> = ({ reducedMotion }) => {
+  const [settled, setSettled] = useState(reducedMotion);
+
+  useEffect(() => {
+    if (reducedMotion || settled) return;
+    const t = window.setTimeout(() => setSettled(true), 1150);
+    return () => window.clearTimeout(t);
+  }, [reducedMotion, settled]);
+
+  let charCounter = 0;
+
+  return (
+    <div className="space-y-1.5">
+      <h1
+        aria-label="CREATIVE COMPUTERS"
+        className="font-heading font-extrabold tracking-tight text-white text-[clamp(2.5rem,6vw,4.5rem)] leading-[0.98]"
+      >
+        {reducedMotion || settled ? (
+          <span>CREATIVE COMPUTERS</span>
+        ) : (
+          <span aria-hidden="true" className="inline-flex flex-wrap gap-x-[0.28em] gap-y-0.5">
+            {COMPANY_WORDS.map((word) => (
+              <span key={word} className="inline-block whitespace-nowrap">
+                {word.split('').map((ch) => {
+                  const idx = charCounter++;
+                  return (
+                    <m.span
+                      key={`${word}-${idx}`}
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: 0.45,
+                        delay: idx * 0.036,
+                        ease: MOTION_EASE,
+                      }}
+                      className="inline-block"
+                    >
+                      {ch}
+                    </m.span>
+                  );
+                })}
+              </span>
+            ))}
+          </span>
+        )}
+      </h1>
+
+      <m.div
+        initial={reducedMotion ? { scaleX: 1, opacity: 1 } : { scaleX: 0, opacity: 0.9 }}
+        animate={{ scaleX: 1, opacity: 1 }}
+        transition={{
+          duration: reducedMotion ? 0 : 0.42,
+          delay: reducedMotion ? 0 : 0.56,
+          ease: MOTION_EASE,
+        }}
+        style={{ transformOrigin: '0% 50%' }}
+        className="h-[3px] w-28 sm:w-36 rounded-full bg-[#D8403C]"
+        aria-hidden="true"
+      />
+
+      <m.p
+        initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{
+          duration: reducedMotion ? 0 : 0.36,
+          delay: reducedMotion ? 0 : 0.68,
+          ease: MOTION_EASE,
+        }}
+        className="text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-[#B8C4DB]"
+      >
+        Training &amp; Placement - Ichalkaranji
+      </m.p>
+    </div>
+  );
+};
+
 export const HeroSection: React.FC = () => {
   const canRender3D = useCanRender3D();
   const isDesktop = useIsDesktop();
@@ -51,6 +134,7 @@ export const HeroSection: React.FC = () => {
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
   const [sceneReady, setSceneReady] = useState(false);
   const [sceneFailed, setSceneFailed] = useState(false);
+  const [sceneTimedOut, setSceneTimedOut] = useState(false);
   const [isHeroInView, setIsHeroInView] = useState(true);
   const [isTabHidden, setIsTabHidden] = useState(() =>
     typeof document !== 'undefined' ? document.hidden : false
@@ -95,14 +179,23 @@ export const HeroSection: React.FC = () => {
     if (el) el.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
   };
 
-  const show3DScene = canRender3D && !sceneFailed;
+  const show3DScene = canRender3D && !sceneFailed && !sceneTimedOut;
   const is3DPaused = !isHeroInView || isTabHidden;
+
+  useEffect(() => {
+    if (!canRender3D || sceneReady || sceneFailed || sceneTimedOut) return;
+    const timer = window.setTimeout(() => {
+      setSceneTimedOut(true);
+    }, 6000);
+    return () => window.clearTimeout(timer);
+  }, [canRender3D, sceneReady, sceneFailed, sceneTimedOut]);
 
   return (
     <section
       ref={sectionRef}
+      data-surface="dark"
       onMouseMove={handleMouseMove}
-      className="relative min-h-[92vh] pt-28 pb-20 sm:pb-24 flex items-center overflow-hidden hero-gradient-bg text-white"
+      className="relative min-h-[min(90vh,780px)] pt-24 pb-10 sm:pb-14 lg:pb-12 flex items-center overflow-hidden hero-gradient-bg surface-dark text-white"
     >
       {/* Subtle 3.5% film-grain noise overlay (desktop only via CSS) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 film-grain" />
@@ -121,9 +214,9 @@ export const HeroSection: React.FC = () => {
         className="hidden md:block pointer-events-none absolute bottom-10 left-1/4 w-[280px] h-[280px] rounded-full bg-[#D8403C]/15 blur-[120px]"
       />
 
-      <div className="max-w-container mx-auto px-4 sm:px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
-        {/* Left Column — Choreographed < 1.4s sequence */}
-        <div className="lg:col-span-6 space-y-6">
+      <div className="site-container w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
+        {/* Left Column — Company H1 + < 1.2s reveal + H2 + CTAs sized cleanly above fold */}
+        <div className="lg:col-span-7 space-y-3 sm:space-y-3.5">
           <m.div
             initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -132,31 +225,33 @@ export const HeroSection: React.FC = () => {
             <AiChipBadge label={`Since ${FOUNDED_YEAR} • ${years}+ Years of Experience`} />
           </m.div>
 
+          <CompanyBrandHeading reducedMotion={reducedMotion} />
+
           <div>
-            <h1 className="font-heading font-extrabold text-white max-w-[18ch]">
+            <h2 className="font-heading font-extrabold text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.06]">
               <SplitTextReveal
                 text="Now Learn with"
-                delay={0.12}
-                wordStagger={0.05}
-                duration={0.45}
+                delay={0.22}
+                wordStagger={0.045}
+                duration={0.42}
                 immediate
                 className="block"
               />
               <SplitTextReveal
                 text="Advanced AI Technology"
-                delay={0.28}
-                wordStagger={0.05}
-                duration={0.48}
+                delay={0.36}
+                wordStagger={0.045}
+                duration={0.45}
                 immediate
-                className="block gradient-text-hero"
+                className="block text-gradient"
               />
-            </h1>
+            </h2>
 
             <m.p
               initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: MOTION_DURATION.micro, delay: 0.46, ease: MOTION_EASE }}
-              className="mt-4 text-lg sm:text-xl font-semibold text-[#29B6FF]"
+              transition={{ duration: MOTION_DURATION.micro, delay: 0.54, ease: MOTION_EASE }}
+              className="mt-1.5 text-base sm:text-lg font-semibold text-[#29B6FF]"
             >
               {siteConfig.brand.primaryTagline}
             </m.p>
@@ -165,8 +260,8 @@ export const HeroSection: React.FC = () => {
           <m.p
             initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: MOTION_DURATION.micro, delay: 0.56, ease: MOTION_EASE }}
-            className="text-base text-[#DCE6F7] leading-relaxed max-w-[62ch]"
+            transition={{ duration: MOTION_DURATION.micro, delay: 0.62, ease: MOTION_EASE }}
+            className="text-sm sm:text-base text-[#DCE6F7] leading-snug sm:leading-relaxed max-w-[66ch]"
           >
             <strong className="text-white font-semibold">Unlock Your Power by Learning</strong> —
             Global Technology for Innovative Engineers in Ichalkaranji. Master in CAD, CAM, CAE,
@@ -176,13 +271,13 @@ export const HeroSection: React.FC = () => {
           <m.div
             initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: MOTION_DURATION.micro, delay: 0.66, ease: MOTION_EASE }}
-            className="flex flex-wrap items-center gap-4 pt-1"
+            transition={{ duration: MOTION_DURATION.micro, delay: 0.72, ease: MOTION_EASE }}
+            className="flex flex-wrap items-center gap-3.5 pt-0.5"
           >
             <MagneticButton
               type="button"
               onClick={scrollToCourses}
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 btn-primary-red text-sm sm:text-base font-semibold"
+              className="inline-flex items-center gap-2.5 px-6 py-3 btn-primary-red text-sm sm:text-base font-semibold"
             >
               <span>Explore Courses</span>
               <ChevronDown className="w-4 h-4" />
@@ -190,7 +285,7 @@ export const HeroSection: React.FC = () => {
 
             <Link
               to="/enquiry"
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 btn-secondary-cyan text-sm sm:text-base font-semibold press-feedback"
+              className="inline-flex items-center gap-2.5 px-6 py-3 btn-secondary-cyan text-sm sm:text-base font-semibold press-feedback"
             >
               <span>Enquire Now</span>
               <ArrowRight className="w-4 h-4" />
@@ -200,8 +295,8 @@ export const HeroSection: React.FC = () => {
           <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: MOTION_DURATION.micro, delay: 0.78, ease: MOTION_EASE }}
-            className="pt-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-[#B8C4DB]"
+            transition={{ duration: MOTION_DURATION.micro, delay: 0.82, ease: MOTION_EASE }}
+            className="pt-0.5 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs sm:text-sm text-[#B8C4DB]"
           >
             <span className="inline-flex items-center gap-1.5 text-[#DCE6F7]">
               <Sparkles className="w-3.5 h-3.5 text-[#29B6FF]" />
@@ -212,14 +307,9 @@ export const HeroSection: React.FC = () => {
           </m.div>
         </div>
 
-        {/* Right Column — 3D Gear / Monitor Showcase with Radial Spotlight + Floating Glass Chips */}
-        <m.div
-          initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: MOTION_DURATION.reveal, delay: 0.24, ease: MOTION_EASE }}
-          className="lg:col-span-6 relative"
-        >
-          {/* Radial spotlight behind 3D gear / monitor (desktop only blur) */}
+        {/* Right Column — Pre-rendered 3D Poster transitioning seamlessly into Live 3D Gear Showcase */}
+        <div className="lg:col-span-5 relative">
+          {/* Radial spotlight behind 3D gear showcase (desktop only blur) */}
           <div
             aria-hidden="true"
             className="hidden md:block pointer-events-none absolute -inset-6 rounded-full bg-[radial-gradient(circle,rgba(41,182,255,0.28)_0%,rgba(11,95,181,0.12)_45%,transparent_72%)] blur-2xl"
@@ -233,32 +323,32 @@ export const HeroSection: React.FC = () => {
                   : `translate3d(${parallax.x * 0.45}px, ${parallax.y * 0.45}px, 0)`,
               transition: 'transform 0.25s ease-out',
             }}
-            className="relative rounded-[20px] glass-card-dark overflow-hidden aspect-[16/9] sm:aspect-[16/11] flex items-center justify-center border border-white/15 shadow-[0_24px_60px_rgba(6,18,48,0.65)]"
+            className="relative rounded-[20px] glass-card-dark overflow-hidden aspect-[16/11] flex items-center justify-center border border-white/15 shadow-[0_24px_60px_rgba(6,18,48,0.65)]"
           >
-            {/* Static WebP hero placeholder (stays visible until 3D initializes or on fallback) */}
-            <picture
-              className={`w-full h-full block transition-opacity duration-500 ${
-                show3DScene && sceneReady ? 'opacity-0 pointer-events-none' : 'opacity-100'
+            {/* Pre-rendered 3D Scene Poster: painted immediately, kept visible until first WebGL frame renders */}
+            <img
+              data-hero-poster="true"
+              src="/assets/site/hero-scene-poster.webp"
+              srcSet="/assets/site/hero-scene-poster-mobile.webp 600w, /assets/site/hero-scene-poster.webp 1200w"
+              sizes="(max-width: 1023px) 100vw, 50vw"
+              alt="Creative Computers 3D CAD/CAM & CNC gear showcase"
+              width={1200}
+              height={825}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              className={`w-full h-full object-cover transition-opacity duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                show3DScene && sceneReady
+                  ? 'opacity-0 pointer-events-none'
+                  : `opacity-100 ${!show3DScene && !reducedMotion ? 'animate-poster-float' : ''}`
               }`}
-            >
-              <source media="(min-width: 768px)" srcSet="/assets/site/banner-blueprint-monitor.webp" />
-              <img
-                src="/assets/site/hero-monitor-mobile.webp"
-                alt="Creative Computers — Now Learn with Advanced AI Technology"
-                width={720}
-                height={370}
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
-                className="w-full h-full object-cover"
-              />
-            </picture>
+            />
 
             {show3DScene && (
               <HeroSceneErrorBoundary onError={() => setSceneFailed(true)}>
                 <Suspense fallback={null}>
                   <div
-                    className={`absolute inset-0 w-full h-full transition-opacity duration-500 ${
+                    className={`absolute inset-0 w-full h-full transition-opacity duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       sceneReady ? 'opacity-100' : 'opacity-0 pointer-events-none'
                     }`}
                   >
@@ -280,13 +370,13 @@ export const HeroSection: React.FC = () => {
               <div
                 key={chip.label}
                 style={{ animationDelay: chip.delay }}
-                className={`pointer-events-none z-20 absolute ${chip.pos} animate-drift px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl bg-[#061230]/80 backdrop-blur-md border border-white/15 text-[11px] sm:text-xs font-semibold text-[#DCE6F7] shadow-lg`}
+                className={`pointer-events-none z-20 absolute ${chip.pos} animate-drift px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl bg-[#061230]/90 border border-white/15 text-[11px] sm:text-xs font-semibold text-[#DCE6F7] shadow-lg`}
               >
                 {chip.label}
               </div>
             ))}
           </div>
-        </m.div>
+        </div>
       </div>
 
       {/* Scroll-Down Indicator */}

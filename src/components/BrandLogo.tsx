@@ -5,47 +5,32 @@ interface BrandLogoProps {
   className?: string;
   compact?: boolean;
   spinGear?: boolean;
-  variant?: 'navbar' | 'adaptive' | 'dark-surface';
+  variant?: 'navbar' | 'dark-surface' | 'light-surface';
   showSinceBadge?: boolean;
 }
 
 /**
  * Crisp, uncropped Creative Computers / Creative Training vector emblem:
- * - In 'navbar' mode, colors bind strictly to --nav-text and --nav-subtext
- *   so section colors never leak into the navbar logo.
- * - Generous viewBox padding ensures swoosh and gear teeth never crop.
+ * - 'navbar' and 'dark-surface' render white/light-cyan ink on deep navy.
+ * - 'light-surface' renders deep navy/slate ink on white/light backgrounds.
+ * - Fixed 44px–48px mark height with vertically aligned wordmark and "Since 1999" badge.
  */
 export const BrandLogo: React.FC<BrandLogoProps> = ({
   className = '',
   compact = false,
   spinGear = false,
-  variant = 'adaptive',
+  variant = 'light-surface',
   showSinceBadge = true,
 }) => {
-  const titleStyle =
-    variant === 'navbar'
-      ? { color: 'var(--nav-text)' }
-      : variant === 'dark-surface'
-        ? { color: '#FFFFFF' }
-        : undefined;
-
-  const subStyle =
-    variant === 'navbar'
-      ? { color: 'var(--nav-subtext)' }
-      : variant === 'dark-surface'
-        ? { color: '#DCE6F7' }
-        : undefined;
-
-  const titleClass =
-    variant === 'adaptive' ? 'text-white [.light_&]:text-[#0A1A3F]' : '';
-  const subClass =
-    variant === 'adaptive' ? 'text-[#DCE6F7] [.light_&]:text-[#334766]' : '';
+  const isDarkSurface = variant === 'navbar' || variant === 'dark-surface';
+  const titleColor = isDarkSurface ? '#FFFFFF' : '#0A1A3F';
+  const subColor = isDarkSurface ? '#DCE6F7' : '#334766';
 
   return (
     <div className={`inline-flex items-center gap-2.5 sm:gap-3 select-none shrink-0 ${className}`}>
       <svg
         viewBox="-6 -6 132 126"
-        className="h-10 sm:h-11 w-auto shrink-0 overflow-visible"
+        className="h-11 md:h-12 w-auto shrink-0 overflow-visible"
         aria-hidden="true"
       >
         {/* Red Swoosh / Arc */}
@@ -76,24 +61,22 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       </svg>
 
       {!compact && (
-        <div className="flex flex-col leading-tight min-w-0">
-          <div className="flex items-center gap-1.5">
+        <div className="flex flex-col justify-center leading-tight min-w-0">
+          <span
+            style={{ color: titleColor }}
+            className="font-heading text-[14px] sm:text-[17px] font-extrabold tracking-tight whitespace-nowrap"
+          >
+            CREATIVE Computers
+          </span>
+          <div className="flex items-center gap-1.5 sm:gap-2 mt-0.5">
             <span
-              style={titleStyle}
-              className={`font-heading text-sm sm:text-[17px] font-extrabold tracking-tight whitespace-nowrap ${titleClass}`}
-            >
-              CREATIVE Computers
-            </span>
-          </div>
-          <div className="flex items-center gap-2 mt-0.5">
-            <span
-              style={subStyle}
-              className={`text-[11px] font-medium whitespace-nowrap ${subClass}`}
+              style={{ color: subColor }}
+              className="text-[10.5px] sm:text-[11px] font-medium whitespace-nowrap"
             >
               Training &amp; Placement
             </span>
             {showSinceBadge && (
-              <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[#C6332F] text-white whitespace-nowrap shadow-sm">
+              <span className="inline-flex items-center px-1.5 sm:px-2 py-0.5 rounded-md text-[9.5px] sm:text-[10px] font-semibold bg-[#C6332F] text-white whitespace-nowrap shadow-sm">
                 Since {FOUNDED_YEAR}
               </span>
             )}

@@ -5,7 +5,11 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { Preloader } from '@/components/Preloader';
 import { FloatingActions } from '@/components/FloatingActions';
-import { useTheme } from '@/hooks/useTheme';
+import {
+  getPrimaryContactEmail,
+  getVisibleContactEmails,
+  siteConfig,
+} from '@/config/siteConfig';
 import { useIsDesktop, useIsTouchDevice, useReducedMotion } from '@/hooks/useReducedMotion';
 import { CursorGlow, MOTION_DURATION, MOTION_EASE, makePageTransitionVariant } from '@/motion';
 
@@ -18,6 +22,7 @@ const AskCreativeAiWidget = React.lazy(() =>
 
 const HomePage = React.lazy(() => import('@/pages/HomePage'));
 const AboutPage = React.lazy(() => import('@/pages/AboutPage'));
+const CoursesPage = React.lazy(() => import('@/pages/CoursesPage'));
 const GalleryPage = React.lazy(() => import('@/pages/GalleryPage'));
 const WorkshopsPage = React.lazy(() => import('@/pages/WorkshopsPage'));
 const WorkshopDetailPage = React.lazy(() => import('@/pages/WorkshopDetailPage'));
@@ -27,10 +32,27 @@ const EnquiryPage = React.lazy(() => import('@/pages/EnquiryPage'));
 const ROUTE_TITLES: Record<string, string> = {
   '/': 'Creative Computers | Master in Training & Placement — CAD/CAM, CNC/VMC & AI',
   '/about': 'About Us | Creative Computers Ichalkaranji',
+  '/courses': 'Our Courses & Services | Creative Computers Ichalkaranji',
   '/gallery': 'Gallery | Creative Computers Lab & Showcase',
   '/workshops': 'Workshops Conducted | Creative Computers',
   '/contact': 'Contact Us | Mahasatta Chowk, Ichalkaranji',
   '/enquiry': 'Enquiry & Admissions | Creative Computers',
+};
+
+const ROUTE_DESCRIPTIONS: Record<string, string> = {
+  '/': 'Creative Computers, Ichalkaranji (Since 1999) — Master in Training & Placement. Industry-ready training in CAD Mechanical, Sheet Metal, Civil, Interior, Electrical, Textile, Packaging, SketchUp V-Ray, CAM, CNC/VMC/HMC, CAE & AI-Assisted Smart Manufacturing.',
+  '/about':
+    'Since 1999, Creative Computers in Ichalkaranji provides Total Solutions across CAD/CAM, CNC training, consultancy, job placement, and technical courseware.',
+  '/courses':
+    'Explore all 12 engineering courses and standard fees at Creative Computers, Ichalkaranji: CAD Mechanical, Sheet Metal, Civil, Interior, Electrical, Textile, Packaging, SketchUp V-Ray, CAM, CNC/VMC/HMC, CAE & AI Smart Manufacturing.',
+  '/gallery':
+    'Photos from Creative Computers practical CAD/CAM labs, industrial visits, and training sessions in Ichalkaranji.',
+  '/workshops':
+    'Hands-on CAD/CAM and CNC workshops conducted by Creative Computers at engineering colleges and institutes.',
+  '/contact':
+    'Visit Creative Computers at Mahasatta Chowk, Near Shantinath Jain Mandir, Ichalkaranji, or call +91 93725 55234.',
+  '/enquiry':
+    'Enquire online for CAD/CAM, CNC/VMC/HMC, CAE, and AI-enabled engineering training admissions at Creative Computers.',
 };
 
 const PageLoader: React.FC = () => (
@@ -49,13 +71,21 @@ const AnimatedRoutes: React.FC = () => {
   const pageVariants = makePageTransitionVariant(reducedMotion);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (!location.hash) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
     document.title =
       ROUTE_TITLES[location.pathname] ||
       (location.pathname.startsWith('/workshops/')
         ? 'Workshop Details | Creative Computers'
         : 'Creative Computers | Master in Training & Placement');
-  }, [location.pathname]);
+
+    const descMeta = document.querySelector('meta[name="description"]');
+    if (descMeta) {
+      const nextDesc = ROUTE_DESCRIPTIONS[location.pathname] || ROUTE_DESCRIPTIONS['/'];
+      descMeta.setAttribute('content', nextDesc);
+    }
+  }, [location.pathname, location.hash]);
 
   return (
     <>
@@ -89,6 +119,7 @@ const AnimatedRoutes: React.FC = () => {
             <Routes location={location}>
               <Route path="/" element={<HomePage />} />
               <Route path="/about" element={<AboutPage />} />
+              <Route path="/courses" element={<CoursesPage />} />
               <Route path="/gallery" element={<GalleryPage />} />
               <Route path="/workshops" element={<WorkshopsPage />} />
               <Route path="/workshops/:id" element={<WorkshopDetailPage />} />
@@ -103,16 +134,13 @@ const AnimatedRoutes: React.FC = () => {
   );
 };
 
-export function App() {
-  const { theme, toggleTheme } = useTheme();
-  const reducedMotion = useReducedMotion();
-  const isDesktop = useIsDesktop();
-  const isTouch = useIsTouchDevice();
-  const [mountChat, setMountChat] = useState(false);
+const LenisController: React.FC<{ disabled: boolean }> = ({ disabled }) => {
+  const location = useLocation();
+  const isCoursesRoute = location.pathname === '/courses';
 
-  // Enable Lenis smooth scrolling only on non-touch desktop & when reduced motion is off
   useEffect(() => {
-    if (reducedMotion || !isDesktop || isTouch) return;
+    // Disable Lenis on /courses so native CSS scroll-snap-type: y proximity works without JS hijacking
+    if (disabled || isCoursesRoute) return;
     let cancelled = false;
     let rafId = 0;
     let lenisInstance: { raf: (t: number) => void; destroy: () => void } | null = null;
@@ -135,7 +163,44 @@ export function App() {
       cancelAnimationFrame(rafId);
       lenisInstance?.destroy();
     };
-  }, [reducedMotion, isDesktop, isTouch]);
+  }, [disabled, isCoursesRoute]);
+
+  return null;
+};
+
+export function App() {
+  const reducedMotion = useReducedMotion();
+  const isDesktop = useIsDesktop();
+  const isTouch = useIsTouchDevice();
+  const [mountChat, setMountChat] = useState(false);
+
+  // Build structured data email and department contactPoint entries at runtime
+  useEffect(() => {
+    const primaryEmail = getPrimaryContactEmail();
+    const visibleEmails = getVisibleContactEmails();
+    const ldEl = document.querySelector('script[type="application/ld+json"]');
+    if (!ldEl?.textContent) return;
+    try {
+      const schema = JSON.parse(ldEl.textContent);
+      if (visibleEmails.length > 0 && primaryEmail) {
+        schema.email = primaryEmail.address;
+        schema.contactPoint = visibleEmails.map((entry) => ({
+          '@type': 'ContactPoint',
+          contactType: entry.label,
+          email: entry.address,
+          telephone: siteConfig.contact.phoneDisplay,
+          areaServed: 'IN',
+          availableLanguage: ['English', 'Marathi', 'Hindi'],
+        }));
+      } else {
+        delete schema.email;
+        delete schema.contactPoint;
+      }
+      ldEl.textContent = JSON.stringify(schema);
+    } catch {
+      // Ignore malformed JSON-LD
+    }
+  }, []);
 
   // Defer mounting AskCreativeAiWidget until idle / user scroll (after initial mobile TBT window)
   useEffect(() => {
@@ -151,7 +216,11 @@ export function App() {
   return (
     <LazyMotion features={domAnimation}>
       <BrowserRouter>
-        <div className="min-h-screen dark-section-bg [.light_&]:bg-[#F4F8FF] relative selection:bg-[#29B6FF]/30">
+        <LenisController disabled={reducedMotion || !isDesktop || isTouch} />
+        <div
+          data-surface="light"
+          className="min-h-screen app-shell-bg surface-light relative selection:bg-[#29B6FF]/25"
+        >
           {isDesktop && <Preloader />}
           {isDesktop && !reducedMotion && (
             <Suspense fallback={null}>
@@ -159,7 +228,7 @@ export function App() {
             </Suspense>
           )}
           <CursorGlow />
-          <Navbar theme={theme} onToggleTheme={toggleTheme} />
+          <Navbar />
           <AnimatedRoutes />
           <Footer />
           <FloatingActions />

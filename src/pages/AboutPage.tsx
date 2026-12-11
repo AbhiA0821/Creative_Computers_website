@@ -109,43 +109,53 @@ const AboutPage: React.FC = () => {
   const facultyVisible = useSmartInView(facultyRef);
 
   return (
-    <div className="pt-28 pb-20">
-      <div className="max-w-container mx-auto px-4 sm:px-6 space-y-20">
-        {/* Hero Header + Story + Service Area Chips + IEA Trust Badge */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+    <div className="pb-20">
+      {/* Dark-Surface About Hero (fixed light text regardless of site theme) */}
+      <section
+        data-surface="dark"
+        className="hero-gradient-bg surface-dark pt-28 pb-16 sm:pb-20 text-white"
+      >
+        <div className="site-container grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 space-y-5">
             <div className="flex flex-wrap items-center gap-2.5">
               <AiChipBadge label={story.badgeLabel} />
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#D8403C]/15 border border-[#D8403C]/35 text-xs font-semibold text-[#F69895] [.light_&]:text-[#B42A26]">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#D8403C] shrink-0" />
+              <span
+                style={{
+                  backgroundColor: 'var(--surface-badge-red-bg)',
+                  borderColor: 'var(--surface-badge-red-border)',
+                  color: 'var(--surface-badge-red-text)',
+                }}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold"
+              >
+                <ShieldCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>{story.trustBadge}</span>
               </span>
             </div>
 
-            <h1 className="font-heading font-extrabold text-white [.light_&]:text-[#0A1A3F]">
+            <h1 className="font-heading font-extrabold text-[var(--surface-heading)]">
               <SplitTextReveal text={story.headingStart} delay={0.05} immediate />{' '}
               <SplitTextReveal
                 text={story.headingHighlight}
                 delay={0.18}
                 immediate
-                className="gradient-text-cyan"
+                className="text-gradient"
               />
             </h1>
 
-            <p className="text-lg sm:text-xl font-semibold text-[#29B6FF] [.light_&]:text-[#0B5FB5]">
+            <p className="text-lg sm:text-xl font-semibold text-[var(--surface-eyebrow)]">
               {story.tagline}
             </p>
 
             <RevealBox delay={0.15}>
-              <p className="text-base text-[#DCE6F7] [.light_&]:text-[#334766] leading-relaxed max-w-[65ch]">
+              <p className="text-base text-[var(--surface-body)] leading-relaxed max-w-[65ch]">
                 {story.storyText}
               </p>
             </RevealBox>
 
             {/* Service Areas Animated Chip List */}
             <div ref={chipsRef} className="space-y-2.5 pt-1">
-              <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#29B6FF] [.light_&]:text-[#0B5FB5] flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-[#D8403C]" />
+              <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--surface-eyebrow)] flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5 text-[#FF9C99]" aria-hidden="true" />
                 <span>{story.serviceAreasHeading}</span>
               </p>
               <div className="flex flex-wrap gap-2">
@@ -159,7 +169,12 @@ const AboutPage: React.FC = () => {
                       delay: reducedMotion ? 0 : idx * chipStagger,
                       ease: MOTION_EASE,
                     }}
-                    className="px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 [.light_&]:bg-white border border-white/15 [.light_&]:border-[#0B5FB5]/20 text-[#DCE6F7] [.light_&]:text-[#0A1A3F]"
+                    style={{
+                      backgroundColor: 'var(--surface-chip-bg)',
+                      borderColor: 'var(--surface-chip-border)',
+                      color: 'var(--surface-chip-text)',
+                    }}
+                    className="px-3 py-1.5 rounded-full text-xs font-semibold border"
                   >
                     {area}
                   </m.span>
@@ -177,7 +192,7 @@ const AboutPage: React.FC = () => {
               </Link>
               <Link
                 to="/workshops"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-[12px] border border-[#29B6FF]/50 text-sm font-semibold text-white [.light_&]:text-[#0A1A3F] hover:bg-[#29B6FF] hover:text-[#061230] transition-colors press-feedback"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-[12px] border border-[#29B6FF]/60 text-sm font-semibold text-white hover:bg-[#29B6FF] hover:text-[#061230] transition-colors press-feedback"
               >
                 <span>Explore Workshops</span>
               </Link>
@@ -185,35 +200,103 @@ const AboutPage: React.FC = () => {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="rounded-[20px] overflow-hidden border border-white/15 [.light_&]:border-[#0B5FB5]/20 shadow-2xl group">
-              <ClipImageReveal
-                src="/assets/site/banner-smart-manufacturing.webp"
-                alt="Creative Computers Ichalkaranji Smart Manufacturing & CAD CAM CAE Banner"
-                width={896}
-                height={1200}
-                parallax
-                loading="eager"
-                imgClassName="w-full h-[380px] object-cover transition-transform duration-500 group-hover:scale-105"
-              />
+            <div
+              className={`relative rounded-[20px] border border-white/15 bg-[#061230]/60 shadow-2xl group max-w-[440px] lg:max-w-[480px] mx-auto ${
+                reducedMotion ? '' : 'animate-poster-float'
+              }`}
+            >
+              <div className="relative rounded-[20px] overflow-hidden">
+                <ClipImageReveal
+                  src="/assets/site/banner-smart-manufacturing.webp"
+                  alt="Creative Computers Ichalkaranji Global Technology for Innovative Engineers — CAD / CAM / CAE & CNC / VMC / HMC Banner"
+                  width={896}
+                  height={1200}
+                  parallax={false}
+                  loading="eager"
+                  className="w-full"
+                  imgClassName="w-full h-auto block object-contain"
+                />
+
+                {/* Subtle light-sweep highlight over full banner */}
+                {!reducedMotion && (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] bg-gradient-to-r from-transparent via-white/15 to-transparent skew-x-[-18deg]"
+                  />
+                )}
+
+                {/* Percentage-positioned interactive hotspots relative to image box */}
+                {[
+                  {
+                    id: 'ai',
+                    label: 'AI-Assisted Workflows',
+                    pos: 'top-[22%] left-[50%]',
+                  },
+                  {
+                    id: 'robot',
+                    label: 'AI-Optimized CAM Paths',
+                    pos: 'top-[47%] left-[64%]',
+                  },
+                  {
+                    id: 'cadcam',
+                    label: 'CAD / CAM / CAE & CNC',
+                    pos: 'top-[80%] left-[10%]',
+                  },
+                ].map((spot) => (
+                  <div
+                    key={spot.id}
+                    className={`absolute ${spot.pos} -translate-x-1/2 -translate-y-1/2 z-10 group/spot`}
+                  >
+                    <button
+                      type="button"
+                      aria-label={spot.label}
+                      className="relative w-5 h-5 rounded-full bg-[#29B6FF]/90 border-2 border-white shadow-lg flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    >
+                      {!reducedMotion && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-0 rounded-full bg-[#29B6FF] animate-ping opacity-60"
+                        />
+                      )}
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#061230]" />
+                    </button>
+                    <span className="pointer-events-none opacity-0 group-hover/spot:opacity-100 group-focus-within/spot:opacity-100 transition-opacity duration-200 absolute left-1/2 -translate-x-1/2 bottom-full mb-1.5 px-2.5 py-1 rounded-lg bg-[#061230]/95 border border-[#29B6FF]/45 text-[11px] font-semibold text-white whitespace-nowrap shadow-lg">
+                      {spot.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Static Quote Banner */}
+      <div className="site-container pt-14 space-y-20">
+        {/* Static Quote Banner (Dark Surface scoped) */}
         <RevealBox>
-          <section className="glass-card p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 border-l-4 border-l-[#29B6FF]">
+          <section
+            data-surface="dark"
+            className="glass-card-dark surface-dark p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 border-l-4 border-l-[#29B6FF]"
+          >
             <div className="flex items-start gap-4">
               <Quote className="w-8 h-8 text-[#29B6FF] shrink-0 mt-1" aria-hidden="true" />
               <div>
-                <p className="font-heading text-lg sm:text-xl font-bold text-white [.light_&]:text-[#0A1A3F]">
+                <p className="font-heading text-lg sm:text-xl font-bold text-[var(--surface-heading)]">
                   &ldquo;{aboutQuote.text}&rdquo;
                 </p>
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#29B6FF] [.light_&]:text-[#0B5FB5] mt-1">
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--surface-eyebrow)] mt-1">
                   — {aboutQuote.author}
                 </p>
               </div>
             </div>
-            <span className="shrink-0 px-3 py-1 rounded-full text-xs font-semibold bg-[#D8403C]/15 text-[#D8403C] border border-[#D8403C]/30">
+            <span
+              style={{
+                backgroundColor: 'var(--surface-badge-red-bg)',
+                borderColor: 'var(--surface-badge-red-border)',
+                color: 'var(--surface-badge-red-text)',
+              }}
+              className="shrink-0 px-3 py-1 rounded-full text-xs font-semibold border"
+            >
               Serving Engineers Since {FOUNDED_YEAR}
             </span>
           </section>
@@ -246,10 +329,10 @@ const AboutPage: React.FC = () => {
                   >
                     <Icon className="w-6 h-6" />
                   </div>
-                  <h2 className="font-heading text-lg font-bold text-white [.light_&]:text-[#0A1A3F]">
+                  <h2 className="font-heading text-lg font-bold text-[#0A1A3F]">
                     {card.title}
                   </h2>
-                  <p className="text-sm text-[#DCE6F7] [.light_&]:text-[#334766] leading-relaxed">
+                  <p className="text-sm text-[#334766] leading-relaxed">
                     {card.text}
                   </p>
                 </TiltCard>
@@ -265,7 +348,6 @@ const AboutPage: React.FC = () => {
               eyebrow="Complete Engineering Ecosystem"
               title="All Facilities"
               highlight="Under One Roof"
-              theme="dark"
             />
           </div>
 
@@ -290,7 +372,7 @@ const AboutPage: React.FC = () => {
                     <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#0B5FB5] to-[#29B6FF] text-white flex items-center justify-center shadow-md transition-transform duration-300 group-hover:-translate-y-1">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <h3 className="font-heading text-sm font-bold text-white [.light_&]:text-[#0A1A3F]">
+                    <h3 className="font-heading text-sm font-bold text-[#0A1A3F]">
                       {item.title}
                     </h3>
                   </TiltCard>
@@ -307,7 +389,6 @@ const AboutPage: React.FC = () => {
               eyebrow="Core Domain Coverage"
               title="Areas of"
               highlight="Expertise"
-              theme="dark"
             />
           </div>
 
@@ -327,8 +408,8 @@ const AboutPage: React.FC = () => {
                 }}
                 className="glass-card card-gradient-orbit px-5 py-4 flex items-center gap-3"
               >
-                <span className="w-2.5 h-2.5 rounded-full bg-[#29B6FF] shrink-0" aria-hidden="true" />
-                <span className="font-heading text-sm sm:text-base font-bold text-white [.light_&]:text-[#0A1A3F]">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#0B5FB5] shrink-0" aria-hidden="true" />
+                <span className="font-heading text-sm sm:text-base font-bold text-[#0A1A3F]">
                   {area}
                 </span>
               </m.div>
@@ -343,9 +424,8 @@ const AboutPage: React.FC = () => {
               eyebrow="Interactive Architecture"
               title="AI-Enabled Smart"
               highlight="Manufacturing Pipeline"
-              theme="dark"
             />
-            <span className="text-xs text-[#B8C4DB] [.light_&]:text-[#334766]">
+            <span className="text-xs text-[#475569]">
               Click any stage node to inspect the workflow
             </span>
           </div>
@@ -361,29 +441,25 @@ const AboutPage: React.FC = () => {
                   onClick={() => setActiveNode(idx)}
                   className={`p-4 rounded-2xl border text-left transition-all press-feedback ${
                     isSelected
-                      ? 'bg-[#0B5FB5]/30 [.light_&]:bg-[#0B5FB5] text-white border-[#29B6FF] shadow-cyan-glow'
-                      : 'bg-white/5 [.light_&]:bg-[#F4F8FF] border-white/10 [.light_&]:border-[#0B5FB5]/15 hover:border-[#29B6FF]/60'
+                      ? 'bg-[#0B5FB5] text-white border-[#29B6FF] shadow-cyan-glow'
+                      : 'bg-[#F4F8FF] border-[#0B5FB5]/15 text-[#0A1A3F] hover:border-[#29B6FF]'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-2">
                     <Icon
                       className={`w-5 h-5 ${
-                        isSelected
-                          ? 'text-[#29B6FF] [.light_&]:text-white'
-                          : 'text-[#DCE6F7] [.light_&]:text-[#0B5FB5]'
+                        isSelected ? 'text-white' : 'text-[#0B5FB5]'
                       }`}
                     />
                     <span
                       className={`font-heading text-xs font-bold ${
-                        isSelected
-                          ? 'text-[#29B6FF] [.light_&]:text-white'
-                          : 'text-[#29B6FF] [.light_&]:text-[#0B5FB5]'
+                        isSelected ? 'text-white' : 'text-[#0B5FB5]'
                       }`}
                     >
                       {node.step}
                     </span>
                   </div>
-                  <p className="font-heading text-xs sm:text-sm font-bold leading-snug">
+                  <p className="font-heading text-xs sm:text-sm font-bold leading-snug text-inherit">
                     {node.title}
                   </p>
                 </button>
@@ -396,19 +472,19 @@ const AboutPage: React.FC = () => {
             initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: MOTION_DURATION.micro, ease: MOTION_EASE }}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center p-5 sm:p-6 rounded-2xl bg-[#061230]/75 [.light_&]:bg-[#F4F8FF] border border-white/15 [.light_&]:border-[#0B5FB5]/20"
+            className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center p-5 sm:p-6 rounded-2xl bg-[#F4F8FF] border border-[#0B5FB5]/20"
           >
             <div className="lg:col-span-7 space-y-3">
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#29B6FF]/15 text-xs font-semibold uppercase tracking-[0.1em] text-[#29B6FF] [.light_&]:text-[#0B5FB5]">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0B5FB5]/10 text-xs font-semibold uppercase tracking-[0.1em] text-[#0B5FB5]">
                 Stage {current.step} • Active Workflow
               </span>
-              <h3 className="font-heading text-xl font-bold text-white [.light_&]:text-[#0A1A3F]">
+              <h3 className="font-heading text-xl font-bold text-[#0A1A3F]">
                 {current.title}
               </h3>
-              <p className="text-sm sm:text-base text-[#DCE6F7] [.light_&]:text-[#334766] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#334766] leading-relaxed">
                 {current.detail}
               </p>
-              <p className="text-xs font-semibold text-[#29B6FF] [.light_&]:text-[#0B5FB5]">
+              <p className="text-xs font-semibold text-[#0B5FB5]">
                 {current.telemetry}
               </p>
             </div>
@@ -433,7 +509,6 @@ const AboutPage: React.FC = () => {
               title={`${story.years}+ years of`}
               highlight="Engineering Training"
               subtitle={`Tracing our foundation in ${FOUNDED_YEAR} to modern AI-enabled CAD, CAM, and CNC instruction today.`}
-              theme="dark"
             />
           </div>
 
@@ -471,23 +546,32 @@ const AboutPage: React.FC = () => {
                       delay: reducedMotion ? 0 : i * 0.14,
                       ease: MOTION_EASE,
                     }}
-                    className="hidden lg:flex absolute top-1.5 left-6 w-4 h-4 rounded-full bg-[#29B6FF] ring-4 ring-[#0A1A3F] [.light_&]:ring-[#F4F8FF] z-10"
+                    className="hidden lg:flex absolute top-1.5 left-6 w-4 h-4 rounded-full bg-[#29B6FF] ring-4 ring-[#F4F8FF] z-10"
                   />
 
-                  <div className="glass-card card-gradient-orbit p-6 border-t-2 border-t-[#29B6FF] h-full">
+                  <div className="light-card card-gradient-orbit p-6 border-t-2 border-t-[#29B6FF] h-full">
                     <span
+                      style={
+                        item.isPlaceholder
+                          ? undefined
+                          : {
+                              backgroundColor: 'var(--surface-badge-red-bg)',
+                              borderColor: 'var(--surface-badge-red-border)',
+                              color: 'var(--surface-badge-red-text)',
+                            }
+                      }
                       className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold ${
                         item.isPlaceholder
-                          ? 'bg-white/10 [.light_&]:bg-[#E8EDF5] text-[#B8C4DB] [.light_&]:text-[#334766]'
-                          : 'bg-[#D8403C]/15 text-[#D8403C]'
+                          ? 'bg-[#E8EDF5] text-[#334766]'
+                          : 'border'
                       }`}
                     >
                       {item.year}
                     </span>
-                    <h3 className="mt-3 font-heading text-base font-bold text-white [.light_&]:text-[#0A1A3F]">
+                    <h3 className="mt-3 font-heading text-base font-bold text-[#0A1A3F]">
                       {item.title}
                     </h3>
-                    <p className="mt-2 text-sm text-[#DCE6F7] [.light_&]:text-[#334766] leading-relaxed">
+                    <p className="mt-2 text-sm text-[#334766] leading-relaxed">
                       {item.description}
                     </p>
                   </div>
@@ -502,11 +586,10 @@ const AboutPage: React.FC = () => {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <SectionHeading
               eyebrow="Mentorship Team"
-              title="Trainers &amp;"
+              title="Trainers &"
               highlight="Domain Specialists"
-              theme="dark"
             />
-            <span className="text-xs text-[#B8C4DB] [.light_&]:text-[#334766]">
+            <span className="text-xs text-[#475569]">
               Editable placeholder profiles
             </span>
           </div>
@@ -523,23 +606,23 @@ const AboutPage: React.FC = () => {
                   ease: MOTION_EASE,
                 }}
               >
-                <TiltCard className="group glass-card p-6 space-y-3 h-full">
+                <TiltCard className="group light-card p-6 space-y-3 h-full">
                   <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#0B5FB5] to-[#29B6FF] text-white flex items-center justify-center transition-transform duration-300 group-hover:-translate-y-1">
                     <UserCheck className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="font-heading text-base font-bold text-white [.light_&]:text-[#0A1A3F]">
+                    <h3 className="font-heading text-base font-bold text-[#0A1A3F]">
                       {f.name}
                     </h3>
-                    <p className="text-xs font-semibold text-[#29B6FF] [.light_&]:text-[#0B5FB5]">
+                    <p className="text-xs font-semibold text-[#0B5FB5]">
                       {f.designation}
                     </p>
                   </div>
-                  <p className="text-xs font-semibold text-[#D8403C]">{f.experience}</p>
-                  <p className="text-xs text-[#B8C4DB] [.light_&]:text-[#334766]">
+                  <p className="text-xs font-semibold text-[#B42A26]">{f.experience}</p>
+                  <p className="text-xs text-[#475569]">
                     <strong>Focus:</strong> {f.expertise}
                   </p>
-                  <p className="text-sm text-[#DCE6F7] [.light_&]:text-[#334766] leading-relaxed">
+                  <p className="text-sm text-[#334766] leading-relaxed">
                     {f.bio}
                   </p>
                 </TiltCard>
@@ -553,9 +636,8 @@ const AboutPage: React.FC = () => {
           <div className="mb-10">
             <SectionHeading
               eyebrow="Infrastructure"
-              title="Labs &amp;"
+              title="Labs &"
               highlight="Training Facilities"
-              theme="dark"
             />
           </div>
 
@@ -573,10 +655,10 @@ const AboutPage: React.FC = () => {
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#061230]/75 via-transparent to-transparent" />
                 </div>
                 <div className="p-5 space-y-2">
-                  <h3 className="font-heading text-base font-bold text-white [.light_&]:text-[#0A1A3F]">
+                  <h3 className="font-heading text-base font-bold text-[#0A1A3F]">
                     {fac.title}
                   </h3>
-                  <p className="text-sm text-[#DCE6F7] [.light_&]:text-[#334766]">{fac.desc}</p>
+                  <p className="text-sm text-[#334766]">{fac.desc}</p>
                 </div>
               </div>
             ))}

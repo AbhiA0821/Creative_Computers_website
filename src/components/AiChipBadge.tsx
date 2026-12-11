@@ -12,9 +12,14 @@ export const AiChipBadge: React.FC<AiChipBadgeProps> = ({
 }) => {
   return (
     <div
-      className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 [.light_&]:bg-[#0B5FB5]/10 border border-[#29B6FF]/40 text-xs font-semibold uppercase tracking-[0.12em] text-[#29B6FF] [.light_&]:text-[#0B5FB5] ${className}`}
+      style={{
+        backgroundColor: 'var(--surface-badge-cyan-bg)',
+        borderColor: 'var(--surface-badge-cyan-border)',
+        color: 'var(--surface-badge-cyan-text)',
+      }}
+      className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-semibold uppercase tracking-[0.12em] ${className}`}
     >
-      <Cpu className="w-3.5 h-3.5 text-[#29B6FF] [.light_&]:text-[#0B5FB5]" />
+      <Cpu className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
       <span>{label}</span>
     </div>
   );

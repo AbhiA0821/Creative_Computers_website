@@ -7,8 +7,11 @@ import { RevealBox } from '@/motion';
 
 export const CtaBannerSection: React.FC = () => {
   return (
-    <section className="relative z-10 py-14 sm:py-20 dark-section-bg">
-      <div className="max-w-container mx-auto px-4 sm:px-6">
+    <section
+      data-surface="dark"
+      className="relative z-10 py-14 sm:py-20 dark-section-bg surface-dark text-white"
+    >
+      <div className="site-container">
         <RevealBox className="rounded-[20px] cta-vibrant-gradient p-8 sm:p-12 shadow-2xl text-white">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-3">

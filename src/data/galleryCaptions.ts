@@ -19,7 +19,7 @@ export const GALLERY_CAPTIONS: Record<string, ImageCaptionEntry> = {
       'Opening ceremony beside a blue CNC machine marked "200 3A" with a floral garland.\nPrinted label reads: "Opening Ceremony of CNC Machine @IEA Building By Shri: Raju Kage Sir."',
     alt: 'Opening Ceremony of CNC Machine @IEA Building By Shri: Raju Kage Sir',
     needsReview: true,
-  },s
+  },
   '/assets/gallery/company/02.jpeg': {
     title: 'Conference Room Presentation & Group Meet',
     caption:

@@ -1,6 +1,6 @@
 import React, { Suspense, useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import * as THREE from 'three';
+import { ExtrudeGeometry, Group, MathUtils, Mesh, Path, Points, Shape } from 'three';
 
 const DesktopDreiExtras = React.lazy(() => import('./DesktopDreiExtras'));
 
@@ -25,7 +25,7 @@ interface MeshQualityProps {
  * avoiding custom shader compilation overhead.
  */
 const MobileParticles: React.FC<{ reducedMotion: boolean }> = ({ reducedMotion }) => {
-  const pointsRef = useRef<THREE.Points>(null);
+  const pointsRef = useRef<Points>(null);
 
   const positions = useMemo(() => {
     const count = 16;
@@ -73,11 +73,11 @@ const CircuitGearMesh: React.FC<MeshQualityProps> = ({
   reducedMotion,
   touchTiltRef,
 }) => {
-  const gearRef = useRef<THREE.Group>(null);
-  const ringRef = useRef<THREE.Mesh>(null);
+  const gearRef = useRef<Group>(null);
+  const ringRef = useRef<Mesh>(null);
 
   const gearGeometry = useMemo(() => {
-    const shape = new THREE.Shape();
+    const shape = new Shape();
     const teeth = 14;
     const outerRadius = 1.65;
     const rootRadius = 1.32;
@@ -102,11 +102,11 @@ const CircuitGearMesh: React.FC<MeshQualityProps> = ({
     }
     shape.closePath();
 
-    const hole = new THREE.Path();
+    const hole = new Path();
     hole.absarc(0, 0, innerHole, 0, Math.PI * 2, true);
     shape.holes.push(hole);
 
-    const extrude = new THREE.ExtrudeGeometry(shape, {
+    const extrude = new ExtrudeGeometry(shape, {
       depth: 0.34,
       bevelEnabled: !isMobile,
       bevelThickness: 0.05,
@@ -135,15 +135,15 @@ const CircuitGearMesh: React.FC<MeshQualityProps> = ({
         const t = state.clock.elapsedTime;
         const targetY = Math.sin(t * 0.55) * 0.14 + touchTiltRef.current.x;
         const targetX = Math.cos(t * 0.45) * 0.08 + touchTiltRef.current.y;
-        gearRef.current.rotation.y = THREE.MathUtils.lerp(gearRef.current.rotation.y, targetY, 0.05);
-        gearRef.current.rotation.x = THREE.MathUtils.lerp(gearRef.current.rotation.x, targetX, 0.05);
+        gearRef.current.rotation.y = MathUtils.lerp(gearRef.current.rotation.y, targetY, 0.05);
+        gearRef.current.rotation.x = MathUtils.lerp(gearRef.current.rotation.x, targetX, 0.05);
       } else {
-        gearRef.current.rotation.y = THREE.MathUtils.lerp(
+        gearRef.current.rotation.y = MathUtils.lerp(
           gearRef.current.rotation.y,
           state.pointer.x * 0.35,
           0.05
         );
-        gearRef.current.rotation.x = THREE.MathUtils.lerp(
+        gearRef.current.rotation.x = MathUtils.lerp(
           gearRef.current.rotation.x,
           -state.pointer.y * 0.22,
           0.05
@@ -217,8 +217,8 @@ const CncAndCadWireframes: React.FC<{ isMobile: boolean; reducedMotion: boolean 
   isMobile,
   reducedMotion,
 }) => {
-  const wireRef = useRef<THREE.Mesh>(null);
-  const spindleRef = useRef<THREE.Group>(null);
+  const wireRef = useRef<Mesh>(null);
+  const spindleRef = useRef<Group>(null);
 
   useFrame((state, delta) => {
     if (reducedMotion) return;
@@ -274,6 +274,23 @@ const CncAndCadWireframes: React.FC<{ isMobile: boolean; reducedMotion: boolean 
   );
 };
 
+const FirstFrameNotifier: React.FC<{
+  compiledRef: React.MutableRefObject<boolean>;
+  onReady?: () => void;
+}> = ({ compiledRef, onReady }) => {
+  const firedRef = useRef(false);
+
+  useFrame(() => {
+    if (firedRef.current || !compiledRef.current) return;
+    firedRef.current = true;
+    window.requestAnimationFrame(() => {
+      onReady?.();
+    });
+  });
+
+  return null;
+};
+
 const HeroScene3D: React.FC<HeroScene3DProps> = ({
   isMobile = false,
   isTouch = false,
@@ -285,6 +302,7 @@ const HeroScene3D: React.FC<HeroScene3DProps> = ({
   const touchTiltRef = useRef({ x: 0, y: 0 });
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const cleanupRef = useRef<(() => void) | null>(null);
+  const compiledRef = useRef(false);
 
   useEffect(() => {
     return () => {
@@ -304,8 +322,8 @@ const HeroScene3D: React.FC<HeroScene3DProps> = ({
     const dx = (t.clientX - touchStartRef.current.x) / 140;
     const dy = (t.clientY - touchStartRef.current.y) / 140;
     touchTiltRef.current = {
-      x: THREE.MathUtils.clamp(dx, -0.35, 0.35),
-      y: THREE.MathUtils.clamp(dy, -0.2, 0.2),
+      x: MathUtils.clamp(dx, -0.35, 0.35),
+      y: MathUtils.clamp(dy, -0.2, 0.2),
     };
   };
 
@@ -320,6 +338,9 @@ const HeroScene3D: React.FC<HeroScene3DProps> = ({
       ? 'demand'
       : 'always';
 
+  const antialiasOnNativeDpr =
+    typeof window !== 'undefined' ? (window.devicePixelRatio || 1) <= 1 : true;
+
   return (
     <div
       className="w-full h-full md:min-h-[360px]"
@@ -332,17 +353,17 @@ const HeroScene3D: React.FC<HeroScene3DProps> = ({
       <Canvas
         frameloop={frameloop}
         camera={{
-          position: isMobile ? [0, 0.15, 6.7] : [0, 0.2, 6.2],
+          position: [0, 0.2, 6.2],
           fov: 44,
         }}
-        dpr={isMobile ? 1 : [1, 1.5]}
+        dpr={[1, 1.5]}
         gl={{
-          antialias: isMobile ? false : true,
+          antialias: antialiasOnNativeDpr,
           alpha: true,
           powerPreference: isMobile ? 'low-power' : 'high-performance',
         }}
         style={{ width: '100%', height: '100%', display: 'block' }}
-        onCreated={({ gl }) => {
+        onCreated={({ gl, scene, camera }) => {
           const canvas = gl.domElement;
           const handleContextLost = (ev: Event) => {
             ev.preventDefault();
@@ -352,11 +373,14 @@ const HeroScene3D: React.FC<HeroScene3DProps> = ({
           cleanupRef.current = () => {
             canvas.removeEventListener('webglcontextlost', handleContextLost);
           };
-          window.requestAnimationFrame(() => {
-            onReady?.();
-          });
+
+          // Compile all shader programs before the first visible frame, then render frame 0
+          gl.compile(scene, camera);
+          gl.render(scene, camera);
+          compiledRef.current = true;
         }}
       >
+        <FirstFrameNotifier compiledRef={compiledRef} onReady={onReady} />
         {isMobile ? (
           <>
             <ambientLight intensity={1.05} />

@@ -22,10 +22,11 @@ export const SoftwareMarqueeSection: React.FC = () => {
   return (
     <section
       ref={sectionRef}
+      data-surface="dark"
       data-paused={!inView ? 'true' : undefined}
-      className="relative z-10 py-10 bg-[#061230] border-y border-white/10 overflow-hidden"
+      className="relative z-10 py-10 bg-[#061230] surface-dark border-y border-white/10 overflow-hidden"
     >
-      <div className="max-w-container mx-auto px-4 sm:px-6 mb-5 flex items-center justify-between">
+      <div className="site-container mb-5 flex items-center justify-between">
         <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#29B6FF]">
           Core Tools &amp; Technologies Covered
         </span>

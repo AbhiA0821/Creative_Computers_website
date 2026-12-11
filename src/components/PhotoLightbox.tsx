@@ -145,7 +145,7 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
         if (diff < -50) handleNext();
         setTouchStartX(null);
       }}
-      className="fixed inset-0 z-[80] bg-[#061230]/95 backdrop-blur-xl flex flex-col justify-between p-4 sm:p-6"
+      className="fixed inset-0 z-[80] bg-[#061230]/96 flex flex-col justify-between p-4 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-label={current.title}
@@ -201,7 +201,7 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
             type="button"
             onClick={handleClose}
             aria-label="Close photo viewer"
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#D8403C] hover:bg-[#c2332f] text-white text-xs font-semibold ml-1 press-feedback"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#C6332F] hover:bg-[#B42A26] text-white text-xs font-semibold ml-1 press-feedback"
           >
             <X className="w-4 h-4" />
             <span>Close</span>

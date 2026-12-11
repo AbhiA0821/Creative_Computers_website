@@ -60,7 +60,7 @@ export const FloatingActions: React.FC = () => {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="WhatsApp Creative Computers"
-        className={`relative h-11 px-3.5 sm:px-4 rounded-full bg-[#25D366] hover:bg-[#1ebe5a] text-white font-semibold text-xs inline-flex items-center gap-2 shadow-lg transition-transform hover:scale-105 press-feedback ${
+        className={`relative h-11 px-3.5 sm:px-4 rounded-full bg-[#15803D] hover:bg-[#166534] text-white font-semibold text-xs inline-flex items-center gap-2 shadow-lg transition-transform hover:scale-105 press-feedback ${
           isIdle && !reducedMotion ? 'animate-whatsapp-pulse' : ''
         }`}
       >
@@ -71,7 +71,7 @@ export const FloatingActions: React.FC = () => {
       <a
         href={siteConfig.contact.phoneHref}
         aria-label="Call Creative Computers"
-        className="h-11 px-3.5 sm:px-4 rounded-full bg-[#D8403C] hover:bg-[#c2332f] text-white font-semibold text-xs inline-flex items-center gap-2 shadow-red-glow transition-transform hover:scale-105 press-feedback"
+        className="h-11 px-3.5 sm:px-4 rounded-full bg-[#C6332F] hover:bg-[#B42A26] text-white font-semibold text-xs inline-flex items-center gap-2 shadow-red-glow transition-transform hover:scale-105 press-feedback"
       >
         <Phone className="w-4 h-4 shrink-0" />
         <span className="hidden sm:inline">Call Us</span>

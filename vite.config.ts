@@ -1,9 +1,30 @@
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 
+function hero3DPreloadPlugin(): Plugin {
+  return {
+    name: 'hero-3d-modulepreload',
+    enforce: 'post',
+    transformIndexHtml(html, ctx) {
+      if (!ctx.bundle) return html;
+      const tags: string[] = [];
+      for (const chunk of Object.values(ctx.bundle)) {
+        if (
+          chunk.type === 'chunk' &&
+          (chunk.fileName.includes('three-vendor') || chunk.fileName.includes('HeroScene3D'))
+        ) {
+          tags.push(`    <link rel="modulepreload" crossorigin href="/${chunk.fileName}" />`);
+        }
+      }
+      if (tags.length === 0) return html;
+      return html.replace('</head>', `${tags.join('\n')}\n  </head>`);
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), hero3DPreloadPlugin()],
   server: {
     host: true,
     port: 5173,
@@ -20,13 +41,8 @@ export default defineConfig({
     },
   },
   build: {
-    modulePreload: {
-      resolveDependencies: (_filename, deps) => {
-        return deps.filter(
-          (dep) => !dep.includes('three-vendor') && !dep.includes('gsap-vendor')
-        );
-      },
-    },
+    minify: 'esbuild',
+    modulePreload: true,
     rollupOptions: {
       output: {
         manualChunks(id) {

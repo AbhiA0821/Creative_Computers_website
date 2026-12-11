@@ -1,4 +1,4 @@
-import { COURSES } from './courses';
+import { COURSES, formatFeeInr } from './courses';
 import { PAST_WORKSHOPS, getWorkshopsSummaryCounts } from './pastWorkshops';
 import {
   ABOUT_CORE_CARDS,
@@ -8,7 +8,13 @@ import {
   TRUST_BADGE_TEXT,
   getAboutStory,
 } from './aboutContent';
-import { FOUNDED_YEAR, getYearsOfExperience, siteConfig } from '@/config/siteConfig';
+import {
+  FOUNDED_YEAR,
+  getPrimaryContactEmail,
+  getVisibleContactEmails,
+  getYearsOfExperience,
+  siteConfig,
+} from '@/config/siteConfig';
 
 export interface AiReply {
   text: string;
@@ -73,15 +79,36 @@ export function queryCreativeAiKnowledgeBase(input: string): AiReply {
   }
 
   if (
+    q.includes('email') ||
+    q.includes('mail') ||
+    q.includes('department') ||
+    q.includes('write')
+  ) {
+    const visibleEmails = getVisibleContactEmails();
+    if (visibleEmails.length > 0) {
+      const deptLines = visibleEmails
+        .map((e) => `• ${e.label}: ${e.address} (${e.purpose})`)
+        .join('\n');
+      return {
+        text: `You can write to our departments directly:\n${deptLines}\n\nFor the fastest reply, call or WhatsApp us on ${siteConfig.contact.phoneDisplay}.`,
+        suggestedAction: { label: 'View Write to Us Contacts', to: '/contact#write-to-us' },
+      };
+    }
+  }
+
+  if (
     q.includes('location') ||
     q.includes('address') ||
     q.includes('where') ||
     q.includes('map') ||
-    q.includes('ichalkaranji')
+    q.includes('ichalkaranji') ||
+    q.includes('contact')
   ) {
+    const primaryEmail = getPrimaryContactEmail();
+    const emailNote = primaryEmail ? ` Email (${primaryEmail.label}): ${primaryEmail.address}.` : '';
     return {
-      text: `Creative Computers (Since ${FOUNDED_YEAR} • ${years}+ years • ${TRUST_BADGE_TEXT}) is located at ${siteConfig.contact.address}. We serve ${SERVICE_AREAS.join(', ')} and surrounding areas. Open ${siteConfig.contact.workingHours}. Call or WhatsApp: ${siteConfig.contact.phoneDisplay}.`,
-      suggestedAction: { label: 'View Map & Directions', to: '/contact' },
+      text: `Creative Computers (Since ${FOUNDED_YEAR} • ${years}+ years • ${TRUST_BADGE_TEXT}) is located at ${siteConfig.contact.address}. We serve ${SERVICE_AREAS.join(', ')} and surrounding areas. Open ${siteConfig.contact.workingHours}. Call or WhatsApp: ${siteConfig.contact.phoneDisplay}.${emailNote}`,
+      suggestedAction: { label: 'View Map & Contact Details', to: '/contact' },
     };
   }
 
@@ -89,13 +116,49 @@ export function queryCreativeAiKnowledgeBase(input: string): AiReply {
     q.includes('fee') ||
     q.includes('cost') ||
     q.includes('price') ||
-    q.includes('timing') ||
-    q.includes('batch') ||
-    q.includes('duration')
+    q.includes('standard fee')
   ) {
+    const matchedCourse = COURSES.find((c) => {
+      const lower = c.name.toLowerCase();
+      return (
+        q.includes(lower) ||
+        (q.includes('mechanical') && c.id === 'cad-mechanical-design') ||
+        (q.includes('sheet metal') && c.id === 'cad-sheet-metal') ||
+        ((q.includes('civil') || q.includes('architecture')) &&
+          c.id === 'cad-civil-architecture') ||
+        (q.includes('interior') && c.id === 'cad-interior-design') ||
+        (q.includes('electrical') && c.id === 'cad-electrical-design') ||
+        (q.includes('textile') && c.id === 'cad-textile-design') ||
+        (q.includes('packaging') && c.id === 'cad-packaging-design') ||
+        ((q.includes('sketchup') || q.includes('v-ray') || q.includes('vray')) &&
+          c.id === 'sketchup-vray') ||
+        (q.includes('cam') && !q.includes('cnc') && c.id === 'cam-programming') ||
+        ((q.includes('cnc') || q.includes('vmc') || q.includes('hmc')) &&
+          c.id === 'cnc-vmc-hmc-programming') ||
+        (q.includes('cae') && c.id === 'cae-analysis') ||
+        ((q.includes('ai') || q.includes('smart')) &&
+          c.id === 'ai-assisted-design-smart-manufacturing')
+      );
+    });
+
+    if (matchedCourse) {
+      return {
+        text: `${matchedCourse.name} — ${siteConfig.courses.feeLabel}: ${formatFeeInr(matchedCourse.feeInr)} (Duration: ${matchedCourse.duration}).\n\n${siteConfig.courses.feeNote}`,
+        suggestedAction: { label: 'View on Courses Page', to: `/courses#${matchedCourse.id}` },
+      };
+    }
+
+    const feeList = COURSES.map((c) => `• ${c.name}: ${formatFeeInr(c.feeInr)}`).join('\n');
     return {
-      text: `We run flexible morning, afternoon, and evening batches (${siteConfig.contact.workingHours}) for students and working professionals. Course durations range from 1.5 to 4 months depending on the track. Submit a quick enquiry for exact fee structure & batch availability.`,
-      suggestedAction: { label: 'Enquire for Fees & Timings', to: '/enquiry' },
+      text: `Standard Fees for all ${COURSES.length} courses:\n${feeList}\n\n${siteConfig.courses.feeNote}`,
+      suggestedAction: { label: 'View All Courses & Fees', to: '/courses' },
+    };
+  }
+
+  if (q.includes('timing') || q.includes('batch') || q.includes('duration')) {
+    return {
+      text: `We run flexible morning, afternoon, and evening batches (${siteConfig.contact.workingHours}) for students and working professionals. Course durations range from 1.5 to 4 months depending on the track. Visit /courses to inspect fees and durations or send an enquiry.`,
+      suggestedAction: { label: 'View Courses & Durations', to: '/courses' },
     };
   }
 
@@ -158,10 +221,10 @@ export function queryCreativeAiKnowledgeBase(input: string): AiReply {
     q.includes('cae') ||
     q.includes('expertise')
   ) {
-    const names = COURSES.map((c) => `• ${c.name}`).join('\n');
+    const names = COURSES.map((c) => `• ${c.name} (${formatFeeInr(c.feeInr)})`).join('\n');
     return {
-      text: `Areas of expertise: ${AREAS_OF_EXPERTISE.join(', ')}.\n\nWe offer ${COURSES.length} specialized industry programs:\n${names}\n\nClick any course card on the Home page to inspect its syllabus or enquire directly.`,
-      suggestedAction: { label: 'Enquire About a Course', to: '/enquiry' },
+      text: `Areas of expertise: ${AREAS_OF_EXPERTISE.join(', ')}.\n\nWe offer ${COURSES.length} specialized industry programs:\n${names}\n\nExplore full details, curriculum modules, and standard fees on our Courses page.`,
+      suggestedAction: { label: 'View All Courses & Fees', to: '/courses' },
     };
   }
 

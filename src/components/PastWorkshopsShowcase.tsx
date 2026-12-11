@@ -23,9 +23,9 @@ export const PastWorkshopsShowcase: React.FC<PastWorkshopsShowcaseProps> = ({
   const stagger = isDesktop ? MOTION_STAGGER.cards : MOTION_STAGGER.cardsMobile;
 
   const isLightSection = theme === 'light';
-  const cardSurface = isLightSection ? 'light-card' : 'glass-card';
-  const titleColor = isLightSection ? 'text-[#0A1A3F]' : 'text-white [.light_&]:text-[#0A1A3F]';
-  const accentColor = isLightSection ? 'text-[#0B5FB5]' : 'text-[#29B6FF] [.light_&]:text-[#0B5FB5]';
+  const cardSurface = isLightSection ? 'light-card' : 'glass-card-dark';
+  const titleColor = isLightSection ? 'text-[#0A1A3F]' : 'text-white';
+  const accentColor = isLightSection ? 'text-[#0B5FB5]' : 'text-[#29B6FF]';
 
   return (
     <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -70,7 +70,7 @@ export const PastWorkshopsShowcase: React.FC<PastWorkshopsShowcaseProps> = ({
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#061230]/90 via-[#061230]/20 to-transparent" />
 
                     <div className="absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#061230]/85 text-[#29B6FF] border border-[#29B6FF]/40 backdrop-blur-sm">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#061230]/90 text-[#29B6FF] border border-[#29B6FF]/40">
                         <Calendar className="w-3.5 h-3.5" />
                         <span>{ws.date}</span>
                       </span>
@@ -110,7 +110,7 @@ export const PastWorkshopsShowcase: React.FC<PastWorkshopsShowcaseProps> = ({
                   className={`px-6 py-4 border-t flex items-center justify-between gap-3 ${
                     isLightSection
                       ? 'border-[#0B5FB5]/10'
-                      : 'border-white/10 [.light_&]:border-[#0B5FB5]/15'
+                      : 'border-white/10'
                   }`}
                 >
                   <span className={`inline-flex items-center gap-1.5 text-sm font-semibold ${accentColor}`}>

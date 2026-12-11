@@ -81,10 +81,10 @@ const WorkshopPhotoTile: React.FC<{
 
       {/* 2-line caption always visible below photo in workshop detail grid */}
       <figcaption className="p-4 space-y-1">
-        <h3 className="font-heading text-sm font-bold text-white [.light_&]:text-[#0A1A3F] line-clamp-1">
+        <h3 className="font-heading text-sm font-bold text-[#0A1A3F] line-clamp-1">
           {photo.title}
         </h3>
-        <p className="text-xs text-[#DCE6F7] [.light_&]:text-[#334766] whitespace-pre-line line-clamp-2 leading-relaxed">
+        <p className="text-xs text-[#334766] whitespace-pre-line line-clamp-2 leading-relaxed">
           {photo.caption}
         </p>
       </figcaption>
@@ -107,12 +107,12 @@ const WorkshopDetailPage: React.FC = () => {
   if (!workshop) {
     return (
       <div className="pt-28 pb-20">
-        <div className="max-w-container mx-auto px-4 sm:px-6">
-          <div className="glass-card p-10 text-center max-w-xl mx-auto space-y-4">
-            <h1 className="font-heading text-2xl font-bold text-white [.light_&]:text-[#0A1A3F]">
+        <div className="site-container">
+          <div className="light-card p-10 text-center max-w-xl mx-auto space-y-4">
+            <h1 className="font-heading text-2xl font-bold text-[#0A1A3F]">
               Workshop Not Found
             </h1>
-            <p className="text-sm text-[#DCE6F7] [.light_&]:text-[#334766]">
+            <p className="text-sm text-[#334766]">
               The requested workshop page could not be found.
             </p>
             <Link
@@ -172,12 +172,12 @@ const WorkshopDetailPage: React.FC = () => {
 
   return (
     <div className="pt-28 pb-20">
-      <div className="max-w-container mx-auto px-4 sm:px-6 space-y-12">
+      <div className="site-container space-y-12">
         {/* Back Breadcrumb */}
         <div>
           <Link
             to="/workshops"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#29B6FF] [.light_&]:text-[#0B5FB5] hover:underline press-feedback"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#0B5FB5] hover:underline press-feedback"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Workshops Conducted</span>
@@ -189,13 +189,13 @@ const WorkshopDetailPage: React.FC = () => {
           <div className="lg:col-span-6 space-y-5">
             <div className="flex flex-wrap items-center gap-2.5">
               <AiChipBadge label={workshop.topic} />
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 [.light_&]:bg-[#F4F8FF] border border-white/15 [.light_&]:border-[#0B5FB5]/20 text-xs font-semibold text-[#DCE6F7] [.light_&]:text-[#0A1A3F]">
-                <Calendar className="w-3.5 h-3.5 text-[#29B6FF] [.light_&]:text-[#0B5FB5]" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#0B5FB5]/20 text-xs font-semibold text-[#0A1A3F]">
+                <Calendar className="w-3.5 h-3.5 text-[#0B5FB5]" />
                 <span>{workshop.date}</span>
               </span>
             </div>
 
-            <h1 className="font-heading font-extrabold text-white [.light_&]:text-[#0A1A3F]">
+            <h1 className="font-heading font-extrabold text-[#0A1A3F]">
               <SplitTextReveal
                 text={workshop.title}
                 delay={0.04}
@@ -205,8 +205,8 @@ const WorkshopDetailPage: React.FC = () => {
               />
             </h1>
 
-            <div className="flex flex-wrap gap-4 text-sm text-[#DCE6F7] [.light_&]:text-[#334766]">
-              <span className="inline-flex items-center gap-2 font-semibold text-[#29B6FF] [.light_&]:text-[#0B5FB5]">
+            <div className="flex flex-wrap gap-4 text-sm text-[#334766]">
+              <span className="inline-flex items-center gap-2 font-semibold text-[#0B5FB5]">
                 <Building2 className="w-4 h-4 shrink-0" />
                 <span>{workshop.collegeOrOrganization}</span>
               </span>
@@ -216,31 +216,31 @@ const WorkshopDetailPage: React.FC = () => {
               </span>
               {typeof workshop.participants === 'number' && (
                 <span className="inline-flex items-center gap-1.5">
-                  <Users className="w-4 h-4 text-[#29B6FF] [.light_&]:text-[#0B5FB5]" />
+                  <Users className="w-4 h-4 text-[#0B5FB5]" />
                   <span>{workshop.participants} Participants</span>
                 </span>
               )}
             </div>
 
             <RevealBox delay={0.12}>
-              <p className="text-base text-[#DCE6F7] [.light_&]:text-[#334766] leading-relaxed">
+              <p className="text-base text-[#334766] leading-relaxed">
                 {workshop.description}
               </p>
             </RevealBox>
 
             {workshop.highlights && workshop.highlights.length > 0 && (
               <RevealBox delay={0.18}>
-                <div className="p-5 rounded-2xl glass-card space-y-2.5">
-                  <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#29B6FF] [.light_&]:text-[#0B5FB5]">
+                <div className="p-5 rounded-2xl light-card space-y-2.5">
+                  <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#0B5FB5]">
                     Session Highlights
                   </p>
                   <ul className="space-y-2">
                     {workshop.highlights.map((hl) => (
                       <li
                         key={hl}
-                        className="flex items-start gap-2.5 text-sm text-[#DCE6F7] [.light_&]:text-[#334766]"
+                        className="flex items-start gap-2.5 text-sm text-[#334766]"
                       >
-                        <CheckCircle2 className="w-4 h-4 text-[#29B6FF] [.light_&]:text-[#0B5FB5] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-[#0B5FB5] shrink-0 mt-0.5" />
                         <span>{hl}</span>
                       </li>
                     ))}
@@ -252,11 +252,11 @@ const WorkshopDetailPage: React.FC = () => {
 
           <div className="lg:col-span-6">
             <m.div
-              initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
+              initial={reducedMotion || !isDesktop ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: MOTION_DURATION.reveal, ease: MOTION_EASE }}
+              transition={{ duration: isDesktop ? MOTION_DURATION.reveal : MOTION_DURATION.micro, ease: MOTION_EASE }}
               onClick={() => allPhotos.length > 0 && setLightboxIndex(0)}
-              className="group relative rounded-[20px] overflow-hidden border border-white/15 [.light_&]:border-[#0B5FB5]/20 shadow-2xl cursor-pointer aspect-[3/2] bg-[#061230]"
+              className="group relative rounded-[20px] overflow-hidden border border-[#0B5FB5]/20 shadow-2xl cursor-pointer aspect-[3/2] bg-[#061230]"
             >
               <img
                 src={workshop.coverImage}
@@ -289,8 +289,8 @@ const WorkshopDetailPage: React.FC = () => {
         {/* Workshop Photos Grid */}
         <section className="space-y-6">
           <div className="flex items-center justify-between gap-4">
-            <h2 className="font-heading text-xl sm:text-2xl font-bold text-white [.light_&]:text-[#0A1A3F]">
-              Workshop <span className="gradient-text-cyan">Photos</span> ({allPhotos.length})
+            <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#0A1A3F]">
+              Workshop <span className="text-gradient">Photos</span> ({allPhotos.length})
             </h2>
           </div>
 
@@ -320,20 +320,20 @@ const WorkshopDetailPage: React.FC = () => {
         {PAST_WORKSHOPS.length > 1 && prevWorkshop && nextWorkshop && (
           <nav
             aria-label="Workshop navigation"
-            className="pt-8 border-t border-white/15 [.light_&]:border-[#0B5FB5]/15 grid grid-cols-1 sm:grid-cols-2 gap-4"
+            className="pt-8 border-t border-[#0B5FB5]/15 grid grid-cols-1 sm:grid-cols-2 gap-4"
           >
             <Link
               to={`/workshops/${prevWorkshop.id}`}
-              className="glass-card card-gradient-orbit p-5 flex items-center gap-4 group press-feedback"
+              className="light-card card-gradient-orbit p-5 flex items-center gap-4 group press-feedback"
             >
-              <div className="p-2.5 rounded-xl bg-white/10 [.light_&]:bg-[#F4F8FF] text-[#29B6FF] [.light_&]:text-[#0B5FB5] shrink-0">
+              <div className="p-2.5 rounded-xl bg-[#F4F8FF] text-[#0B5FB5] shrink-0">
                 <ChevronLeft className="w-5 h-5 transition-transform group-hover:-translate-x-0.5" />
               </div>
               <div className="min-w-0">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#B8C4DB] [.light_&]:text-[#334766]">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#475569]">
                   Previous Workshop
                 </span>
-                <p className="font-heading text-sm sm:text-base font-bold text-white [.light_&]:text-[#0A1A3F] truncate">
+                <p className="font-heading text-sm sm:text-base font-bold text-[#0A1A3F] truncate">
                   {prevWorkshop.title}
                 </p>
               </div>
@@ -341,17 +341,17 @@ const WorkshopDetailPage: React.FC = () => {
 
             <Link
               to={`/workshops/${nextWorkshop.id}`}
-              className="glass-card card-gradient-orbit p-5 flex items-center justify-between gap-4 text-right group press-feedback"
+              className="light-card card-gradient-orbit p-5 flex items-center justify-between gap-4 text-right group press-feedback"
             >
               <div className="min-w-0 flex-1">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#B8C4DB] [.light_&]:text-[#334766]">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#475569]">
                   Next Workshop
                 </span>
-                <p className="font-heading text-sm sm:text-base font-bold text-white [.light_&]:text-[#0A1A3F] truncate">
+                <p className="font-heading text-sm sm:text-base font-bold text-[#0A1A3F] truncate">
                   {nextWorkshop.title}
                 </p>
               </div>
-              <div className="p-2.5 rounded-xl bg-white/10 [.light_&]:bg-[#F4F8FF] text-[#29B6FF] [.light_&]:text-[#0B5FB5] shrink-0">
+              <div className="p-2.5 rounded-xl bg-[#F4F8FF] text-[#0B5FB5] shrink-0">
                 <ChevronRight className="w-5 h-5 transition-transform group-hover:translate-x-0.5" />
               </div>
             </Link>

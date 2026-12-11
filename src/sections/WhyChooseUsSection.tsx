@@ -44,7 +44,7 @@ export const WhyChooseUsSection: React.FC = () => {
 
   return (
     <section className="relative z-10 py-16 sm:py-24">
-      <div className="max-w-container mx-auto px-4 sm:px-6">
+      <div className="site-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-5 space-y-6">
             <SectionHeading

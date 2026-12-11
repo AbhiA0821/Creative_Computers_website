@@ -56,94 +56,32 @@ export function useIsTouchDevice(): boolean {
 }
 
 /**
- * Capability-based 3D gating:
- * Enables the lazy-loaded 3D hero scene on all screen sizes (desktop & mobile)
- * after hero text/buttons have painted, falling back to the static hero image
+ * Immediate capability-based 3D gating:
+ * Enables the 3D hero scene on all screen sizes (desktop, tablet & mobile)
+ * with no artificial paint/idle delay, falling back to the 3D poster
  * only when WebGL is unavailable, deviceMemory <= 2 GB, or Data Saver is on.
  */
 export function useCanRender3D(): boolean {
-  const isDesktop = useIsDesktop();
-  const [capable, setCapable] = useState<boolean>(false);
-
-  useEffect(() => {
+  const [capable] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || typeof navigator === 'undefined') return false;
     const nav = navigator as Navigator & {
       deviceMemory?: number;
       connection?: { saveData?: boolean };
     };
     const lowMemory = typeof nav.deviceMemory === 'number' && nav.deviceMemory <= 2;
     const saveData = Boolean(nav.connection?.saveData);
+    if (lowMemory || saveData) return false;
 
-    if (lowMemory || saveData) {
-      setCapable(false);
-      return;
+    try {
+      const canvas = document.createElement('canvas');
+      return !!(
+        window.WebGLRenderingContext &&
+        (canvas.getContext('webgl2') || canvas.getContext('webgl'))
+      );
+    } catch {
+      return false;
     }
-
-    let cancelled = false;
-    let raf1 = 0;
-    let raf2 = 0;
-    let timerId = 0;
-    let idleId = 0;
-
-    const win = window as Window & {
-      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-      cancelIdleCallback?: (id: number) => void;
-    };
-
-    const checkWebGLAndEnable = () => {
-      if (cancelled) return;
-      let hasWebGL = false;
-      try {
-        const canvas = document.createElement('canvas');
-        hasWebGL = !!(
-          window.WebGLRenderingContext &&
-          (canvas.getContext('webgl2') || canvas.getContext('webgl'))
-        );
-      } catch {
-        hasWebGL = false;
-      }
-      if (!cancelled) {
-        setCapable(hasWebGL);
-      }
-    };
-
-    const scheduleEnable = () => {
-      if (cancelled) return;
-      if (typeof win.requestIdleCallback === 'function') {
-        idleId = win.requestIdleCallback(checkWebGLAndEnable, {
-          timeout: isDesktop ? 500 : 1500,
-        });
-      } else {
-        checkWebGLAndEnable();
-      }
-    };
-
-    const startAfterPaint = () => {
-      if (cancelled) return;
-      // Wait for hero text & buttons to paint before probing WebGL / loading 3D chunk
-      raf1 = window.requestAnimationFrame(() => {
-        raf2 = window.requestAnimationFrame(() => {
-          timerId = window.setTimeout(scheduleEnable, isDesktop ? 450 : 1400);
-        });
-      });
-    };
-
-    if (document.readyState === 'complete') {
-      startAfterPaint();
-    } else {
-      window.addEventListener('load', startAfterPaint, { once: true });
-    }
-
-    return () => {
-      cancelled = true;
-      window.removeEventListener('load', startAfterPaint);
-      window.cancelAnimationFrame(raf1);
-      window.cancelAnimationFrame(raf2);
-      window.clearTimeout(timerId);
-      if (idleId && typeof win.cancelIdleCallback === 'function') {
-        win.cancelIdleCallback(idleId);
-      }
-    };
-  }, [isDesktop]);
+  });
 
   return capable;
 }

@@ -98,7 +98,7 @@ function buildEntry(
   };
 }
 
-function extractYear(dateStr: string): number {
+export function extractWorkshopYear(dateStr: string): number {
   const match = dateStr.match(/\b(19|20)\d{2}\b/);
   return match ? Number(match[0]) : 0;
 }
@@ -161,8 +161,28 @@ const RAW_WORKSHOPS: PastWorkshopEntry[] = [
 
 /** All conducted workshops sorted newest year first. */
 export const PAST_WORKSHOPS: PastWorkshopEntry[] = [...RAW_WORKSHOPS].sort(
-  (a, b) => extractYear(b.date) - extractYear(a.date)
+  (a, b) => extractWorkshopYear(b.date) - extractWorkshopYear(a.date)
 );
+
+export function getWorkshopFilterOptions(
+  entries: PastWorkshopEntry[] = PAST_WORKSHOPS
+): { years: string[]; topics: string[] } {
+  const yearSet = new Set<number>();
+  const topicSet = new Set<string>();
+
+  for (const ws of entries) {
+    const yr = extractWorkshopYear(ws.date);
+    if (yr > 0) yearSet.add(yr);
+    if (ws.topic.trim()) topicSet.add(ws.topic.trim());
+  }
+
+  return {
+    years: Array.from(yearSet)
+      .sort((a, b) => b - a)
+      .map(String),
+    topics: Array.from(topicSet).sort((a, b) => a.localeCompare(b)),
+  };
+}
 
 export function getWorkshopById(id: string | undefined): PastWorkshopEntry | undefined {
   if (!id) return undefined;

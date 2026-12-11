@@ -26,8 +26,11 @@ export const QuotesCarouselSection: React.FC = () => {
   const current = QUOTES[index];
 
   return (
-    <section className="relative z-10 py-16 sm:py-24 dark-section-bg text-white">
-      <div className="max-w-container mx-auto px-4 sm:px-6">
+    <section
+      data-surface="dark"
+      className="relative z-10 py-16 sm:py-24 dark-section-bg surface-dark text-white"
+    >
+      <div className="site-container">
         <div className="mb-12">
           <SectionHeading
             eyebrow="Words That Drive Us"

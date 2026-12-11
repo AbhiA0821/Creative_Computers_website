@@ -23,7 +23,7 @@ export const AboutTeaserSection: React.FC = () => {
 
   return (
     <section className="relative z-10 py-14 sm:py-20">
-      <div className="max-w-container mx-auto px-4 sm:px-6">
+      <div className="site-container">
         <div className="light-card card-gradient-orbit p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7 space-y-5">
             <SectionHeading

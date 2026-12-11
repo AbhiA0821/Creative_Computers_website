@@ -51,8 +51,12 @@ export const LearningPathSection: React.FC = () => {
   const lineScaleX = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   return (
-    <section ref={sectionRef} className="relative z-10 py-16 sm:py-24 dark-section-bg text-white">
-      <div className="max-w-container mx-auto px-4 sm:px-6">
+    <section
+      ref={sectionRef}
+      data-surface="dark"
+      className="relative z-10 py-16 sm:py-24 dark-section-bg surface-dark text-white"
+    >
+      <div className="site-container">
         <div className="mb-12">
           <SectionHeading
             eyebrow="Structured Career Roadmap"

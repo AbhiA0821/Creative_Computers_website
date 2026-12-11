@@ -4,6 +4,44 @@ import { BrandLogo } from './BrandLogo';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { MOTION_EASE } from '@/motion';
 
+function waitForHeroPosterDecode(maxWaitMs: number): Promise<void> {
+  return new Promise((resolve) => {
+    const timer = window.setTimeout(resolve, maxWaitMs);
+    const done = () => {
+      window.clearTimeout(timer);
+      resolve();
+    };
+
+    const existing = document.querySelector<HTMLImageElement>('img[data-hero-poster="true"]');
+    if (existing) {
+      if (existing.complete && existing.naturalWidth > 0) {
+        if (typeof existing.decode === 'function') {
+          existing.decode().then(done, done);
+        } else {
+          done();
+        }
+        return;
+      }
+      existing.addEventListener('load', done, { once: true });
+      existing.addEventListener('error', done, { once: true });
+      return;
+    }
+
+    // Fallback preload + decode if preloader runs on a route before hero poster img mounts
+    const img = new Image();
+    img.src =
+      window.innerWidth < 1024
+        ? '/assets/site/hero-scene-poster-mobile.webp'
+        : '/assets/site/hero-scene-poster.webp';
+    if (typeof img.decode === 'function') {
+      img.decode().then(done, done);
+    } else {
+      img.onload = done;
+      img.onerror = done;
+    }
+  });
+}
+
 export const Preloader: React.FC = () => {
   const reducedMotion = useReducedMotion();
   const [visible, setVisible] = useState<boolean>(() => {
@@ -13,11 +51,19 @@ export const Preloader: React.FC = () => {
 
   useEffect(() => {
     if (!visible) return;
-    const timeout = setTimeout(() => {
+    let cancelled = false;
+    const minDelay = new Promise<void>((r) => window.setTimeout(r, reducedMotion ? 60 : 120));
+    const maxDecode = waitForHeroPosterDecode(1000);
+
+    Promise.all([minDelay, maxDecode]).then(() => {
+      if (cancelled) return;
       setVisible(false);
       sessionStorage.setItem('cc-preloaded', '1');
-    }, reducedMotion ? 60 : 120);
-    return () => clearTimeout(timeout);
+    });
+
+    return () => {
+      cancelled = true;
+    };
   }, [visible, reducedMotion]);
 
   return (

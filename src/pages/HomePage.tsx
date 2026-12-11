@@ -43,7 +43,7 @@ const HomePage: React.FC = () => {
       <SectionDivider fromColor="#0B3A7A" toColor="#F4F8FF" variant="wave" />
 
       {/* 2. Clean Light Band: Stats, Courses, Why Choose Us */}
-      <div className="light-section-bg">
+      <div data-surface="light" className="light-section-bg">
         <StatsSection />
         <CoursesSection />
         <LazySection minHeightClass="min-h-[380px]">
@@ -75,7 +75,10 @@ const HomePage: React.FC = () => {
       </LazySection>
 
       {/* Static Pre-Footer Quote Strip */}
-      <section className="bg-[#061230] py-10 border-t border-white/10 text-center px-4">
+      <section
+        data-surface="dark"
+        className="bg-[#061230] surface-dark py-10 border-t border-white/10 text-center px-4"
+      >
         <div className="max-w-3xl mx-auto flex flex-col items-center gap-2">
           <Quote className="w-6 h-6 text-[#29B6FF]" aria-hidden="true" />
           <p className="font-heading text-lg sm:text-xl font-bold text-white">

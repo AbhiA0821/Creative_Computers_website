@@ -170,7 +170,7 @@ export function getAboutStory() {
     headingStart: 'Global Technology for',
     headingHighlight: 'Innovative Engineers',
     tagline: siteConfig.brand.primaryTagline,
-    storyText: `"Creative" AutoCAD, CAD/CAM and CNC has been the subject of our profound interest and achievement. We have practiced AutoCAD, CAD/CAM and CNC for more than ${years}+ years. Design is the basic step in the engineering field, and it is our prime motto to make engineering people aware of the pros and cons of design.`,
+    storyText: `"Creative" Auto CAD, CAD/CAM and CNC has been the subject of our profound interest and achievement. We have practiced AutoCAD, CAD/CAM and CNC for more than ${years}+ years. Design is the basic step in the engineering field, and it is our prime motto to make engineering people aware of the pros and cons of design.`,
     serviceAreasHeading: 'Serving engineering professionals, students and surrounding areas across:',
     serviceAreas: SERVICE_AREAS,
     trustBadge: TRUST_BADGE_TEXT,
@@ -183,7 +183,7 @@ export function getHomeAboutTeaser() {
     eyebrow: `Since ${FOUNDED_YEAR} • ${TRUST_BADGE_TEXT}`,
     title: 'Practicing AutoCAD, CAD/CAM & CNC for',
     highlight: `${years}+ years`,
-    story: `"Creative" AutoCAD, CAD/CAM and CNC has been the subject of our profound interest and achievement. We have practiced AutoCAD, CAD/CAM and CNC for more than ${years}+ years. Design is the basic step in the engineering field, and it is our prime motto to make engineering people aware of the pros and cons of design.`,
+    story: `"Creative" Auto CAD, CAD/CAM and CNC has been the subject of our profound interest and achievement. We have practiced AutoCAD, CAD/CAM and CNC for more than ${years}+ years. Design is the basic step in the engineering field, and it is our prime motto to make engineering people aware of the pros and cons of design.`,
     goalTitle: 'Our Goal: Total Solutions',
     goalText:
       "Using the world's most advanced technology, Creative aims to provide 'Total Solutions', incorporating the highest level of technical assistance in terms of consultancy, training and courseware support.",

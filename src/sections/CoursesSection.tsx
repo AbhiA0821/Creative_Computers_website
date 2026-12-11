@@ -2,23 +2,17 @@ import React, { useRef, useState } from 'react';
 import { m } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { COURSES, CourseCategory } from '@/data/courses';
+import { COURSES, CourseFilterKey, getCourseFilterTabs } from '@/data/courses';
 import { getCourseIcon } from '@/data/courseIcons';
+import { CourseCategoryChips } from '@/components/CourseCategoryChips';
 import { TiltCard } from '@/components/TiltCard';
 import { SectionHeading } from '@/components/SectionHeading';
 import { useIsDesktop, useReducedMotion } from '@/hooks/useReducedMotion';
 import { MOTION_DURATION, MOTION_EASE, MOTION_STAGGER, useSmartInView } from '@/motion';
 
-const CATEGORIES: ('All' | CourseCategory)[] = [
-  'All',
-  'CAD',
-  'CAM & CNC',
-  'CAE & Visualization',
-  'AI & Smart Tech',
-];
-
 export const CoursesSection: React.FC = () => {
-  const [activeCat, setActiveCat] = useState<'All' | CourseCategory>('All');
+  const [activeCat, setActiveCat] = useState<CourseFilterKey>('All');
+  const categoryTabs = getCourseFilterTabs();
   const gridRef = useRef<HTMLDivElement | null>(null);
   const gridVisible = useSmartInView(gridRef);
   const reducedMotion = useReducedMotion();
@@ -36,29 +30,16 @@ export const CoursesSection: React.FC = () => {
             eyebrow={`${COURSES.length} Specialized Programs`}
             title="Career-Focused Engineering"
             highlight="Courses"
-            subtitle="Explore our engineering design, CAM, CNC/VMC, CAE, and AI-assisted training tracks. Open any card for full curriculum details and fees."
+            subtitle="Explore our Engineering Design, CAD/CAM/CAE, CNC/VMC, and AI-assisted training tracks. Open any card for full curriculum details and fees."
             theme="light"
           />
 
           {/* Filter Pills */}
-          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Course categories">
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                role="tab"
-                aria-selected={activeCat === cat}
-                onClick={() => setActiveCat(cat)}
-                className={`px-4 py-2 rounded-[12px] text-xs sm:text-sm font-semibold transition-all press-feedback ${
-                  activeCat === cat
-                    ? 'bg-[#0B5FB5] text-white shadow-royal-glow'
-                    : 'bg-white text-[#334766] border border-[#0B5FB5]/15 hover:border-[#29B6FF]'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
+          <CourseCategoryChips
+            activeCategory={activeCat}
+            onSelect={setActiveCat}
+            tabs={categoryTabs}
+          />
         </div>
 
         {/* Equal-height Compact Course Cards Grid */}
@@ -90,7 +71,7 @@ export const CoursesSection: React.FC = () => {
                         <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#0B5FB5] to-[#29B6FF] text-white flex items-center justify-center shadow-md shrink-0 transition-transform duration-300 group-hover:-translate-y-1">
                           <Icon className="w-6 h-6" aria-hidden="true" />
                         </div>
-                        <span className="inline-flex items-center text-xs font-semibold text-[#0B5FB5] bg-[#F4F8FF] px-2.5 py-1 rounded-full border border-[#0B5FB5]/15">
+                        <span className="inline-flex items-center text-xs font-semibold text-[#0B5FB5] bg-[#F4F8FF] px-2.5 py-1 rounded-full border border-[#0B5FB5]/15 whitespace-nowrap shrink-0">
                           {course.category}
                         </span>
                       </div>

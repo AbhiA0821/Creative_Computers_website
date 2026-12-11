@@ -221,9 +221,11 @@ export function queryCreativeAiKnowledgeBase(input: string): AiReply {
     q.includes('cae') ||
     q.includes('expertise')
   ) {
-    const names = COURSES.map((c) => `• ${c.name} (${formatFeeInr(c.feeInr)})`).join('\n');
+    const names = COURSES.map(
+      (c) => `• ${c.name} [${c.category}] (${formatFeeInr(c.feeInr)})`
+    ).join('\n');
     return {
-      text: `Areas of expertise: ${AREAS_OF_EXPERTISE.join(', ')}.\n\nWe offer ${COURSES.length} specialized industry programs:\n${names}\n\nExplore full details, curriculum modules, and standard fees on our Courses page.`,
+      text: `Areas of expertise: ${AREAS_OF_EXPERTISE.join(', ')}.\n\nWe offer ${COURSES.length} specialized industry programs across CAD / CAM / CAE, CNC, and AI & Smart Tech:\n${names}\n\nExplore full details, curriculum modules, and standard fees on our Courses page.`,
       suggestedAction: { label: 'View All Courses & Fees', to: '/courses' },
     };
   }

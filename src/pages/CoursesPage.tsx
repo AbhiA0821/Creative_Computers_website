@@ -16,20 +16,20 @@ import {
   X,
 } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
-import { COURSES, CourseCategory, CourseItem, formatFeeInr } from '@/data/courses';
+import {
+  COURSES,
+  CourseFilterKey,
+  CourseItem,
+  formatFeeInr,
+  getCourseFilterTabs,
+  normalizeCourseCategoryParam,
+} from '@/data/courses';
 import { getCourseIcon } from '@/data/courseIcons';
 import { siteConfig } from '@/config/siteConfig';
 import { AiChipBadge } from '@/components/AiChipBadge';
+import { CourseCategoryChips } from '@/components/CourseCategoryChips';
 import { useIsDesktop, useReducedMotion } from '@/hooks/useReducedMotion';
 import { MOTION_EASE, SplitTextReveal, useSmartInView } from '@/motion';
-
-const CATEGORIES: ('All' | CourseCategory)[] = [
-  'All',
-  'CAD',
-  'CAM & CNC',
-  'CAE & Visualization',
-  'AI & Smart Tech',
-];
 
 type DetailTab = 'overview' | 'modules' | 'outcomes';
 type FeeSort = 'default' | 'asc' | 'desc';
@@ -460,12 +460,10 @@ const CoursesPage: React.FC = () => {
   const gridRef = useRef<HTMLDivElement | null>(null);
   const gridVisible = useSmartInView(gridRef);
 
-  const rawCategoryParam = searchParams.get('category') || 'All';
-  const activeCategory: 'All' | CourseCategory = CATEGORIES.includes(
-    rawCategoryParam as 'All' | CourseCategory
-  )
-    ? (rawCategoryParam as 'All' | CourseCategory)
-    : 'All';
+  const categoryTabs = useMemo(() => getCourseFilterTabs(), []);
+  const activeCategory: CourseFilterKey = normalizeCourseCategoryParam(
+    searchParams.get('category')
+  );
 
   const [feeSort, setFeeSort] = useState<FeeSort>('default');
   const modalPushedHistoryRef = useRef(false);
@@ -496,7 +494,7 @@ const CoursesPage: React.FC = () => {
     ? modalList.findIndex((c) => c.id === activeCourse.id)
     : -1;
 
-  const setCategoryFilter = (cat: 'All' | CourseCategory) => {
+  const setCategoryFilter = (cat: CourseFilterKey) => {
     const next = new URLSearchParams(searchParams);
     if (cat === 'All') {
       next.delete('category');
@@ -581,7 +579,7 @@ const CoursesPage: React.FC = () => {
                 />
               </h1>
               <p className="text-base text-[var(--surface-body)] leading-snug max-w-[60ch]">
-                Compare CAD, CAM, CNC/VMC/HMC, CAE, Architectural Visualization &amp; AI programs
+                Compare CAD, CAM, CNC/VMC/HMC, CAE, Architectural 3D &amp; AI programs
                 with standard fees. Click any card for curriculum modules and career outcomes.
               </p>
             </div>
@@ -596,24 +594,11 @@ const CoursesPage: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-0.5">
-            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Course categories">
-              {CATEGORIES.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeCategory === cat}
-                  onClick={() => setCategoryFilter(cat)}
-                  className={`px-3.5 py-2 rounded-[12px] text-xs sm:text-sm font-semibold transition-colors press-feedback ${
-                    activeCategory === cat
-                      ? 'bg-[#0B5FB5] text-white shadow-royal-glow'
-                      : 'bg-[var(--surface-chip-bg)] text-[var(--surface-chip-text)] border border-[var(--surface-chip-border)] hover:border-[#29B6FF]'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
+            <CourseCategoryChips
+              activeCategory={activeCategory}
+              onSelect={setCategoryFilter}
+              tabs={categoryTabs}
+            />
 
             <p className="text-sm font-medium text-[var(--surface-secondary)]">
               Showing <span className="font-bold text-[var(--surface-heading)]">{filteredCourses.length}</span> of{' '}
@@ -670,7 +655,7 @@ const CoursesPage: React.FC = () => {
                           <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0B5FB5] to-[#29B6FF] text-white flex items-center justify-center shadow-md shrink-0 transition-transform duration-200 md:group-hover:scale-105">
                             <Icon className="w-5 h-5" aria-hidden="true" />
                           </div>
-                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-sm font-medium bg-[var(--surface-badge-cyan-bg)] border border-[var(--surface-badge-cyan-border)] text-[var(--surface-badge-cyan-text)]">
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-sm font-medium whitespace-nowrap shrink-0 bg-[var(--surface-badge-cyan-bg)] border border-[var(--surface-badge-cyan-border)] text-[var(--surface-badge-cyan-text)]">
                             {course.category}
                           </span>
                         </div>

@@ -1,4 +1,18 @@
-export type CourseCategory = 'CAD' | 'CAM & CNC' | 'CAE & Visualization' | 'AI & Smart Tech';
+export type CourseCategory = 'CAD / CAM / CAE' | 'CNC' | 'AI & Smart Tech';
+
+export type CourseFilterKey = 'All' | CourseCategory;
+
+export interface CourseFilterTab {
+  key: CourseFilterKey;
+  label: string;
+  count: number;
+}
+
+export const COURSE_CATEGORIES: readonly CourseCategory[] = [
+  'CAD / CAM / CAE',
+  'CNC',
+  'AI & Smart Tech',
+];
 
 export interface CourseItem {
   id: string;
@@ -28,7 +42,7 @@ export const COURSES: CourseItem[] = [
   {
     id: 'cad-mechanical-design',
     name: 'CAD Mechanical Design',
-    category: 'CAD',
+    category: 'CAD / CAM / CAE',
     feeInr: 25000,
     duration: '3 – 4 Months',
     needsReview: true,
@@ -53,7 +67,7 @@ export const COURSES: CourseItem[] = [
   {
     id: 'cad-sheet-metal',
     name: 'CAD Sheet Metal',
-    category: 'CAD',
+    category: 'CAD / CAM / CAE',
     feeInr: 22000,
     duration: '1.5 – 2 Months',
     needsReview: true,
@@ -77,7 +91,7 @@ export const COURSES: CourseItem[] = [
   {
     id: 'cad-civil-architecture',
     name: 'CAD Civil & Architecture Design',
-    category: 'CAD',
+    category: 'CAD / CAM / CAE',
     feeInr: 25000,
     duration: '3 Months',
     needsReview: true,
@@ -101,7 +115,7 @@ export const COURSES: CourseItem[] = [
   {
     id: 'cad-interior-design',
     name: 'CAD Interior Design',
-    category: 'CAD',
+    category: 'CAD / CAM / CAE',
     feeInr: 25000,
     duration: '2.5 – 3 Months',
     needsReview: true,
@@ -125,7 +139,7 @@ export const COURSES: CourseItem[] = [
   {
     id: 'cad-electrical-design',
     name: 'CAD Electrical Design',
-    category: 'CAD',
+    category: 'CAD / CAM / CAE',
     feeInr: 18000,
     duration: '2 Months',
     needsReview: true,
@@ -149,7 +163,7 @@ export const COURSES: CourseItem[] = [
   {
     id: 'cad-textile-design',
     name: 'CAD Textile Design',
-    category: 'CAD',
+    category: 'CAD / CAM / CAE',
     feeInr: 20000,
     duration: '2 Months',
     needsReview: true,
@@ -173,7 +187,7 @@ export const COURSES: CourseItem[] = [
   {
     id: 'cad-packaging-design',
     name: 'CAD Packaging Design',
-    category: 'CAD',
+    category: 'CAD / CAM / CAE',
     feeInr: 18000,
     duration: '1.5 – 2 Months',
     needsReview: true,
@@ -197,7 +211,7 @@ export const COURSES: CourseItem[] = [
   {
     id: 'sketchup-vray',
     name: 'SketchUp with V-Ray',
-    category: 'CAE & Visualization',
+    category: 'CAD / CAM / CAE',
     feeInr: 18000,
     duration: '2 Months',
     needsReview: true,
@@ -209,7 +223,7 @@ export const COURSES: CourseItem[] = [
     outcomes: [
       'Model exteriors, interiors, and custom furniture rapidly in 3D',
       'Master V-Ray sun/sky, IES lights, PBR shaders, and camera framing',
-      'Produce studio-grade architectural visualization portfolios',
+      'Produce studio-grade architectural 3D rendering portfolios',
     ],
     modules: [
       '3D Modeling, Groups, Components & Plugins',
@@ -222,7 +236,7 @@ export const COURSES: CourseItem[] = [
   {
     id: 'cam-programming',
     name: 'CAM Programming',
-    category: 'CAM & CNC',
+    category: 'CAD / CAM / CAE',
     feeInr: 22000,
     duration: '2.5 Months',
     needsReview: true,
@@ -247,7 +261,7 @@ export const COURSES: CourseItem[] = [
   {
     id: 'cnc-vmc-hmc-programming',
     name: 'CNC / VMC / HMC Programming & Operation',
-    category: 'CAM & CNC',
+    category: 'CNC',
     feeInr: 30000,
     duration: '3 Months',
     needsReview: true,
@@ -272,7 +286,7 @@ export const COURSES: CourseItem[] = [
   {
     id: 'cae-analysis',
     name: 'CAE (Analysis)',
-    category: 'CAE & Visualization',
+    category: 'CAD / CAM / CAE',
     feeInr: 22000,
     duration: '2.5 Months',
     needsReview: true,
@@ -319,3 +333,44 @@ export const COURSES: CourseItem[] = [
     featured: true,
   },
 ];
+
+export function getCourseFilterTabs(): CourseFilterTab[] {
+  return [
+    { key: 'All', label: 'All', count: COURSES.length },
+    ...COURSE_CATEGORIES.map((category) => ({
+      key: category,
+      label: category,
+      count: COURSES.filter((course) => course.category === category).length,
+    })),
+  ];
+}
+
+export function normalizeCourseCategoryParam(raw: string | null): CourseFilterKey {
+  if (!raw) return 'All';
+  const trimmed = raw.trim();
+  if ((COURSE_CATEGORIES as readonly string[]).includes(trimmed)) {
+    return trimmed as CourseCategory;
+  }
+
+  const normalized = trimmed.toLowerCase();
+  if (normalized === 'all') return 'All';
+  if (
+    normalized === 'cad' ||
+    normalized === 'cae' ||
+    normalized === 'cam' ||
+    normalized === 'cad-cam-cae' ||
+    normalized === 'cad / cam / cae' ||
+    normalized === 'cae & visualization' ||
+    normalized === 'visualization'
+  ) {
+    return 'CAD / CAM / CAE';
+  }
+  if (normalized === 'cnc' || normalized === 'cam-cnc' || normalized === 'cam & cnc') {
+    return 'CNC';
+  }
+  if (normalized === 'ai' || normalized === 'ai-smart-tech' || normalized === 'ai & smart tech') {
+    return 'AI & Smart Tech';
+  }
+
+  return 'All';
+}

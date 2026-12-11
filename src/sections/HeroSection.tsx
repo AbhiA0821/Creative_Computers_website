@@ -264,8 +264,8 @@ export const HeroSection: React.FC = () => {
             className="text-sm sm:text-base text-[#DCE6F7] leading-snug sm:leading-relaxed max-w-[66ch]"
           >
             <strong className="text-white font-semibold">Unlock Your Power by Learning</strong> —
-            Global Technology for Innovative Engineers in Ichalkaranji. Master in CAD, CAM, CAE,
-            CNC/VMC/HMC programming, CAD-Architecture & Civil, CAD-Interior, SketchUp with V-Ray, and AI-assisted smart manufacturing.
+            Global Technology for Innovative Engineers in Ichalkaranji. Master in CAD, CAM, CAE, CAD MECHANICAL, CAD ELECTRICAL,
+            CNC/VMC/HMC programming, CAD-Architecture/Interior & Civil, SketchUp with V-Ray, and AI-assisted smart manufacturing.
           </m.p>
 
           <m.div

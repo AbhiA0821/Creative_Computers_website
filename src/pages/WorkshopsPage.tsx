@@ -130,7 +130,7 @@ const WorkshopsPage: React.FC = () => {
   const remainingCount = Math.max(0, filteredWorkshops.length - visibleWorkshops.length);
 
   const controlClassName =
-    'w-full rounded-[10px] border border-[#0B5FB5]/20 bg-[#F4F8FF] text-sm text-[#0A1A3F] placeholder:text-[#475569]/75 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#29B6FF] transition-colors';
+    'w-full rounded-[10px] border border-[#0B5FB5]/20 bg-[#F4F8FF] text-sm text-[#0A1A3F] placeholder:text-[#475569]/75 px-3 py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#29B6FF] transition-colors';
 
   return (
     <div className="pt-28 pb-20 min-h-screen bg-[#F4F8FF]">

@@ -51,14 +51,14 @@ export function makePageTransitionVariant(reducedMotion: boolean): Variants {
   if (reducedMotion) {
     return {
       initial: { opacity: 0 },
-      animate: { opacity: 1, transition: { duration: MOTION_DURATION.micro, ease: MOTION_EASE } },
-      exit: { opacity: 0, transition: { duration: 0.2, ease: MOTION_EASE } },
+      animate: { opacity: 1, transition: { duration: 0.12, ease: MOTION_EASE } },
+      exit: { opacity: 0, transition: { duration: 0.08, ease: MOTION_EASE } },
     };
   }
 
   return {
-    initial: { opacity: 0, y: 12 },
-    animate: { opacity: 1, y: 0, transition: { duration: MOTION_DURATION.micro, ease: MOTION_EASE } },
-    exit: { opacity: 0, y: -10, transition: { duration: 0.24, ease: MOTION_EASE } },
+    initial: { opacity: 0 },
+    animate: { opacity: 1, transition: { duration: 0.15, ease: MOTION_EASE } },
+    exit: { opacity: 0, transition: { duration: 0.1, ease: MOTION_EASE } },
   };
 }

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, m } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
@@ -32,11 +32,21 @@ export const Navbar: React.FC = () => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [location.pathname, location.search]);
+  useLayoutEffect(() => {
+    document.documentElement.style.setProperty('--nav-h', scrolled ? '64px' : '80px');
+  }, [scrolled]);
 
-  useEffect(() => {
+  const closeMobileMenu = () => {
+    document.body.style.overflow = '';
+    setMobileOpen(false);
+  };
+
+  useLayoutEffect(() => {
+    setMobileOpen(false);
+    document.body.style.overflow = '';
+  }, [location.pathname, location.search, location.hash]);
+
+  useLayoutEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
@@ -151,10 +161,11 @@ export const Navbar: React.FC = () => {
                   <NavLink
                     to={item.to}
                     end={item.to === '/'}
+                    onClick={closeMobileMenu}
                     style={({ isActive }) => ({
                       color: isActive ? '#29B6FF' : '#FFFFFF',
                     })}
-                    className="block py-3.5 px-2 font-heading text-2xl font-bold transition-colors border-b border-white/12 press-feedback"
+                    className="block py-3.5 px-2 font-heading text-2xl font-bold transition-colors border-b border-white/12 press-feedback focus:outline-none focus-visible:ring-2 focus-visible:ring-[#29B6FF] rounded-md"
                   >
                     {item.label}
                   </NavLink>

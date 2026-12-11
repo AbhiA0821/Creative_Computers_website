@@ -4,6 +4,7 @@ import { ArrowRight, ChevronDown, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { AiChipBadge } from '@/components/AiChipBadge';
 import { MagneticButton } from '@/components/MagneticButton';
+import { scrollToTargetId } from '@/components/ScrollManager';
 import {
   useCanRender3D,
   useIsDesktop,
@@ -175,8 +176,7 @@ export const HeroSection: React.FC = () => {
   };
 
   const scrollToCourses = () => {
-    const el = document.getElementById('courses');
-    if (el) el.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+    scrollToTargetId('courses', reducedMotion ? 'auto' : 'smooth', true);
   };
 
   const show3DScene = canRender3D && !sceneFailed && !sceneTimedOut;

@@ -1,6 +1,6 @@
 import { GALLERY_CAPTIONS, getImageCaption } from './galleryCaptions';
 
-export type GallerySectionKey = 'visit' | 'practicals' | 'company';
+export type GallerySectionKey = 'visit' | 'practicals' | 'company' | 'awards';
 export type GalleryTabKey = 'all' | GallerySectionKey;
 
 export interface GalleryItem {
@@ -12,6 +12,7 @@ export interface GalleryItem {
   alt: string;
   caption: string;
   cropBottom?: number;
+  maxZoom?: number;
 }
 
 export interface GalleryTabConfig {
@@ -20,19 +21,22 @@ export interface GalleryTabConfig {
   count: number;
 }
 
-const SECTION_ORDER: readonly GallerySectionKey[] = ['visit', 'practicals', 'company'];
+const SECTION_ORDER: readonly GallerySectionKey[] = ['visit', 'practicals', 'company', 'awards'];
 
-function capitalizeLabel(folder: string): string {
-  if (!folder) return '';
-  return folder.charAt(0).toUpperCase() + folder.slice(1).toLowerCase();
-}
+const SECTION_LABELS: Record<GallerySectionKey, string> = {
+  visit: 'Visit',
+  practicals: 'Practicals',
+  company: 'Company',
+  awards: 'Awards',
+};
 
 /**
- * Auto-discovers gallery photos placed inside /public/assets/gallery/{company,practicals,visit}/.
- * To add a photo, drop it into one of those three folders and add a caption in galleryCaptions.ts.
+ * Auto-discovers gallery photos placed inside
+ * /public/assets/gallery/{company,practicals,visit,certifications}/.
+ * To add a photo or certificate, drop it into the matching folder and add a 2-line caption in galleryCaptions.ts.
  */
 const galleryAssetModules = import.meta.glob(
-  '/public/assets/gallery/{company,practicals,visit}/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}'
+  '/public/assets/gallery/{company,practicals,visit,certifications,Certifications}/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}'
 );
 
 function buildGalleryItems(): GalleryItem[] {
@@ -41,16 +45,35 @@ function buildGalleryItems(): GalleryItem[] {
   );
 
   const items: GalleryItem[] = [];
+  let awardIndex = 0;
 
   for (const key of keys) {
     const publicUrl = key.replace(/^\/public/, '');
-    const match = publicUrl.match(/^\/assets\/gallery\/(company|practicals|visit)\/([^/]+)$/);
+    const match = publicUrl.match(
+      /^\/assets\/gallery\/(company|practicals|visit|certifications)\/([^/]+)$/i
+    );
     if (!match) continue;
 
-    const section = match[1] as GallerySectionKey;
+    const rawFolder = match[1].toLowerCase();
+    const section: GallerySectionKey =
+      rawFolder === 'certifications' ? 'awards' : (rawFolder as GallerySectionKey);
     const filename = match[2];
-    const categoryLabel = capitalizeLabel(section);
-    const meta = getImageCaption(publicUrl, `${categoryLabel} — ${filename}`);
+    const categoryLabel = SECTION_LABELS[section];
+
+    if (section === 'awards') {
+      awardIndex += 1;
+    }
+
+    const fallbackTitle =
+      section === 'awards'
+        ? `Award / Certificate ${String(awardIndex).padStart(2, '0')}`
+        : `${categoryLabel} — ${filename}`;
+    const fallbackCaption =
+      section === 'awards'
+        ? 'Certificate of appreciation awarded to Raju Kage.\nArchived in Creative Computers certifications collection.'
+        : undefined;
+
+    const meta = getImageCaption(publicUrl, fallbackTitle, fallbackCaption);
 
     items.push({
       id: `gal-${section}-${filename}`,
@@ -61,6 +84,7 @@ function buildGalleryItems(): GalleryItem[] {
       alt: meta.alt,
       caption: meta.caption,
       cropBottom: meta.cropBottom,
+      maxZoom: section === 'awards' ? 4 : undefined,
     });
   }
 
@@ -74,14 +98,14 @@ export function getGalleryTabs(): GalleryTabConfig[] {
     { key: 'all', label: 'All', count: GALLERY_ITEMS.length },
     ...SECTION_ORDER.map((section) => ({
       key: section,
-      label: capitalizeLabel(section),
+      label: SECTION_LABELS[section],
       count: GALLERY_ITEMS.filter((item) => item.section === section).length,
     })),
   ];
 }
 
 export function isValidGallerySection(val: string | null): val is GallerySectionKey {
-  return val === 'visit' || val === 'practicals' || val === 'company';
+  return val === 'visit' || val === 'practicals' || val === 'company' || val === 'awards';
 }
 
 export { GALLERY_CAPTIONS };

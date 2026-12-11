@@ -183,15 +183,62 @@ export const GALLERY_CAPTIONS: Record<string, ImageCaptionEntry> = {
     alt: 'Students practicing 3D CAD part modeling on computers at Walchand College of Engineering Sangli',
     needsReview: true,
   },
+
+  // ===== GALLERY: AWARDS & CERTIFICATIONS =====
+  '/assets/gallery/certifications/1..jpeg': {
+    title: 'Diploma in Export Management — IIITBM Bangalore',
+    caption:
+      'Diploma in Export Management awarded to "Raju Babu Kage" ("First" class).\n"Indian Institute of International Trade and Business Management", 2004.',
+    alt: 'Diploma in Export Management certificate awarded to Raju Babu Kage by Indian Institute of International Trade and Business Management',
+    needsReview: true,
+  },
+  '/assets/gallery/certifications/2.jpeg': {
+    title: 'Founder Member Certificate — Giants International',
+    caption:
+      '"Giants International" admits "Raju Kage" — "Giants Group of Kabnoor".\nFounder member certificate dated "21 day of July, 2002" (Nana Chudasama).',
+    alt: 'Giants International founder member certificate admitting Raju Kage to Giants Group of Kabnoor dated 21 July 2002',
+    needsReview: true,
+  },
+  '/assets/gallery/certifications/3.jpeg': {
+    title: 'Membership Certificate — Ichalkaranji Engineering Association',
+    caption:
+      '"MEMBERSHIP CERTIFICATE" to "M/S. Creative Computers" ("23.11.2007").\nIssued by "Ichalkaranji Engineering Association, Ichalkaranji".',
+    alt: 'Ichalkaranji Engineering Association Membership Certificate issued to M/S Creative Computers dated 23.11.2007',
+    needsReview: true,
+  },
+  '/assets/gallery/certifications/4.jpeg': {
+    title: "German Language Course Certificate — D.K.T.E. Society's TEI",
+    caption:
+      '"GERMAN LANGUAGE COURSE" certificate to "RAJU BABU KAGE" (TEQIP).\nD.K.T.E. Ichalkaranji, "23rd Jan 2006" to "31st Mar. 2006" ("1st April 2006.").',
+    alt: "German Language Course certificate awarded to Raju Babu Kage at D.K.T.E. Society's Textile and Engineering Institute, Ichalkaranji",
+    needsReview: true,
+  },
+  '/assets/gallery/certifications/5.jpeg': {
+    title: 'Certificate of Participation — Static Career Fair 2015',
+    caption:
+      '"CERTIFICATE OF PARTICIPATION" — "Creative Computers" ("02/01/2015").\n"STATIC CAREER FAIR - 2015", MSBTE & DKTE\'s YCP, Ichalkaranji.',
+    alt: "Certificate of Participation issued to Creative Computers for Static Career Fair 2015 at DKTE's Yashwantrao Chavan Polytechnic",
+    needsReview: true,
+  },
+  '/assets/gallery/certifications/6.jpeg': {
+    title: 'Institutional Appreciation Trophies & Mementos',
+    caption:
+      '"CAREER FAIR - 2015" (DKTE YCP) & C. B. Kore Polytechnic (2005) trophies.\nIncludes "Annasaheb Dange College of Engineering & Technology ★ Ashta ★".',
+    alt: 'Three institutional trophies from DKTE Yashwantrao Chavan Polytechnic, C. B. Kore Polytechnic Chikodi, and ADCET Ashta',
+    needsReview: true,
+  },
 };
 
 const warnedMissingPaths = new Set<string>();
 
 export function getImageCaption(
   publicPath: string,
-  fallbackTitle = 'Training Lab Photo'
+  fallbackTitle = 'Training Lab Photo',
+  fallbackCaption = 'Students and instructors during a hands-on technical session.\nCaptured at a Creative Computers training activity.'
 ): ImageCaptionEntry {
-  const entry = GALLERY_CAPTIONS[publicPath];
+  const entry =
+    GALLERY_CAPTIONS[publicPath] ??
+    GALLERY_CAPTIONS[publicPath.replace(/\/Certifications\//, '/certifications/')];
   if (entry) return entry;
 
   if (import.meta.env.DEV && !warnedMissingPaths.has(publicPath)) {
@@ -201,7 +248,7 @@ export function getImageCaption(
 
   return {
     title: fallbackTitle,
-    caption: 'Students and instructors during a hands-on technical session.\nCaptured at a Creative Computers training activity.',
+    caption: fallbackCaption,
     alt: fallbackTitle,
     needsReview: true,
   };

@@ -12,6 +12,7 @@ export interface LightboxPhoto {
   caption: string;
   categoryLabel?: string;
   cropBottom?: number;
+  maxZoom?: number;
 }
 
 interface PhotoLightboxProps {
@@ -21,10 +22,21 @@ interface PhotoLightboxProps {
   onClose: () => void;
 }
 
+function clamp(val: number, min: number, max: number): number {
+  return Math.min(max, Math.max(min, val));
+}
+
+function getTouchDistance(touches: React.TouchList): number {
+  const dx = touches[0].clientX - touches[1].clientX;
+  const dy = touches[0].clientY - touches[1].clientY;
+  return Math.hypot(dx, dy);
+}
+
 /**
  * Shared portal photo viewer (renders directly in document.body above navbar z-40).
  * Supports Close button, Back button, browser Back (popstate), ESC key, backdrop click,
- * touch swipe, zoom, counter, and 2-line captions.
+ * touch swipe, pinch/double-tap zoom (up to 4x for awards/certificates), pan when zoomed,
+ * counter, and 2-line captions.
  */
 export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
   photos,
@@ -33,16 +45,58 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
   onClose,
 }) => {
   const [zoom, setZoom] = useState(1);
-  const [touchStartX, setTouchStartX] = useState<number | null>(null);
+  const [pan, setPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
+  const [isDragging, setIsDragging] = useState(false);
+
+  const stageBoxRef = useRef<HTMLDivElement | null>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const panStartRef = useRef<{ startX: number; startY: number; origX: number; origY: number } | null>(
+    null
+  );
+  const pinchRef = useRef<{ startDist: number; startZoom: number } | null>(null);
+  const lastTapRef = useRef<{ time: number; x: number; y: number } | null>(null);
+  const suppressClickRef = useRef(false);
   const pushedHistoryRef = useRef(false);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
 
   const isOpen = activeIndex !== null && photos.length > 0 && Boolean(photos[activeIndex]);
   const current = isOpen && activeIndex !== null ? photos[activeIndex] : null;
+  const maxZoom = current?.maxZoom ?? 2.4;
+  const zoomStep = maxZoom > 2.4 ? 0.5 : 0.3;
+  const toggleZoomTarget = Math.min(maxZoom, maxZoom > 2.4 ? 2.5 : 2);
+
+  const clampPan = useCallback(
+    (nextX: number, nextY: number, forZoom: number): { x: number; y: number } => {
+      if (forZoom <= 1) return { x: 0, y: 0 };
+      const box = stageBoxRef.current?.getBoundingClientRect();
+      const maxX = box ? Math.max(80, (box.width * (forZoom - 1)) / 2) : 260;
+      const maxY = box ? Math.max(80, (box.height * (forZoom - 1)) / 2) : 260;
+      return {
+        x: clamp(nextX, -maxX, maxX),
+        y: clamp(nextY, -maxY, maxY),
+      };
+    },
+    []
+  );
+
+  const resetView = useCallback(() => {
+    setZoom(1);
+    setPan({ x: 0, y: 0 });
+    setIsDragging(false);
+  }, []);
+
+  const applyZoom = useCallback(
+    (nextZoomRaw: number) => {
+      const nextZoom = clamp(Number(nextZoomRaw.toFixed(2)), 1, maxZoom);
+      setZoom(nextZoom);
+      setPan((prev) => clampPan(prev.x, prev.y, nextZoom));
+    },
+    [maxZoom, clampPan]
+  );
 
   const handleClose = useCallback(() => {
-    setZoom(1);
+    resetView();
     onCloseRef.current();
     if (pushedHistoryRef.current) {
       pushedHistoryRef.current = false;
@@ -50,19 +104,24 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
         window.history.back();
       }
     }
-  }, []);
+  }, [resetView]);
 
   const handlePrev = useCallback(() => {
     if (activeIndex === null || photos.length === 0) return;
-    setZoom(1);
+    resetView();
     onIndexChange((activeIndex - 1 + photos.length) % photos.length);
-  }, [activeIndex, photos.length, onIndexChange]);
+  }, [activeIndex, photos.length, onIndexChange, resetView]);
 
   const handleNext = useCallback(() => {
     if (activeIndex === null || photos.length === 0) return;
-    setZoom(1);
+    resetView();
     onIndexChange((activeIndex + 1) % photos.length);
-  }, [activeIndex, photos.length, onIndexChange]);
+  }, [activeIndex, photos.length, onIndexChange, resetView]);
+
+  // Reset zoom/pan if slide changes externally
+  useEffect(() => {
+    resetView();
+  }, [activeIndex, resetView]);
 
   // Lock body scroll and integrate with browser Back button while open
   useEffect(() => {
@@ -83,7 +142,7 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
     const onPopState = () => {
       if (pushedHistoryRef.current) {
         pushedHistoryRef.current = false;
-        setZoom(1);
+        resetView();
         onCloseRef.current();
       }
     };
@@ -93,7 +152,7 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('popstate', onPopState);
     };
-  }, [isOpen]);
+  }, [isOpen, resetView]);
 
   // If parent closes externally, clear pushed history flag cleanly
   useEffect(() => {
@@ -114,14 +173,14 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
       } else if (e.key === 'ArrowRight') {
         handleNext();
       } else if (e.key === '+' || e.key === '=') {
-        setZoom((z) => Math.min(2.4, Number((z + 0.3).toFixed(2))));
+        applyZoom(zoom + zoomStep);
       } else if (e.key === '-') {
-        setZoom((z) => Math.max(1, Number((z - 0.3).toFixed(2))));
+        applyZoom(zoom - zoomStep);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isOpen, handleClose, handlePrev, handleNext]);
+  }, [isOpen, handleClose, handlePrev, handleNext, applyZoom, zoom, zoomStep]);
 
   if (typeof document === 'undefined' || !isOpen || !current || activeIndex === null) {
     return null;
@@ -130,6 +189,123 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
   const cropPct = current.cropBottom ?? 0;
   const cropScale = cropPct > 0 ? 100 / (100 - cropPct) : 1;
 
+  const handleStageTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (e.touches.length === 2) {
+      pinchRef.current = {
+        startDist: getTouchDistance(e.touches),
+        startZoom: zoom,
+      };
+      touchStartRef.current = null;
+      panStartRef.current = null;
+      return;
+    }
+
+    if (e.touches.length === 1) {
+      const t = e.touches[0];
+      touchStartRef.current = { x: t.clientX, y: t.clientY };
+      if (zoom > 1) {
+        panStartRef.current = {
+          startX: t.clientX,
+          startY: t.clientY,
+          origX: pan.x,
+          origY: pan.y,
+        };
+      }
+    }
+  };
+
+  const handleStageTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (e.touches.length === 2 && pinchRef.current) {
+      const dist = getTouchDistance(e.touches);
+      if (pinchRef.current.startDist > 0) {
+        const next = pinchRef.current.startZoom * (dist / pinchRef.current.startDist);
+        applyZoom(next);
+      }
+      return;
+    }
+
+    if (e.touches.length === 1 && zoom > 1 && panStartRef.current) {
+      const t = e.touches[0];
+      const next = clampPan(
+        panStartRef.current.origX + (t.clientX - panStartRef.current.startX),
+        panStartRef.current.origY + (t.clientY - panStartRef.current.startY),
+        zoom
+      );
+      setPan(next);
+    }
+  };
+
+  const handleStageTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (pinchRef.current && e.touches.length < 2) {
+      pinchRef.current = null;
+      touchStartRef.current = null;
+      panStartRef.current = null;
+      return;
+    }
+
+    const start = touchStartRef.current;
+    const end = e.changedTouches[0];
+    touchStartRef.current = null;
+    panStartRef.current = null;
+
+    if (!start || !end) return;
+
+    const diffX = end.clientX - start.x;
+    const diffY = end.clientY - start.y;
+    const moveDist = Math.hypot(diffX, diffY);
+
+    // Double-tap toggle zoom when finger stays steady
+    if (moveDist < 14) {
+      const now = Date.now();
+      const prevTap = lastTapRef.current;
+      if (prevTap && now - prevTap.time < 300 && Math.hypot(end.clientX - prevTap.x, end.clientY - prevTap.y) < 32) {
+        lastTapRef.current = null;
+        if (zoom > 1) {
+          resetView();
+        } else {
+          applyZoom(toggleZoomTarget);
+        }
+        return;
+      }
+      lastTapRef.current = { time: now, x: end.clientX, y: end.clientY };
+      return;
+    }
+
+    // Swipe prev/next only at 1x zoom so zoomed panning never skips slides
+    if (zoom <= 1) {
+      if (diffX > 50) handlePrev();
+      if (diffX < -50) handleNext();
+    }
+  };
+
+  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (zoom <= 1) return;
+    e.preventDefault();
+    setIsDragging(true);
+    suppressClickRef.current = false;
+    panStartRef.current = {
+      startX: e.clientX,
+      startY: e.clientY,
+      origX: pan.x,
+      origY: pan.y,
+    };
+  };
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!isDragging || !panStartRef.current) return;
+    const dx = e.clientX - panStartRef.current.startX;
+    const dy = e.clientY - panStartRef.current.startY;
+    if (Math.hypot(dx, dy) > 4) {
+      suppressClickRef.current = true;
+    }
+    setPan(clampPan(panStartRef.current.origX + dx, panStartRef.current.origY + dy, zoom));
+  };
+
+  const handleMouseUp = () => {
+    setIsDragging(false);
+    panStartRef.current = null;
+  };
+
   return createPortal(
     <m.div
       key="photo-lightbox"
@@ -137,14 +313,6 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
       animate={{ opacity: 1 }}
       transition={{ duration: 0.18, ease: MOTION_EASE }}
       onClick={handleClose}
-      onTouchStart={(e) => setTouchStartX(e.touches[0].clientX)}
-      onTouchEnd={(e) => {
-        if (touchStartX === null) return;
-        const diff = e.changedTouches[0].clientX - touchStartX;
-        if (diff > 50) handlePrev();
-        if (diff < -50) handleNext();
-        setTouchStartX(null);
-      }}
       className="fixed inset-0 z-[80] bg-[#061230]/96 flex flex-col justify-between p-4 sm:p-6"
       role="dialog"
       aria-modal="true"
@@ -180,20 +348,22 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
-            onClick={() => setZoom((z) => Math.max(1, Number((z - 0.3).toFixed(2))))}
+            onClick={() => applyZoom(zoom - zoomStep)}
+            disabled={zoom <= 1}
             aria-label="Zoom out"
-            className="p-2 rounded-xl border border-white/20 hover:border-[#29B6FF] text-white press-feedback"
+            className="p-2 rounded-xl border border-white/20 hover:border-[#29B6FF] disabled:opacity-45 text-white press-feedback"
           >
             <ZoomOut className="w-4 h-4" />
           </button>
-          <span className="text-xs font-semibold w-11 text-center">
+          <span className="text-xs font-semibold w-12 text-center" aria-live="polite">
             {Math.round(zoom * 100)}%
           </span>
           <button
             type="button"
-            onClick={() => setZoom((z) => Math.min(2.4, Number((z + 0.3).toFixed(2))))}
+            onClick={() => applyZoom(zoom + zoomStep)}
+            disabled={zoom >= maxZoom}
             aria-label="Zoom in"
-            className="p-2 rounded-xl border border-white/20 hover:border-[#29B6FF] text-white press-feedback"
+            className="p-2 rounded-xl border border-white/20 hover:border-[#29B6FF] disabled:opacity-45 text-white press-feedback"
           >
             <ZoomIn className="w-4 h-4" />
           </button>
@@ -226,18 +396,45 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
         )}
 
         <div
-          onClick={(e) => e.stopPropagation()}
-          className="overflow-hidden rounded-[16px] border border-white/15 max-h-[68vh] max-w-full flex items-center justify-center"
+          ref={stageBoxRef}
+          onClick={(e) => {
+            e.stopPropagation();
+            if (suppressClickRef.current) {
+              suppressClickRef.current = false;
+            }
+          }}
+          onDoubleClick={(e) => {
+            e.stopPropagation();
+            if (zoom > 1) {
+              resetView();
+            } else {
+              applyZoom(toggleZoomTarget);
+            }
+          }}
+          onTouchStart={handleStageTouchStart}
+          onTouchMove={handleStageTouchMove}
+          onTouchEnd={handleStageTouchEnd}
+          onMouseDown={handleMouseDown}
+          onMouseMove={handleMouseMove}
+          onMouseUp={handleMouseUp}
+          onMouseLeave={handleMouseUp}
+          style={{ touchAction: 'none' }}
+          className={`overflow-hidden rounded-[16px] border border-white/15 max-h-[68vh] max-w-full flex items-center justify-center select-none ${
+            zoom > 1 ? (isDragging ? 'cursor-grabbing' : 'cursor-grab') : 'cursor-zoom-in'
+          }`}
         >
           <m.img
             key={current.id}
             src={current.src}
             alt={current.alt}
+            draggable={false}
             style={{
-              transform: `scale(${zoom * cropScale})`,
+              transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom * cropScale})`,
               transformOrigin: cropPct > 0 ? '50% 0%' : '50% 50%',
             }}
-            className="max-h-[68vh] max-w-full object-contain transition-transform duration-200"
+            className={`max-h-[68vh] max-w-full object-contain ${
+              isDragging ? '' : 'transition-transform duration-200'
+            }`}
           />
         </div>
 
@@ -265,7 +462,9 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
           {current.caption}
         </p>
         <p className="text-[11px] text-[#B8C4DB]">
-          Use Arrow Keys or Swipe to navigate • ESC or Click outside to close
+          {maxZoom > 2.4
+            ? 'Pinch, Double-tap or +/- to Zoom up to 400% • Drag to pan • Swipe or Arrows to browse'
+            : 'Use Arrow Keys or Swipe to navigate • Double-tap or +/- to zoom • ESC or Click outside to close'}
         </p>
       </div>
     </m.div>,

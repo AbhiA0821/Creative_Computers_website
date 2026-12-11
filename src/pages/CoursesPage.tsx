@@ -112,7 +112,7 @@ const CourseDetailsWindow: React.FC<CourseDetailsWindowProps> = ({
     document.body.style.overflow = 'hidden';
 
     const focusTimer = window.setTimeout(() => {
-      dialogRef.current?.focus();
+      dialogRef.current?.focus({ preventScroll: true });
     }, 30);
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -157,7 +157,7 @@ const CourseDetailsWindow: React.FC<CourseDetailsWindowProps> = ({
       window.clearTimeout(focusTimer);
       window.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = prevOverflow;
-      previousFocusRef.current?.focus?.();
+      previousFocusRef.current?.focus?.({ preventScroll: true });
     };
   }, [course, onClose, onPrev, onNext]);
 
@@ -549,7 +549,7 @@ const CoursesPage: React.FC = () => {
     [activeCourseId, filteredCourses, navigate, location.pathname, location.search]
   );
 
-  // Deep link /courses#<id>: ensure card is visible in current filter and scroll it cleanly into view
+  // Deep link /courses#<id>: ensure card is visible in current filter (ScrollManager handles scrolling & focus)
   useEffect(() => {
     if (!activeCourse) return;
     if (activeCategory !== 'All' && activeCourse.category !== activeCategory) {
@@ -557,16 +557,7 @@ const CoursesPage: React.FC = () => {
       next.delete('category');
       setSearchParams(next, { replace: true });
     }
-
-    const timer = window.setTimeout(() => {
-      const cardEl = document.getElementById(activeCourse.id);
-      if (cardEl) {
-        cardEl.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
-      }
-    }, 80);
-
-    return () => window.clearTimeout(timer);
-  }, [activeCourse, reducedMotion]);
+  }, [activeCourse, activeCategory, searchParams, setSearchParams]);
 
   const toggleFeeSort = () => {
     setFeeSort((prev) => (prev === 'default' ? 'asc' : prev === 'asc' ? 'desc' : 'default'));
@@ -595,13 +586,13 @@ const CoursesPage: React.FC = () => {
               </p>
             </div>
 
-            <a
-              href="#fee-summary"
-              className="self-start lg:self-end inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--surface-eyebrow)] hover:underline shrink-0"
+            <Link
+              to="/courses#fee-summary"
+              className="self-start lg:self-end inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--surface-eyebrow)] hover:underline shrink-0 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#29B6FF]"
             >
               <span>Jump to Fee Summary Table</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </a>
+            </Link>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-0.5">

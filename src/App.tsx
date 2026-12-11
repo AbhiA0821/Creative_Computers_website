@@ -5,12 +5,13 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { Preloader } from '@/components/Preloader';
 import { FloatingActions } from '@/components/FloatingActions';
+import { ScrollManager } from '@/components/ScrollManager';
 import {
   getPrimaryContactEmail,
   getVisibleContactEmails,
   siteConfig,
 } from '@/config/siteConfig';
-import { useIsDesktop, useIsTouchDevice, useReducedMotion } from '@/hooks/useReducedMotion';
+import { useIsDesktop, useReducedMotion } from '@/hooks/useReducedMotion';
 import { CursorGlow, MOTION_DURATION, MOTION_EASE, makePageTransitionVariant } from '@/motion';
 
 const NeuralBackground = React.lazy(() =>
@@ -71,9 +72,6 @@ const AnimatedRoutes: React.FC = () => {
   const pageVariants = makePageTransitionVariant(reducedMotion);
 
   useEffect(() => {
-    if (!location.hash) {
-      window.scrollTo({ top: 0, behavior: 'auto' });
-    }
     document.title =
       ROUTE_TITLES[location.pathname] ||
       (location.pathname.startsWith('/workshops/')
@@ -85,7 +83,7 @@ const AnimatedRoutes: React.FC = () => {
       const nextDesc = ROUTE_DESCRIPTIONS[location.pathname] || ROUTE_DESCRIPTIONS['/'];
       descMeta.setAttribute('content', nextDesc);
     }
-  }, [location.pathname, location.hash]);
+  }, [location.pathname]);
 
   return (
     <>
@@ -106,13 +104,23 @@ const AnimatedRoutes: React.FC = () => {
         )}
       </AnimatePresence>
 
-      <AnimatePresence mode="wait">
+      <AnimatePresence
+        mode="wait"
+        onExitComplete={() => {
+          window.dispatchEvent(new CustomEvent('cc:page-transition-complete'));
+        }}
+      >
         <m.main
           key={location.pathname}
           variants={pageVariants}
           initial="initial"
           animate="animate"
           exit="exit"
+          onAnimationComplete={(definition) => {
+            if (definition === 'animate') {
+              window.dispatchEvent(new CustomEvent('cc:page-transition-complete'));
+            }
+          }}
           className="relative z-10 min-h-screen"
         >
           <Suspense fallback={<PageLoader />}>
@@ -134,44 +142,9 @@ const AnimatedRoutes: React.FC = () => {
   );
 };
 
-const LenisController: React.FC<{ disabled: boolean }> = ({ disabled }) => {
-  const location = useLocation();
-  const isCoursesRoute = location.pathname === '/courses';
-
-  useEffect(() => {
-    // Disable Lenis on /courses so native CSS scroll-snap-type: y proximity works without JS hijacking
-    if (disabled || isCoursesRoute) return;
-    let cancelled = false;
-    let rafId = 0;
-    let lenisInstance: { raf: (t: number) => void; destroy: () => void } | null = null;
-
-    import('lenis').then(({ default: Lenis }) => {
-      if (cancelled) return;
-      lenisInstance = new Lenis({
-        duration: 1.05,
-        smoothWheel: true,
-      });
-      const raf = (time: number) => {
-        lenisInstance?.raf(time);
-        rafId = requestAnimationFrame(raf);
-      };
-      rafId = requestAnimationFrame(raf);
-    });
-
-    return () => {
-      cancelled = true;
-      cancelAnimationFrame(rafId);
-      lenisInstance?.destroy();
-    };
-  }, [disabled, isCoursesRoute]);
-
-  return null;
-};
-
 export function App() {
   const reducedMotion = useReducedMotion();
   const isDesktop = useIsDesktop();
-  const isTouch = useIsTouchDevice();
   const [mountChat, setMountChat] = useState(false);
 
   // Build structured data email and department contactPoint entries at runtime
@@ -216,7 +189,7 @@ export function App() {
   return (
     <LazyMotion features={domAnimation}>
       <BrowserRouter>
-        <LenisController disabled={reducedMotion || !isDesktop || isTouch} />
+        <ScrollManager />
         <div
           data-surface="light"
           className="min-h-screen app-shell-bg surface-light relative selection:bg-[#29B6FF]/25"

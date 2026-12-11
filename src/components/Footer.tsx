@@ -102,7 +102,7 @@ export const Footer: React.FC = () => {
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="text-[#DCE6F7] hover:text-[#29B6FF] transition-colors"
+                    className="text-[#DCE6F7] hover:text-[#29B6FF] transition-colors rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#29B6FF]"
                   >
                     {link.label}
                   </Link>
@@ -121,7 +121,7 @@ export const Footer: React.FC = () => {
                 <li key={course.id}>
                   <Link
                     to={`/courses#${course.id}`}
-                    className="text-[#DCE6F7] hover:text-[#29B6FF] transition-colors line-clamp-1"
+                    className="text-[#DCE6F7] hover:text-[#29B6FF] transition-colors line-clamp-1 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#29B6FF]"
                   >
                     {course.name}
                   </Link>
@@ -165,7 +165,7 @@ export const Footer: React.FC = () => {
                 <li>
                   <Link
                     to="/contact#write-to-us"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#29B6FF] hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#29B6FF] hover:underline rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#29B6FF]"
                   >
                     <span>More contacts</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

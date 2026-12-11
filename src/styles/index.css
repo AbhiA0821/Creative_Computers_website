@@ -36,6 +36,7 @@
   --fs-body: clamp(1rem, 1.05vw, 1.0625rem);
 
   /* Fixed Always-Dark Navbar Tokens */
+  --nav-h: 80px;
   --nav-bg: rgba(6, 18, 48, 0.92);
   --nav-text: #ffffff;
   --nav-subtext: #dce6f7;
@@ -47,10 +48,14 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     background-color: var(--bg-primary);
     color: var(--surface-heading);
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  [id] {
+    scroll-margin-top: calc(var(--nav-h, 80px) + 16px);
   }
 
   body {
@@ -474,6 +479,18 @@
 /* Keyboard-only focus visibility */
 :focus {
   outline: none;
+}
+
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+[tabindex='-1']:focus,
+[tabindex='-1']:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 :focus-visible {

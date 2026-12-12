@@ -89,6 +89,10 @@ export const CeoSection: React.FC<CeoSectionProps> = ({ compact = false }) => {
 
   const [sectionInView, setSectionInView] = useState(true);
   const [imgError, setImgError] = useState(false);
+  const [frameDims, setFrameDims] = useState({
+    width: profile.portraitWidth,
+    height: profile.portraitHeight,
+  });
   const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
@@ -232,70 +236,99 @@ export const CeoSection: React.FC<CeoSectionProps> = ({ compact = false }) => {
             compact ? 'items-center' : 'items-start'
           }`}
         >
-          {/* Left Column: 4:5 Portrait Frame with Cyan-to-Red Ring */}
+          {/* Left Column: Full-Aspect Portrait Frame + Caption Card Below */}
           <div className="lg:col-span-5" ref={portraitWrapRef}>
-            <div
-              onMouseMove={handlePortraitMouseMove}
-              onMouseLeave={handlePortraitMouseLeave}
-              style={{
-                transform: canTilt
-                  ? `perspective(900px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`
-                  : undefined,
-                transition: 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)',
-              }}
-              className={`relative mx-auto ${compact ? 'max-w-[340px] lg:max-w-[380px]' : 'max-w-[380px] lg:max-w-none'}`}
-            >
-              <div className="relative p-[3px] rounded-[24px] overflow-hidden shadow-[0_24px_56px_rgba(2,8,23,0.7)]">
-                <div
-                  aria-hidden="true"
-                  className={`pointer-events-none absolute -inset-[45%] bg-[conic-gradient(from_0deg,#29B6FF_0deg,#0B5FB5_120deg,#D8403C_240deg,#29B6FF_360deg)] opacity-90 ${
-                    reducedMotion
-                      ? ''
-                      : `ceo-ring-spin ${sectionInView ? '' : 'ceo-ring-paused'}`
-                  }`}
-                />
+            <div className="w-full max-w-[420px] lg:max-w-[460px] mx-auto">
+              <div
+                onMouseMove={handlePortraitMouseMove}
+                onMouseLeave={handlePortraitMouseLeave}
+                style={{
+                  transform: canTilt
+                    ? `perspective(900px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`
+                    : undefined,
+                  transition: 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)',
+                }}
+                className="relative"
+              >
+                {/* Thin Rotating Cyan-to-Red Gradient Ring drawn cleanly around the full photo */}
+                <div className="relative p-[3px] rounded-[24px] overflow-hidden shadow-[0_24px_56px_rgba(2,8,23,0.7)]">
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute -inset-[45%] bg-[conic-gradient(from_0deg,#29B6FF_0deg,#0B5FB5_120deg,#D8403C_240deg,#29B6FF_360deg)] opacity-90 ${
+                      reducedMotion
+                        ? ''
+                        : `ceo-ring-spin ${sectionInView ? '' : 'ceo-ring-paused'}`
+                    }`}
+                  />
 
-                <div className="relative rounded-[21px] overflow-hidden bg-[#061230] aspect-[4/5]">
-                  {showPortrait ? (
-                    <m.img
-                      src={profile.portrait}
-                      alt={`${profile.name} — ${profile.title}`}
-                      loading="eager"
-                      decoding="async"
-                      initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 1.04 }}
-                      animate={portraitVisible ? { opacity: 1, scale: 1 } : undefined}
-                      transition={{ duration: MOTION_DURATION.reveal, ease: MOTION_EASE }}
-                      onError={() => setImgError(true)}
-                      className="w-full h-full object-cover object-top"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#0B2253] to-[#061230] p-6 text-center">
-                      <span className="font-heading text-6xl font-extrabold text-gradient tracking-tight">
-                        {profile.monogram}
-                      </span>
-                      <span className="mt-3 text-xs uppercase tracking-[0.16em] text-[#B8C4DB]">
-                        {profile.name}
-                      </span>
-                    </div>
-                  )}
+                  <div
+                    style={{ aspectRatio: `${frameDims.width} / ${frameDims.height}` }}
+                    className="relative rounded-[21px] overflow-hidden bg-[#061230]"
+                  >
+                    {showPortrait ? (
+                      <m.img
+                        src={profile.portrait}
+                        alt={`${profile.name} — ${profile.title}`}
+                        width={frameDims.width}
+                        height={frameDims.height}
+                        loading="eager"
+                        decoding="async"
+                        ref={(el) => {
+                          if (
+                            el?.complete &&
+                            el.naturalWidth > 0 &&
+                            el.naturalHeight > 0 &&
+                            (el.naturalWidth !== frameDims.width ||
+                              el.naturalHeight !== frameDims.height)
+                          ) {
+                            setFrameDims({ width: el.naturalWidth, height: el.naturalHeight });
+                          }
+                        }}
+                        onLoad={(e) => {
+                          const { naturalWidth, naturalHeight } = e.currentTarget;
+                          if (
+                            naturalWidth > 0 &&
+                            naturalHeight > 0 &&
+                            (naturalWidth !== frameDims.width ||
+                              naturalHeight !== frameDims.height)
+                          ) {
+                            setFrameDims({ width: naturalWidth, height: naturalHeight });
+                          }
+                        }}
+                        initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 1.04 }}
+                        animate={portraitVisible ? { opacity: 1, scale: 1 } : undefined}
+                        transition={{ duration: MOTION_DURATION.reveal, ease: MOTION_EASE }}
+                        onError={() => setImgError(true)}
+                        className="w-full h-auto block object-contain object-top"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#0B2253] to-[#061230] p-6 text-center">
+                        <span className="font-heading text-6xl font-extrabold text-gradient tracking-tight">
+                          {profile.monogram}
+                        </span>
+                        <span className="mt-3 text-xs uppercase tracking-[0.16em] text-[#B8C4DB]">
+                          {profile.name}
+                        </span>
+                      </div>
+                    )}
 
-                  {/* Top-right IEA Member chip */}
-                  <span className="absolute top-3.5 right-3.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#061230]/90 border border-[#29B6FF]/50 text-xs font-semibold text-[#7FD8FF] shadow-md">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#29B6FF]" aria-hidden="true" />
-                    <span>{profile.shortMembershipBadge}</span>
-                  </span>
-
-                  {/* Overlapping bottom glass name badge & scrim */}
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#061230] via-[#061230]/85 to-transparent" />
-                  <div className="absolute inset-x-3 bottom-3 rounded-xl bg-[rgba(6,18,48,0.96)] border border-white/15 px-4 py-2.5 shadow-lg">
-                    <p className="font-heading text-sm sm:text-base font-bold text-white leading-tight">
-                      {profile.name}
-                    </p>
-                    <p className="text-xs text-[#7FD8FF] font-medium mt-0.5">
-                      {profile.title}
-                    </p>
+                    {/* Top-right IEA Member chip (clear of face, nothing covers lower banner) */}
+                    <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#061230]/90 border border-[#29B6FF]/50 text-xs font-semibold text-[#7FD8FF] shadow-md">
+                      <ShieldCheck className="w-3.5 h-3.5 text-[#29B6FF]" aria-hidden="true" />
+                      <span>{profile.shortMembershipBadge}</span>
+                    </span>
                   </div>
                 </div>
+              </div>
+
+              {/* Full-width Navy Glass Caption Card cleanly below the portrait (12px gap) */}
+              <div className="mt-3 w-full rounded-2xl bg-[#0C1F4A]/90 border border-white/14 px-5 py-3.5 shadow-[0_12px_32px_rgba(2,8,23,0.45)]">
+                <p className="font-heading text-base sm:text-lg font-bold text-white leading-tight">
+                  {profile.name}
+                </p>
+                <p className="text-xs sm:text-sm text-[#7FD8FF] font-medium mt-0.5">
+                  {profile.title}
+                </p>
               </div>
             </div>
           </div>

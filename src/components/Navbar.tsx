@@ -89,10 +89,13 @@ export const Navbar: React.FC = () => {
                 key={item.to}
                 to={item.to}
                 end={item.to === '/'}
+                onClick={(e) => {
+                  if (e.detail > 0) e.currentTarget.blur();
+                }}
                 style={({ isActive }) => ({
                   color: isActive ? '#29B6FF' : '#FFFFFF',
                 })}
-                className="nav-item-link press-feedback relative px-0 py-2 text-[15px] xl:text-[16px] font-medium whitespace-nowrap transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#29B6FF] rounded-md"
+                className="nav-item-link press-feedback relative px-0 py-2 text-[15px] xl:text-[16px] font-medium whitespace-nowrap transition-colors duration-200 rounded-md"
               >
                 <span>{item.label}</span>
                 <span
@@ -161,11 +164,14 @@ export const Navbar: React.FC = () => {
                   <NavLink
                     to={item.to}
                     end={item.to === '/'}
-                    onClick={closeMobileMenu}
+                    onClick={(e) => {
+                      if (e.detail > 0) e.currentTarget.blur();
+                      closeMobileMenu();
+                    }}
                     style={({ isActive }) => ({
                       color: isActive ? '#29B6FF' : '#FFFFFF',
                     })}
-                    className="block py-3.5 px-2 font-heading text-2xl font-bold transition-colors border-b border-white/12 press-feedback focus:outline-none focus-visible:ring-2 focus-visible:ring-[#29B6FF] rounded-md"
+                    className="nav-mobile-link block py-3.5 px-2 font-heading text-2xl font-bold transition-colors border-b border-white/12 press-feedback rounded-md"
                   >
                     {item.label}
                   </NavLink>

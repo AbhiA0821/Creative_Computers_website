@@ -482,9 +482,14 @@
 }
 
 a:focus:not(:focus-visible),
-button:focus:not(:focus-visible) {
-  outline: none;
-  box-shadow: none;
+button:focus:not(:focus-visible),
+.nav-item-link:focus:not(:focus-visible),
+.nav-item-link[aria-current='page']:focus,
+.nav-item-link[aria-current='page']:focus-visible,
+.nav-mobile-link[aria-current='page']:focus,
+.nav-mobile-link[aria-current='page']:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 [tabindex='-1']:focus,

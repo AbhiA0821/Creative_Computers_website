@@ -33,6 +33,8 @@ export interface CeoProfile {
   monogram: string;
   portrait: string;
   portraitFilename: string;
+  portraitWidth: number;
+  portraitHeight: number;
   portraitAvailable: boolean;
   photos: CeoPhotoItem[];
   stats: CeoStatItem[];
@@ -117,6 +119,8 @@ export function getCeoProfile(): CeoProfile {
     monogram: 'RK',
     portrait: chosenPortraitUrl,
     portraitFilename: chosenPortraitFilename,
+    portraitWidth: 1055,
+    portraitHeight: 1491,
     portraitAvailable: Boolean(chosenPortraitUrl),
     photos: extraCeoPhotos,
     stats: [

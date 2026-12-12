@@ -271,7 +271,7 @@ const WorkshopsPage: React.FC = () => {
               }`}
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Clear filters</span>
+              <span>Clear Filters</span>
             </button>
           </div>
         </section>
@@ -290,7 +290,7 @@ const WorkshopsPage: React.FC = () => {
                 <SearchX className="w-10 h-10 text-[#0B5FB5] mx-auto" aria-hidden="true" />
                 <div className="space-y-1.5">
                   <h2 className="font-heading text-lg font-bold text-[#0A1A3F]">
-                    No matching workshops found
+                    No Matching Workshops Found
                   </h2>
                   <p className="text-sm text-[#334766]">
                     Try adjusting your search term, year, or topic filter to see available
@@ -303,7 +303,7 @@ const WorkshopsPage: React.FC = () => {
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-[12px] bg-[#0B5FB5] hover:bg-[#094d94] text-white text-sm font-semibold transition-colors press-feedback"
                 >
                   <RotateCcw className="w-4 h-4" aria-hidden="true" />
-                  <span>Clear filters</span>
+                  <span>Clear Filters</span>
                 </button>
               </div>
             ) : (
@@ -328,7 +328,7 @@ const WorkshopsPage: React.FC = () => {
                       onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
                       className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[12px] border border-[#0B5FB5]/30 bg-white hover:bg-[#F4F8FF] text-sm font-semibold text-[#0B5FB5] transition-colors press-feedback"
                     >
-                      <span>Load more workshops</span>
+                      <span>Load More Workshops</span>
                       <span className="px-2 py-0.5 rounded-full text-xs bg-[#0B5FB5]/10 text-[#0B5FB5]">
                         {remainingCount}
                       </span>

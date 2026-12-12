@@ -265,7 +265,7 @@ export const COURSES: CourseItem[] = [
     feeInr: 30000,
     duration: '3 Months',
     needsReview: true,
-    level: 'Hands-on Job-Oriented',
+    level: 'Hands-On Job-Oriented',
     shortDesc:
       'Complete G-code & M-code programming, canned cycles, work offsets (G54–G59), tool setting, and live CNC/VMC/HMC shop-floor practice.',
     aiIntegration: 'AI-assisted G-code diagnostics, cycle time estimation & chatter avoidance.',

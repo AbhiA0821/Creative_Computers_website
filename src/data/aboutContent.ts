@@ -56,7 +56,7 @@ export const FACILITIES_UNDER_ONE_ROOF: readonly FacilityUnderOneRoofItem[] = [
   { id: 'job-placement', title: 'Job Placement', icon: 'placement' },
   { id: 'industrial-visit', title: 'Industrial Visit', icon: 'industrial-visit' },
   { id: 'design-drafting', title: 'Design & Drafting', icon: 'design-drafting' },
-  { id: 'onsite-training', title: 'On-site Training', icon: 'onsite-training' },
+  { id: 'onsite-training', title: 'On-Site Training', icon: 'onsite-training' },
 ];
 
 export const AREAS_OF_EXPERTISE: readonly string[] = [
@@ -166,7 +166,7 @@ export function getAboutStory() {
   return {
     years,
     foundedYear: FOUNDED_YEAR,
-    badgeLabel: `Since ${FOUNDED_YEAR} • ${years}+ years`,
+    badgeLabel: `Since ${FOUNDED_YEAR} • ${years}+ Years`,
     headingStart: 'Global Technology for',
     headingHighlight: 'Innovative Engineers',
     tagline: siteConfig.brand.primaryTagline,
@@ -182,7 +182,7 @@ export function getHomeAboutTeaser() {
   return {
     eyebrow: `Since ${FOUNDED_YEAR} • ${TRUST_BADGE_TEXT}`,
     title: 'Practicing Auto CAD, CAD/CAM & CNC for',
-    highlight: `${years}+ years`,
+    highlight: `${years}+ Years`,
     story: `"Creative" Auto CAD, CAD/CAM and CNC has been the subject of our profound interest and achievement. We have practiced AutoCAD, CAD/CAM and CNC for more than ${years}+ years. Design is the basic step in the engineering field, and it is our prime motto to make engineering people aware of the pros and cons of design.`,
     goalTitle: 'Our Goal: Total Solutions',
     goalText:

@@ -128,7 +128,7 @@ export function getCeoProfile(): CeoProfile {
         id: 'industry',
         target: 30,
         suffix: '+',
-        label: 'Years of industrial experience',
+        label: 'Years of Industrial Experience',
       },
       {
         id: 'institute',
@@ -168,12 +168,12 @@ export function getCeoProfile(): CeoProfile {
     ],
     highlights: [
       'Industrial consultant in CNC / VMC / HMC and CAD / CAM / CAE',
-      'Expert in corporate training for industries and engineering colleges',
+      'Expert in corporate training for Industries and Engineering colleges',
       'Placement services for every student',
       'Former Director, Giants International Group, Kabnoor',
       'Member, Ichalkaranji Engineering Association',
     ],
-    domainsLabel: 'Training and placement support in the fields of',
+    domainsLabel: 'Training and Placement Support in the Fields of',
     domains: ['Mechanical', 'Civil', 'Electrical', 'Textile', 'Architecture & Interior'],
     educationAlumni: 'K.L.E. Chikodi',
     needsReview: true,

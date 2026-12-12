@@ -851,7 +851,7 @@ const CoursesPage: React.FC = () => {
           >
             <div className="space-y-2 max-w-2xl">
               <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-white">
-                Not sure which course is right for you?
+                Not Sure Which Course Is Right for You?
               </h2>
               <p className="text-base text-[#DCE6F7] leading-relaxed">
                 Talk with our technical trainers for career guidance based on your engineering branch,

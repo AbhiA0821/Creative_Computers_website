@@ -263,7 +263,7 @@ const EnquiryPage: React.FC = () => {
                   <CheckCircle2 className="w-9 h-9 text-[#0B5FB5]" />
                 </div>
                 <h2 className="font-heading text-2xl font-bold text-[#0A1A3F]">
-                  Thank you, we will contact you soon
+                  Thank You, We Will Contact You Soon
                 </h2>
                 <p className="text-sm sm:text-base text-[#334766] max-w-lg mx-auto">
                   Your enquiry for{' '}
@@ -281,7 +281,7 @@ const EnquiryPage: React.FC = () => {
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[12px] bg-[#15803D] hover:bg-[#166534] text-white font-semibold shadow-lg"
                   >
                     <FaWhatsapp className="w-5 h-5" />
-                    <span>Also message us on WhatsApp</span>
+                    <span>Also Message Us on WhatsApp</span>
                   </a>
                   <button
                     type="button"
@@ -426,7 +426,7 @@ const EnquiryPage: React.FC = () => {
                             htmlFor="enq-email"
                             className="block text-sm font-semibold mb-1.5 text-[#0A1A3F]"
                           >
-                            Email Address * (not needed for WhatsApp)
+                            Email Address * (Not Needed for WhatsApp)
                           </label>
                           <input
                             id="enq-email"

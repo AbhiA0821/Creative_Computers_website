@@ -371,7 +371,7 @@ export const HeroSection: React.FC = () => {
               <div
                 key={chip.label}
                 style={{ animationDelay: chip.delay }}
-                className={`pointer-events-none z-20 absolute ${chip.pos} animate-drift px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl bg-[#050A14]/90 border border-white/15 text-[11px] sm:text-xs font-semibold text-[#E2E8F0] shadow-lg`}
+                className={`pointer-events-none z-20 absolute ${chip.pos} animate-drift px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl bg-[#050A14]/90 border border-[#29B6FF]/55 text-[11px] sm:text-xs font-semibold text-white shadow-lg`}
               >
                 {chip.label}
               </div>
@@ -387,7 +387,7 @@ export const HeroSection: React.FC = () => {
         aria-label="Scroll down to explore stats and courses"
         className="hidden md:flex flex-col items-center gap-1 absolute bottom-4 left-1/2 -translate-x-1/2 text-xs font-medium text-[#B8C4DB] hover:text-[#29B6FF] transition-colors z-10"
       >
-        <span>Scroll to explore</span>
+        <span>Scroll to Explore</span>
         <ChevronDown
           className={`w-4 h-4 text-[#29B6FF] ${
             reducedMotion || !isHeroInView ? '' : 'animate-bounce'

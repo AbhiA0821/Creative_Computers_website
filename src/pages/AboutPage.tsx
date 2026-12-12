@@ -509,7 +509,7 @@ const AboutPage: React.FC = () => {
           <div className="mb-10">
             <SectionHeading
               eyebrow={`Our Journey: Since ${FOUNDED_YEAR}`}
-              title={`${story.years}+ years of`}
+              title={`${story.years}+ Years of`}
               highlight="Engineering Training"
               subtitle={`Tracing our foundation in ${FOUNDED_YEAR} to modern AI-enabled CAD, CAM, and CNC instruction today.`}
             />
@@ -593,7 +593,7 @@ const AboutPage: React.FC = () => {
               highlight="Domain Specialists"
             />
             <span className="text-xs text-[#475569]">
-              Editable placeholder profiles
+              Editable Placeholder Profiles
             </span>
           </div>
 

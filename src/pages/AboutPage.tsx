@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { AiChipBadge } from '@/components/AiChipBadge';
+import { CeoSection } from '@/components/CeoSection';
 import { SectionHeading } from '@/components/SectionHeading';
 import { TiltCard } from '@/components/TiltCard';
 import {
@@ -270,6 +271,8 @@ const AboutPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      <CeoSection />
 
       <div className="site-container pt-14 space-y-20">
         {/* Static Quote Banner (Dark Surface scoped) */}

@@ -1,8 +1,62 @@
 import React, { Suspense, useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { ExtrudeGeometry, Group, MathUtils, Mesh, Path, Points, Shape } from 'three';
+import {
+  CanvasTexture,
+  EquirectangularReflectionMapping,
+  ExtrudeGeometry,
+  Group,
+  MathUtils,
+  Mesh,
+  PMREMGenerator,
+  Path,
+  Points,
+  SRGBColorSpace,
+  Shape,
+} from 'three';
 
 const DesktopDreiExtras = React.lazy(() => import('./DesktopDreiExtras'));
+
+function createNightStudioEnvironmentTexture(): CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = 64;
+  canvas.height = 32;
+  const ctx = canvas.getContext('2d');
+  if (ctx) {
+    const bg = ctx.createLinearGradient(0, 0, 0, 32);
+    bg.addColorStop(0, '#2A3C58');
+    bg.addColorStop(0.45, '#0B1220');
+    bg.addColorStop(1, '#02050C');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 64, 32);
+
+    // Soft white key highlight strip
+    const keyGrad = ctx.createRadialGradient(40, 8, 1, 40, 8, 16);
+    keyGrad.addColorStop(0, 'rgba(255, 255, 255, 0.92)');
+    keyGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    ctx.fillStyle = keyGrad;
+    ctx.fillRect(0, 0, 64, 32);
+
+    // Cool cyan back-left rim glow
+    const cyanGrad = ctx.createRadialGradient(14, 16, 1, 14, 16, 18);
+    cyanGrad.addColorStop(0, 'rgba(41, 182, 255, 0.75)');
+    cyanGrad.addColorStop(1, 'rgba(41, 182, 255, 0)');
+    ctx.fillStyle = cyanGrad;
+    ctx.fillRect(0, 0, 64, 32);
+
+    // Warm red subtle accent on right
+    const redGrad = ctx.createRadialGradient(54, 20, 1, 54, 20, 14);
+    redGrad.addColorStop(0, 'rgba(216, 64, 60, 0.35)');
+    redGrad.addColorStop(1, 'rgba(216, 64, 60, 0)');
+    ctx.fillStyle = redGrad;
+    ctx.fillRect(0, 0, 64, 32);
+  }
+
+  const texture = new CanvasTexture(canvas);
+  texture.mapping = EquirectangularReflectionMapping;
+  texture.colorSpace = SRGBColorSpace;
+  texture.needsUpdate = true;
+  return texture;
+}
 
 export interface HeroScene3DProps {
   isMobile?: boolean;
@@ -53,10 +107,10 @@ const MobileParticles: React.FC<{ reducedMotion: boolean }> = ({ reducedMotion }
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
       <pointsMaterial
-        color="#29B6FF"
-        size={0.075}
+        color="#CFE7FF"
+        size={0.055}
         transparent
-        opacity={0.75}
+        opacity={0.55}
         sizeAttenuation
       />
     </points>
@@ -64,8 +118,7 @@ const MobileParticles: React.FC<{ reducedMotion: boolean }> = ({ reducedMotion }
 };
 
 /**
- * Metallic Blue Gear with Glowing Cyan Circuit Rings + Red Hub Accent
- * matching the Creative Computers / Creative Training emblem.
+ * Polished Silver Gear with Glowing Cyan Circuit Ring + Red Hub Accent
  */
 const CircuitGearMesh: React.FC<MeshQualityProps> = ({
   isMobile,
@@ -161,24 +214,23 @@ const CircuitGearMesh: React.FC<MeshQualityProps> = ({
 
   return (
     <group ref={gearRef} position={[0, 0.1, 0]}>
-      {/* Main metallic blue gear */}
+      {/* Main polished silver metallic gear */}
       <mesh geometry={gearGeometry} castShadow={!isMobile} receiveShadow={!isMobile}>
         <meshStandardMaterial
-          color="#0B5FB5"
-          metalness={0.78}
-          roughness={0.22}
-          emissive="#0B5FB5"
-          emissiveIntensity={0.18}
+          color="#C9D1DB"
+          metalness={0.9}
+          roughness={0.25}
+          envMapIntensity={1.15}
         />
       </mesh>
 
-      {/* Glowing cyan inner circuit ring */}
+      {/* Brighter glowing cyan inner circuit ring */}
       <mesh ref={ringRef} position={[0, 0, 0.22]}>
-        <torusGeometry args={[0.96, 0.032, radialSegs, tubularSegs]} />
+        <torusGeometry args={[0.96, 0.034, radialSegs, tubularSegs]} />
         <meshStandardMaterial
-          color="#29B6FF"
+          color="#4FD2FF"
           emissive="#29B6FF"
-          emissiveIntensity={2.2}
+          emissiveIntensity={2.8}
           toneMapped={false}
         />
       </mesh>
@@ -243,30 +295,31 @@ const CncAndCadWireframes: React.FC<{ isMobile: boolean; reducedMotion: boolean 
 
   return (
     <>
-      {/* Floating CAD Icosahedron Wireframe */}
+      {/* Floating CAD Icosahedron Wireframe (light silver-blue lines) */}
       <mesh ref={wireRef} position={[-2.3, 1.15, -0.6]}>
         <icosahedronGeometry args={[0.62, icoDetail]} />
-        <meshBasicMaterial color="#29B6FF" wireframe transparent opacity={0.6} />
+        <meshBasicMaterial color="#9AC5FF" wireframe transparent opacity={0.55} />
       </mesh>
 
-      {/* Stylized CNC Toolhead / Spindle Assembly */}
+      {/* Stylized CNC Toolhead / Spindle Assembly (dark steel body + cyan tip) */}
       <group ref={spindleRef} position={[2.25, -0.55, 0.3]} rotation={[0.2, -0.35, 0]}>
         <mesh position={[0, 0.55, 0]}>
           <cylinderGeometry args={[0.36, 0.42, 0.7, cylSegs]} />
-          <meshStandardMaterial color="#E8EDF5" metalness={0.8} roughness={0.25} />
+          <meshStandardMaterial color="#334155" metalness={0.85} roughness={0.3} envMapIntensity={1} />
         </mesh>
         <mesh position={[0, 0.05, 0]}>
           <cylinderGeometry args={[0.22, 0.28, 0.4, cylSegs]} />
-          <meshStandardMaterial color="#0B5FB5" metalness={0.75} roughness={0.25} />
+          <meshStandardMaterial color="#1E293B" metalness={0.85} roughness={0.28} envMapIntensity={1} />
         </mesh>
         <mesh position={[0, -0.35, 0]}>
           <coneGeometry args={[0.14, 0.5, coneSegs]} />
           <meshStandardMaterial
             color="#29B6FF"
             emissive="#29B6FF"
-            emissiveIntensity={1.4}
+            emissiveIntensity={1.6}
             metalness={0.6}
             roughness={0.2}
+            toneMapped={false}
           />
         </mesh>
       </group>
@@ -365,6 +418,18 @@ const HeroScene3D: React.FC<HeroScene3DProps> = ({
         style={{ width: '100%', height: '100%', display: 'block' }}
         onCreated={({ gl, scene, camera }) => {
           const canvas = gl.domElement;
+          let envRT: ReturnType<PMREMGenerator['fromEquirectangular']> | null = null;
+
+          // Use procedural studio reflections on desktop only; mobile uses lightweight direct lights
+          if (!isMobile) {
+            const rawEnvTex = createNightStudioEnvironmentTexture();
+            const pmrem = new PMREMGenerator(gl);
+            envRT = pmrem.fromEquirectangular(rawEnvTex);
+            scene.environment = envRT.texture;
+            rawEnvTex.dispose();
+            pmrem.dispose();
+          }
+
           const handleContextLost = (ev: Event) => {
             ev.preventDefault();
             onError?.();
@@ -372,6 +437,8 @@ const HeroScene3D: React.FC<HeroScene3DProps> = ({
           canvas.addEventListener('webglcontextlost', handleContextLost);
           cleanupRef.current = () => {
             canvas.removeEventListener('webglcontextlost', handleContextLost);
+            scene.environment = null;
+            envRT?.dispose();
           };
 
           // Compile all shader programs before the first visible frame, then render frame 0
@@ -381,19 +448,11 @@ const HeroScene3D: React.FC<HeroScene3DProps> = ({
         }}
       >
         <FirstFrameNotifier compiledRef={compiledRef} onReady={onReady} />
-        {isMobile ? (
-          <>
-            <ambientLight intensity={1.05} />
-            <directionalLight position={[5, 6, 5]} intensity={2.0} color="#ffffff" />
-          </>
-        ) : (
-          <>
-            <ambientLight intensity={0.7} />
-            <directionalLight position={[5, 6, 5]} intensity={1.8} color="#ffffff" />
-            <pointLight position={[-4, -2, 3]} intensity={2.2} color="#29B6FF" />
-            <pointLight position={[3, 2, -2]} intensity={1.5} color="#D8403C" />
-          </>
-        )}
+        {/* Faint ambient + soft white key light + back-left cyan rim + subtle warm red accent */}
+        <ambientLight intensity={0.25} color="#DCE8FF" />
+        <directionalLight position={[4.5, 6, 5]} intensity={isMobile ? 2.1 : 2.3} color="#FFFFFF" />
+        <directionalLight position={[-5, 2, -4]} intensity={2.4} color="#29B6FF" />
+        {!isMobile && <pointLight position={[4, -1.5, 2]} intensity={0.95} color="#D8403C" />}
 
         <CircuitGearMesh
           isMobile={isMobile}

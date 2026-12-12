@@ -109,7 +109,9 @@ const WorkshopsPage: React.FC = () => {
 
     const sorted = [...matched];
     if (sortBy === 'oldest') {
-      sorted.sort((a, b) => extractWorkshopYear(a.date) - extractWorkshopYear(b.date));
+      sorted.sort(
+        (a, b) => (extractWorkshopYear(a.date) || 9999) - (extractWorkshopYear(b.date) || 9999)
+      );
     } else if (sortBy === 'az') {
       sorted.sort((a, b) => a.collegeOrOrganization.localeCompare(b.collegeOrOrganization));
     } else {

@@ -34,6 +34,20 @@ export const GALLERY_CAPTIONS: Record<string, ImageCaptionEntry> = {
     alt: 'Speaker addressing attendees next to Creative Computers standee and Maharashtra Government DIC Kolhapur banner',
     needsReview: true,
   },
+  '/assets/gallery/company/04.jpeg': {
+    title: 'Students & Faculty Outside Creative Computers Center',
+    caption:
+      'Group of uniformed students with faculty standing beneath the "CREATIVE Computers" signboard.\nSignboard reads "Master in Training & Placement" and "93 72 555 234".',
+    alt: 'Uniformed students standing with faculty outside the Creative Computers training center signboard',
+    needsReview: true,
+  },
+  '/assets/gallery/company/05.jpeg': {
+    title: 'JYOTI DX 200 3A CNC Lathe Installation',
+    caption:
+      'Raju Kage standing beside the "JYOTI" "DX 200 3A" CNC turning center inside the green-floored hall.\nMachine plaques read "ICHALKARANJI ENGINEERING ASSOCIATION" and "KEIHIN FIE PVT. LTD.".',
+    alt: 'Raju Kage standing beside the JYOTI DX 200 3A CNC lathe controller in the green-floored lab',
+    needsReview: true,
+  },
 
   // ===== GALLERY: PRACTICALS =====
   '/assets/gallery/practicals/01.jpeg': {
@@ -181,6 +195,78 @@ export const GALLERY_CAPTIONS: Record<string, ImageCaptionEntry> = {
     caption:
       'Students seated at desktop computers practicing 3D part modeling on screen.\nPrinted label reads: "Workshop on Walchand College of Engineerig, Sangli."',
     alt: 'Students practicing 3D CAD part modeling on computers at Walchand College of Engineering Sangli',
+    needsReview: true,
+  },
+
+  // ===== WORKSHOPS: NEW DRAFT ENTRIES =====
+  '/assets/workshops/sanjayghodawat-atigrah-2023/cover.jpeg': {
+    title: 'Sanjay Ghodawat University Campus Visit',
+    caption:
+      'Faculty coordinator standing with Raju Kage on the drive outside "Sanjay Ghodawat University".\nCampus facade with "A Block" and university rooftop lettering appears behind them.',
+    alt: 'Raju Kage standing on the campus entrance plaza at Sanjay Ghodawat University',
+    needsReview: true,
+  },
+  '/assets/workshops/sanjayghodawat-atigrah-2023/01.jpeg': {
+    title: 'Group Photo Beside CNC Machine at SGU Lab',
+    caption:
+      'Students and faculty lined up inside the CNC laboratory beside a blue-and-white CNC unit.\nWorkshop session held at Sanjay Ghodawat University in 2023.',
+    alt: 'Workshop participants and Raju Kage lined up beside the CNC turning center at Sanjay Ghodawat University',
+    needsReview: true,
+  },
+  '/assets/workshops/sanjayghodawat-atigrah-2023/02.jpeg': {
+    title: 'Faculty & Raju Kage at JYOTI DX 135 CNC Machine',
+    caption:
+      'Faculty member and Raju Kage standing beside the "JYOTI" "135" CNC turning center.\nMachine chuck area, keypad controller, and safety labels are shown in the lab.',
+    alt: 'Raju Kage with faculty member beside the JYOTI CNC lathe at Sanjay Ghodawat University',
+    needsReview: true,
+  },
+  '/assets/workshops/sanjayghodawat-atigrah-2023/03.jpeg': {
+    title: 'Students & Raju Kage Around JYOTI CNC Lathe',
+    caption:
+      'Raju Kage standing with engineering students around the "JYOTI" CNC turning center.\nPractical machine demonstration in the university laboratory.',
+    alt: 'Students standing with Raju Kage beside the JYOTI CNC machine in the university workshop hall',
+    needsReview: true,
+  },
+  '/assets/workshops/own-cnc-2023/1.jpeg': {
+    title: 'CNC Training Batch Beside DX 200 3A Machine',
+    caption:
+      'Trainees and faculty lined up in the green-floored lab beside the "DX 200 3A" CNC machine.\nGroup orientation session during the 2023 CNC training workshop.',
+    alt: 'Trainees lined up on green floor beside the DX 200 3A CNC lathe during 2023 workshop',
+    needsReview: true,
+  },
+  '/assets/workshops/own-cnc-2023/2.jpeg': {
+    title: 'Classroom Lecture in the CNC Training Hall',
+    caption:
+      'Raju Kage lecturing while uniformed students write notes inside the green-floored hall.\nClassroom briefing prior to practical CNC machine sessions.',
+    alt: 'Raju Kage lecturing seated students taking notes in the green-floored CNC training hall',
+    needsReview: true,
+  },
+  '/assets/workshops/own-cnc-2023/3.jpeg': {
+    title: 'Hands-On CNC Controller Demonstration',
+    caption:
+      'Raju Kage demonstrating controls to trainees beside the "DX 200 3A" CNC turning machine.\nMachine plaque reads "ICHALKARANJI ENGINEERING ASSOCIATION" / "KEIHIN FIE PVT. LTD.".',
+    alt: 'Raju Kage demonstrating CNC control panel operation to trainees beside the DX 200 3A lathe',
+    needsReview: true,
+  },
+  '/assets/workshops/own-cnc-2023/4.jpeg': {
+    title: 'Students Attending CNC Theory Briefing',
+    caption:
+      'Batch of engineering trainees seated on cream chairs inside the green-floored training room.\nFocused classroom briefing prior to live machine operation.',
+    alt: 'Engineering trainees seated in classroom rows during CNC training briefing',
+    needsReview: true,
+  },
+  '/assets/workshops/ichalkaranhi-eng-ssociation/cover.jpeg': {
+    title: 'Group Outside Ichalkaranji Engineering Association',
+    caption:
+      'Students and trainers outside "ICHALKARANJI ENGINEERING ASSOCIATION" ("IEA") building.\nSignage reads "SHANKARRAO DAJI KULKARNI UDYOG BHAVAN / ICHALKARANJI".',
+    alt: 'Students and trainers standing outside Ichalkaranji Engineering Association Shankarrao Daji Kulkarni Udyog Bhavan',
+    needsReview: true,
+  },
+  '/assets/workshops/ichalkaranhi-eng-ssociation/01.jpeg': {
+    title: 'Participants at IEA Udyog Bhavan Entrance',
+    caption:
+      'Group standing at the gate of "ICHALKARANJI ENGINEERING ASSOCIATION" Udyog Bhavan.\nExterior group photograph captured outside the blue-and-white IEA building.',
+    alt: 'Training batch gathered outside the gate of Ichalkaranji Engineering Association building',
     needsReview: true,
   },
 

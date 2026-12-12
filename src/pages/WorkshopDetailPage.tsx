@@ -189,10 +189,12 @@ const WorkshopDetailPage: React.FC = () => {
           <div className="lg:col-span-6 space-y-5">
             <div className="flex flex-wrap items-center gap-2.5">
               <AiChipBadge label={workshop.topic} />
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#0B5FB5]/20 text-xs font-semibold text-[#0A1A3F]">
-                <Calendar className="w-3.5 h-3.5 text-[#0B5FB5]" />
-                <span>{workshop.date}</span>
-              </span>
+              {Boolean(workshop.date.trim()) && (
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#0B5FB5]/20 text-xs font-semibold text-[#0A1A3F]">
+                  <Calendar className="w-3.5 h-3.5 text-[#0B5FB5]" />
+                  <span>{workshop.date}</span>
+                </span>
+              )}
             </div>
 
             <h1 className="font-heading font-extrabold text-[#0A1A3F]">

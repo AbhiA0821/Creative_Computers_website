@@ -228,7 +228,7 @@ const ContactPage: React.FC = () => {
             <div className="p-4 sm:p-5 border-b border-[#0B5FB5]/12 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="font-heading text-base sm:text-lg font-bold text-[#0A1A3F]">
-                  Mahasatta Chowk, Shantinath Jain Mandir, Ichalkaranji
+                  {siteConfig.contact.address}
                 </h2>
                 <p className="text-xs text-[#475569]">Interactive Location Map</p>
               </div>

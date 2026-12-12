@@ -1,4 +1,5 @@
 import { getImageCaption } from './galleryCaptions';
+import { collectUniquePublicPaths, normalizePublicAssetPath, warnDevOnce } from '@/utils/assetRegistry';
 
 export interface WorkshopPhotoItem {
   src: string;
@@ -45,20 +46,21 @@ function getWorkshopFolderAssets(
   coverCropBottom?: number;
   images: WorkshopPhotoItem[];
 } {
-  const prefix = `/public/assets/workshops/${folderId}/`;
-  const matchingKeys = Object.keys(workshopAssetModules)
-    .filter((key) => key.startsWith(prefix))
-    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+  const prefix = `/assets/workshops/${folderId}/`;
+  const matchingUrls = collectUniquePublicPaths(
+    workshopAssetModules,
+    (publicUrl) => publicUrl.startsWith(prefix),
+    `workshop:${folderId}`
+  );
 
   let coverSrc = '';
   const extraSrcs: string[] = [];
 
-  for (const key of matchingKeys) {
-    const publicUrl = key.replace(/^\/public/, '');
-    const fileName = key.slice(prefix.length).toLowerCase();
+  for (const publicUrl of matchingUrls) {
+    const fileName = publicUrl.slice(prefix.length).toLowerCase();
     if (/^cover\.(jpg|jpeg|png|webp)$/.test(fileName) && !coverSrc) {
       coverSrc = publicUrl;
-    } else {
+    } else if (!extraSrcs.includes(publicUrl) && publicUrl !== coverSrc) {
       extraSrcs.push(publicUrl);
     }
   }
@@ -106,20 +108,44 @@ export function extractWorkshopYear(dateStr: string): number {
 const RAW_WORKSHOPS: PastWorkshopEntry[] = [
   buildEntry({
     id: 'dkte-ichalkaranji-2025',
-    title: 'CAD / CAM & CNC Workshop at DKTE, Ichalkaranji',
+    title: 'CAD / CAM Workshop at DKTE, Ichalkaranji',
     collegeOrOrganization: "DKTE Society's Textile & Engineering Institute",
     place: 'Ichalkaranji',
     date: '2025',
-    topic: 'CAD / CAM & CNC',
+    topic: 'CAD / CAM',
     description:
-      'Creative Computers conducted a hands-on workshop for engineering students at DKTE, Ichalkaranji. The session introduced practical CAD/CAM and CNC concepts and showed how design skills connect to real engineering work.',
+      'Creative Computers conducted a hands-on workshop for engineering students at DKTE, Ichalkaranji. The session introduced practical CAD/CAM concepts and showed how design skills connect to real engineering work.',
     highlights: [
-      'Hands-on introduction to CAD/CAM and CNC',
+      'Hands-on introduction to CAD/CAM',
       'Practical design concepts for engineering students',
       'Guidance on skills for training and placement',
     ],
     featured: true,
     needsReview: false,
+  }),
+  buildEntry({
+    id: 'sanjayghodawat-atigrah-2023',
+    title: 'Training Workshop at Sanjay Ghodawat University, Atigrah',
+    collegeOrOrganization: 'Sanjay Ghodawat University',
+    place: 'Atigrah',
+    date: '2023',
+    topic: 'Training Workshop',
+    description:
+      'Creative Computers conducted a technical training workshop for engineering learners at Sanjay Ghodawat University, Atigrah in 2023.',
+    featured: true,
+    needsReview: true,
+  }),
+  buildEntry({
+    id: 'own-cnc-2023',
+    title: 'CNC Training Workshop by Creative Computers (2023)',
+    collegeOrOrganization: 'Creative Computers',
+    place: 'Ichalkaranji',
+    date: '2023',
+    topic: 'CNC Training Workshop',
+    description:
+      'Creative Computers conducted a practical CNC training workshop combining classroom theory with machine-side sessions in 2023.',
+    featured: true,
+    needsReview: true,
   }),
   buildEntry({
     id: 'walchand-sangli-2020',
@@ -157,12 +183,59 @@ const RAW_WORKSHOPS: PastWorkshopEntry[] = [
     featured: true,
     needsReview: true,
   }),
+  buildEntry({
+    id: 'ichalkaranhi-eng-ssociation',
+    title: 'Training Workshop at Ichalkaranji Engineering Association',
+    collegeOrOrganization: 'Ichalkaranji Engineering Association',
+    place: 'Ichalkaranji',
+    date: '',
+    topic: 'Training Workshop',
+    description:
+      'Creative Computers conducted a technical training workshop for engineering students at Ichalkaranji Engineering Association in Ichalkaranji.',
+    featured: true,
+    needsReview: true,
+  }),
 ];
 
-/** All conducted workshops sorted newest year first. */
+/** All conducted workshops sorted newest year first (undated entries appear last). */
 export const PAST_WORKSHOPS: PastWorkshopEntry[] = [...RAW_WORKSHOPS].sort(
   (a, b) => extractWorkshopYear(b.date) - extractWorkshopYear(a.date)
 );
+
+if (import.meta.env.DEV) {
+  const seenIds = new Set<string>();
+  const seenPaths = new Set<string>();
+
+  for (const ws of PAST_WORKSHOPS) {
+    if (seenIds.has(ws.id)) {
+      warnDevOnce('dup-workshop-id', `[pastWorkshops] Duplicate workshop id: ${ws.id}`);
+    }
+    seenIds.add(ws.id);
+
+    const allSrcs = [ws.coverImage, ...ws.images.map((img) => img.src)].filter(Boolean);
+    for (const src of allSrcs) {
+      if (seenPaths.has(src)) {
+        warnDevOnce('dup-workshop-img', `[pastWorkshops] Duplicate workshop image path: ${src}`);
+      }
+      seenPaths.add(src);
+    }
+  }
+
+  const diskFolders = new Set<string>();
+  for (const key of Object.keys(workshopAssetModules)) {
+    const publicUrl = normalizePublicAssetPath(key);
+    const match = publicUrl.match(/^\/assets\/workshops\/([^/]+)\//);
+    if (match) diskFolders.add(match[1]);
+  }
+  for (const folderId of diskFolders) {
+    if (!seenIds.has(folderId)) {
+      warnDevOnce(
+        'missing-workshop-entry',
+        `[pastWorkshops] Folder "${folderId}" has images on disk but no entry in PAST_WORKSHOPS.`
+      );
+    }
+  }
+}
 
 export function getWorkshopFilterOptions(
   entries: PastWorkshopEntry[] = PAST_WORKSHOPS

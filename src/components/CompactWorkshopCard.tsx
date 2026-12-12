@@ -75,7 +75,7 @@ export const CompactWorkshopCard: React.FC<CompactWorkshopCardProps> = ({
     >
       <Link
         to={`/workshops/${workshop.id}`}
-        aria-label={`${workshop.title} — ${workshop.collegeOrOrganization}, ${workshop.place} (${workshop.date})`}
+        aria-label={`${workshop.title} — ${workshop.collegeOrOrganization}, ${workshop.place}${workshop.date.trim() ? ` (${workshop.date})` : ''}`}
         className="group block h-full rounded-[18px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#29B6FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F4F8FF]"
       >
         <article
@@ -122,11 +122,13 @@ export const CompactWorkshopCard: React.FC<CompactWorkshopCardProps> = ({
             {/* Navy bottom gradient overlay */}
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#061230]/85 via-[#061230]/15 to-transparent" />
 
-            {/* Compact Corner Chips: Date (top-left), Topic (top-right), Photo count (bottom-right) */}
-            <span className="absolute top-2.5 left-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#061230]/90 text-[#29B6FF] border border-[#29B6FF]/35">
-              <Calendar className="w-3 h-3 shrink-0" aria-hidden="true" />
-              <span>{workshop.date}</span>
-            </span>
+            {/* Compact Corner Chips: Date (when available), Topic (top-right), Photo count (bottom-right) */}
+            {Boolean(workshop.date.trim()) && (
+              <span className="absolute top-2.5 left-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#061230]/90 text-[#29B6FF] border border-[#29B6FF]/35">
+                <Calendar className="w-3 h-3 shrink-0" aria-hidden="true" />
+                <span>{workshop.date}</span>
+              </span>
+            )}
 
             <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#0B5FB5]/90 text-white max-w-[130px] truncate">
               {workshop.topic}

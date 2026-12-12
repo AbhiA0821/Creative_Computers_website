@@ -159,10 +159,10 @@ export const siteConfig = {
     whatsappHref: `https://wa.me/919372555234?text=${WHATSAPP_PREFILL_TEXT}`,
     whatsappBaseHref: 'https://wa.me/919372555234',
     whatsappNumberRaw: '919372555234',
-    address: 'Mahasatta Chowk, Near Shantinath Jain Mandir, Ichalkaranji, Maharashtra, India',
-    shortAddress: 'Mahasatta Chowk, Near Shantinath Jain Mandir, Ichalkaranji',
+    address: 'Mahasatta Chowk, Ichalkaranji, Maharashtra, India',
+    shortAddress: 'Mahasatta Chowk, Ichalkaranji',
     workingHours: 'Mon – Sat: 9:00 AM – 8:00 PM (Sunday by Appointment)',
-    mapQuery: 'Mahasatta Chowk, Shantinath Jain Mandir, Ichalkaranji, Maharashtra, India',
+    mapQuery: 'Mahasatta Chowk, Ichalkaranji, Maharashtra, India',
     googleMapsDirectionsUrl:
       'https://www.google.com/maps/search/?api=1&query=Mahasatta+Chowk+Shantinath+Jain+Mandir+Ichalkaranji+Maharashtra',
     googleMapsEmbedUrl:

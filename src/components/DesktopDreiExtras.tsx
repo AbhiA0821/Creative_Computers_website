@@ -9,12 +9,12 @@ interface DesktopDreiExtrasProps {
 const DesktopDreiExtras: React.FC<DesktopDreiExtrasProps> = ({ reducedMotion, isTouch }) => (
   <>
     <Sparkles
-      count={55}
+      count={48}
       scale={[7.5, 5.2, 3]}
-      size={2.2}
-      speed={reducedMotion ? 0 : 0.4}
-      color="#29B6FF"
-      opacity={0.75}
+      size={1.6}
+      speed={reducedMotion ? 0 : 0.35}
+      color="#CFE7FF"
+      opacity={0.5}
     />
     {!isTouch && (
       <OrbitControls

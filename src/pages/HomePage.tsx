@@ -2,16 +2,15 @@ import React from 'react';
 import { Quote } from 'lucide-react';
 import { HeroSection } from '@/sections/HeroSection';
 import { StatsSection } from '@/sections/StatsSection';
+import { AboutTeaserSection } from '@/sections/AboutTeaserSection';
 import { CoursesSection } from '@/sections/CoursesSection';
+import { CeoSection } from '@/components/CeoSection';
 import { SectionDivider } from '@/components/SectionDivider';
 import { LazySection } from '@/components/LazySection';
 import { QUOTES } from '@/data/quotes';
 
 const WhyChooseUsSection = React.lazy(() =>
   import('@/sections/WhyChooseUsSection').then((m) => ({ default: m.WhyChooseUsSection }))
-);
-const AboutTeaserSection = React.lazy(() =>
-  import('@/sections/AboutTeaserSection').then((m) => ({ default: m.AboutTeaserSection }))
 );
 const WorkshopsConductedSection = React.lazy(() =>
   import('@/sections/WorkshopsConductedSection').then((m) => ({
@@ -42,15 +41,24 @@ const HomePage: React.FC = () => {
       {/* Smooth wave divider from Hero into Light Section */}
       <SectionDivider fromColor="#0B3A7A" toColor="#F4F8FF" variant="wave" />
 
-      {/* 2. Clean Light Band: Stats, Courses, Why Choose Us */}
+      {/* 2. Company Intro Strip: Stats & About Teaser */}
       <div data-surface="light" className="light-section-bg">
         <StatsSection />
+        <AboutTeaserSection />
+      </div>
+
+      <SectionDivider fromColor="#FFFFFF" toColor="#061230" variant="diagonal" />
+
+      {/* 3. Compact Meet Our CEO Section */}
+      <CeoSection compact />
+
+      <SectionDivider fromColor="#0A1A3F" toColor="#F4F8FF" variant="wave" flip />
+
+      {/* 4. Courses, Why Choose Us & Workshops */}
+      <div data-surface="light" className="light-section-bg">
         <CoursesSection />
         <LazySection minHeightClass="min-h-[380px]">
           <WhyChooseUsSection />
-        </LazySection>
-        <LazySection minHeightClass="min-h-[300px]">
-          <AboutTeaserSection />
         </LazySection>
         <LazySection minHeightClass="min-h-[380px]">
           <WorkshopsConductedSection />

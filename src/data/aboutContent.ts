@@ -181,7 +181,7 @@ export function getHomeAboutTeaser() {
   const years = getYearsOfExperience();
   return {
     eyebrow: `Since ${FOUNDED_YEAR} • ${TRUST_BADGE_TEXT}`,
-    title: 'Practicing AutoCAD, CAD/CAM & CNC for',
+    title: 'Practicing Auto CAD, CAD/CAM & CNC for',
     highlight: `${years}+ years`,
     story: `"Creative" Auto CAD, CAD/CAM and CNC has been the subject of our profound interest and achievement. We have practiced AutoCAD, CAD/CAM and CNC for more than ${years}+ years. Design is the basic step in the engineering field, and it is our prime motto to make engineering people aware of the pros and cons of design.`,
     goalTitle: 'Our Goal: Total Solutions',

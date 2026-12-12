@@ -2,14 +2,17 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SectionHeading } from '@/components/SectionHeading';
-import { PastWorkshopsShowcase } from '@/components/PastWorkshopsShowcase';
+import { CompactWorkshopCard } from '@/components/CompactWorkshopCard';
 import { PAST_WORKSHOPS, getWorkshopsSummaryCounts } from '@/data/pastWorkshops';
+import { useIsDesktop, useReducedMotion } from '@/hooks/useReducedMotion';
 
 export const WorkshopsConductedSection: React.FC = () => {
-  const featuredWorkshops = PAST_WORKSHOPS.filter((w) => w.featured);
-  if (featuredWorkshops.length === 0) return null;
+  const latestWorkshops = PAST_WORKSHOPS.slice(0, 4);
+  if (latestWorkshops.length === 0) return null;
 
   const { workshopCount, collegeCount } = getWorkshopsSummaryCounts();
+  const isDesktop = useIsDesktop();
+  const reducedMotion = useReducedMotion();
 
   return (
     <section className="relative z-10 py-14 sm:py-20">
@@ -32,7 +35,17 @@ export const WorkshopsConductedSection: React.FC = () => {
           </Link>
         </div>
 
-        <PastWorkshopsShowcase entries={featuredWorkshops} theme="light" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-5 xl:gap-6 items-stretch">
+          {latestWorkshops.map((workshop, idx) => (
+            <CompactWorkshopCard
+              key={workshop.id}
+              workshop={workshop}
+              index={idx}
+              isDesktop={isDesktop}
+              reducedMotion={reducedMotion}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -1,4 +1,5 @@
 import { GALLERY_CAPTIONS, getImageCaption } from './galleryCaptions';
+import { collectUniquePublicPaths } from '@/utils/assetRegistry';
 
 export type GallerySectionKey = 'visit' | 'practicals' | 'company' | 'awards';
 export type GalleryTabKey = 'all' | GallerySectionKey;
@@ -40,15 +41,17 @@ const galleryAssetModules = import.meta.glob(
 );
 
 function buildGalleryItems(): GalleryItem[] {
-  const keys = Object.keys(galleryAssetModules).sort((a, b) =>
-    a.localeCompare(b, undefined, { numeric: true })
+  const uniqueUrls = collectUniquePublicPaths(
+    galleryAssetModules,
+    (publicUrl) =>
+      /^\/assets\/gallery\/(company|practicals|visit|certifications)\/([^/]+)$/i.test(publicUrl),
+    'gallery'
   );
 
   const items: GalleryItem[] = [];
   let awardIndex = 0;
 
-  for (const key of keys) {
-    const publicUrl = key.replace(/^\/public/, '');
+  for (const publicUrl of uniqueUrls) {
     const match = publicUrl.match(
       /^\/assets\/gallery\/(company|practicals|visit|certifications)\/([^/]+)$/i
     );

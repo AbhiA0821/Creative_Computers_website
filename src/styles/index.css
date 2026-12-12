@@ -521,6 +521,24 @@ button:focus:not(:focus-visible) {
   color: var(--nav-text-hover) !important;
 }
 
+/* CEO Portrait rotating gradient ring (pure CSS, paused off-screen) */
+@keyframes ceoRingSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ceo-ring-spin {
+  animation: ceoRingSpin 14s linear infinite;
+}
+
+.ceo-ring-paused {
+  animation-play-state: paused !important;
+}
+
 /* Mobile performance: disable film-grain & continuous decorative animations below 768px */
 @media (max-width: 767px) {
   .film-grain {

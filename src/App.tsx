@@ -11,6 +11,7 @@ import {
   getVisibleContactEmails,
   siteConfig,
 } from '@/config/siteConfig';
+import { getCeoProfile } from '@/data/ceoProfile';
 import { useIsDesktop, useReducedMotion } from '@/hooks/useReducedMotion';
 import { CursorGlow, MOTION_DURATION, MOTION_EASE, makePageTransitionVariant } from '@/motion';
 
@@ -51,7 +52,7 @@ const ROUTE_DESCRIPTIONS: Record<string, string> = {
   '/workshops':
     'Hands-on CAD/CAM and CNC workshops conducted by Creative Computers at engineering colleges and institutes.',
   '/contact':
-    'Visit Creative Computers at Mahasatta Chowk, Near Shantinath Jain Mandir, Ichalkaranji, or call +91 93725 55234.',
+    'Visit Creative Computers at Mahasatta Chowk, Ichalkaranji, Maharashtra, India, or call +91 93725 55234.',
   '/enquiry':
     'Enquire online for CAD/CAM, CNC/VMC/HMC, CAE, and AI-enabled engineering training admissions at Creative Computers.',
 };
@@ -155,6 +156,30 @@ export function App() {
     if (!ldEl?.textContent) return;
     try {
       const schema = JSON.parse(ldEl.textContent);
+      const ceo = getCeoProfile();
+      const [streetAddress = 'Mahasatta Chowk', addressLocality = 'Ichalkaranji'] =
+        siteConfig.contact.address.split(',').map((s) => s.trim());
+      if (schema.address && typeof schema.address === 'object') {
+        schema.address.streetAddress = streetAddress;
+        schema.address.addressLocality = addressLocality;
+      }
+      schema.founder = {
+        '@type': 'Person',
+        name: ceo.name,
+        jobTitle: ceo.title,
+        worksFor: {
+          '@type': 'EducationalOrganization',
+          name: 'Creative Computers',
+        },
+        memberOf: {
+          '@type': 'Organization',
+          name: 'Ichalkaranji Engineering Association (IEA)',
+        },
+        alumniOf: {
+          '@type': 'EducationalOrganization',
+          name: ceo.educationAlumni,
+        },
+      };
       if (visibleEmails.length > 0 && primaryEmail) {
         schema.email = primaryEmail.address;
         schema.contactPoint = visibleEmails.map((entry) => ({

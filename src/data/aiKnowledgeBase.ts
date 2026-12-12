@@ -1,4 +1,5 @@
 import { COURSES, formatFeeInr } from './courses';
+import { getCeoProfile } from './ceoProfile';
 import { PAST_WORKSHOPS, getWorkshopsSummaryCounts } from './pastWorkshops';
 import {
   ABOUT_CORE_CARDS,
@@ -40,6 +41,22 @@ export const AI_QUICK_REPLIES = [
 export function queryCreativeAiKnowledgeBase(input: string): AiReply {
   const q = input.toLowerCase().trim();
   const years = getYearsOfExperience();
+
+  if (
+    q.includes('ceo') ||
+    q.includes('founder') ||
+    q.includes('raju') ||
+    q.includes('kage') ||
+    q.includes('owner') ||
+    q.includes('leader') ||
+    q.includes('director')
+  ) {
+    const ceo = getCeoProfile();
+    return {
+      text: `${ceo.name} (${ceo.title}) — ${ceo.membership}.\n\n${ceo.intro}\n\nHighlights:\n${ceo.highlights.map((h) => `• ${h}`).join('\n')}`,
+      suggestedAction: { label: 'Meet Our CEO on About Us', to: '/about#leadership' },
+    };
+  }
 
   if (
     q.includes('mission') ||
@@ -201,10 +218,10 @@ export function queryCreativeAiKnowledgeBase(input: string): AiReply {
   if (q.includes('workshop') || q.includes('seminar') || q.includes('college')) {
     const { workshopCount, collegeCount } = getWorkshopsSummaryCounts();
     const listText = PAST_WORKSHOPS.map(
-      (w) => `• ${w.title} (${w.collegeOrOrganization}, ${w.place} — ${w.date})`
+      (w) => `• ${w.title} (${w.collegeOrOrganization}, ${w.place}${w.date ? ` — ${w.date}` : ''})`
     ).join('\n');
     return {
-      text: `Creative Computers has conducted ${workshopCount} college workshops across ${collegeCount} institutions:\n${listText}`,
+      text: `Creative Computers has conducted ${workshopCount} workshops across ${collegeCount} institutions:\n${listText}`,
       suggestedAction: { label: 'View Workshops Conducted', to: '/workshops' },
     };
   }

@@ -195,7 +195,7 @@ export const HeroSection: React.FC = () => {
       ref={sectionRef}
       data-surface="dark"
       onMouseMove={handleMouseMove}
-      className="relative min-h-[min(90vh,780px)] pt-24 pb-10 sm:pb-14 lg:pb-12 flex items-center overflow-hidden hero-gradient-bg surface-dark text-white"
+      className="relative min-h-[min(90vh,756px)] pt-24 pb-12 md:pb-20 lg:pb-20 flex items-center overflow-hidden hero-gradient-bg surface-dark text-white"
     >
       {/* Subtle 3.5% film-grain noise overlay (desktop only via CSS) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 film-grain" />
@@ -317,13 +317,14 @@ export const HeroSection: React.FC = () => {
 
           <div
             style={{
+              background: 'radial-gradient(circle at 50% 50%, #0B1220 0%, #02050C 100%)',
               transform:
                 reducedMotion || isTouch
                   ? undefined
                   : `translate3d(${parallax.x * 0.45}px, ${parallax.y * 0.45}px, 0)`,
               transition: 'transform 0.25s ease-out',
             }}
-            className="relative rounded-[20px] glass-card-dark overflow-hidden aspect-[16/11] flex items-center justify-center border border-white/15 shadow-[0_24px_60px_rgba(6,18,48,0.65)]"
+            className="relative rounded-[20px] overflow-hidden aspect-[16/11] flex items-center justify-center border border-[rgba(255,255,255,0.12)] shadow-[0_24px_60px_rgba(2,5,12,0.82)]"
           >
             {/* Pre-rendered 3D Scene Poster: painted immediately, kept visible until first WebGL frame renders */}
             <img
@@ -370,7 +371,7 @@ export const HeroSection: React.FC = () => {
               <div
                 key={chip.label}
                 style={{ animationDelay: chip.delay }}
-                className={`pointer-events-none z-20 absolute ${chip.pos} animate-drift px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl bg-[#061230]/90 border border-white/15 text-[11px] sm:text-xs font-semibold text-[#DCE6F7] shadow-lg`}
+                className={`pointer-events-none z-20 absolute ${chip.pos} animate-drift px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl bg-[#050A14]/90 border border-white/15 text-[11px] sm:text-xs font-semibold text-[#E2E8F0] shadow-lg`}
               >
                 {chip.label}
               </div>
@@ -379,15 +380,19 @@ export const HeroSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Scroll-Down Indicator */}
+      {/* Scroll-Down Indicator positioned bottom center with guaranteed clearance */}
       <button
         type="button"
         onClick={scrollToCourses}
         aria-label="Scroll down to explore stats and courses"
-        className="hidden md:flex flex-col items-center gap-1.5 absolute bottom-5 left-1/2 -translate-x-1/2 text-xs font-medium text-[#B8C4DB] hover:text-[#29B6FF] transition-colors z-10"
+        className="hidden md:flex flex-col items-center gap-1 absolute bottom-4 left-1/2 -translate-x-1/2 text-xs font-medium text-[#B8C4DB] hover:text-[#29B6FF] transition-colors z-10"
       >
         <span>Scroll to explore</span>
-        <ChevronDown className="w-4 h-4 animate-bounce text-[#29B6FF]" />
+        <ChevronDown
+          className={`w-4 h-4 text-[#29B6FF] ${
+            reducedMotion || !isHeroInView ? '' : 'animate-bounce'
+          }`}
+        />
       </button>
     </section>
   );

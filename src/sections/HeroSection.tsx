@@ -387,7 +387,7 @@ export const HeroSection: React.FC = () => {
         aria-label="Scroll down to explore stats and courses"
         className="hidden md:flex flex-col items-center gap-1 absolute bottom-4 left-1/2 -translate-x-1/2 text-xs font-medium text-[#B8C4DB] hover:text-[#29B6FF] transition-colors z-10"
       >
-        <span>Scroll to Explore</span>
+        <span>Scroll to explore</span>
         <ChevronDown
           className={`w-4 h-4 text-[#29B6FF] ${
             reducedMotion || !isHeroInView ? '' : 'animate-bounce'

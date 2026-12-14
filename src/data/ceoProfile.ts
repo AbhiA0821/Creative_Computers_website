@@ -143,7 +143,7 @@ export function getCeoProfile(): CeoProfile {
         label: 'Founded in Ichalkaranji',
       },
     ],
-    intro: `Mr. Raju Babu Kage is the CEO of Creative Computers and a Member of the Ichalkaranji Engineering Association (IEA), bringing 30+ years of industrial experience alongside ${years}+ years leading the institute since ${FOUNDED_YEAR}. A Mechanical Engineering graduate from K.L.E. Chikodi who served as Design Engineer at Krystal Elmech, Ichalkaranji and studied Import & Export Management at I.I.I.T. Bangalore, he specializes in industrial CNC/VMC consultancy, corporate training, and student placement.`,
+    intro: `Mr. Raju Babu Kage is the CEO of Creative Computers and a Member of the Ichalkaranji Engineering Association (IEA), bringing 30+ years of Industrial Experience alongside ${years}+ years leading the Institute since ${FOUNDED_YEAR}. A Mechanical Engineering graduate from K.L.E. Chikodi who served as Design Engineer at Krystal Elmech, Ichalkaranji and studied Import & Export Management at I.I.I.T. Bangalore, he specializes in industrial CNC/VMC consultancy, corporate training, and student placement.`,
     timeline: [
       {
         period: '1992',

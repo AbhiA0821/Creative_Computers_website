@@ -10,6 +10,7 @@ const NAV_ITEMS = [
   { label: 'Home', to: '/' },
   { label: 'About Us', to: '/about' },
   { label: 'Courses', to: '/courses' },
+  { label: 'Placement Partners', to: '/placement-partners' },
   { label: 'Gallery', to: '/gallery' },
   { label: 'Workshops', to: '/workshops' },
   { label: 'Contact Us', to: '/contact' },
@@ -79,9 +80,9 @@ export const Navbar: React.FC = () => {
             <BrandLogo variant="navbar" />
           </Link>
 
-          {/* RIGHT: Menu links flush with container right edge (32px gap, visible >= 1180px) */}
+          {/* RIGHT: Menu links flush with container right edge (visible >= 1280px / xl) */}
           <nav
-            className="hidden min-[1180px]:flex items-center gap-8"
+            className="hidden xl:flex items-center gap-5 2xl:gap-7"
             aria-label="Primary Navigation"
           >
             {NAV_ITEMS.map((item) => (
@@ -95,7 +96,7 @@ export const Navbar: React.FC = () => {
                 style={({ isActive }) => ({
                   color: isActive ? '#29B6FF' : '#FFFFFF',
                 })}
-                className="nav-item-link press-feedback relative px-0 py-2 text-[15px] xl:text-[16px] font-medium whitespace-nowrap transition-colors duration-200 rounded-md"
+                className="nav-item-link press-feedback relative px-0 py-2 text-[14.5px] 2xl:text-[15.5px] font-medium whitespace-nowrap transition-colors duration-200 rounded-md"
               >
                 <span>{item.label}</span>
                 <span
@@ -106,13 +107,13 @@ export const Navbar: React.FC = () => {
             ))}
           </nav>
 
-          {/* Below 1180px: Mobile menu trigger flush right */}
+          {/* Below 1280px: Mobile menu trigger flush right */}
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="min-[1180px]:hidden w-11 h-11 rounded-full flex items-center justify-center bg-white/10 border border-white/20 text-white hover:border-[#29B6FF] transition-colors press-feedback"
+            className="xl:hidden w-11 h-11 rounded-full flex items-center justify-center bg-white/10 border border-white/20 text-white hover:border-[#29B6FF] transition-colors press-feedback"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -127,7 +128,7 @@ export const Navbar: React.FC = () => {
         />
       </header>
 
-      {/* Mobile Full-Screen Navy Overlay (< 1180px): clean links + large close button */}
+      {/* Mobile Full-Screen Navy Overlay (< 1280px): clean links + large close button */}
       <AnimatePresence>
         {mobileOpen && (
           <m.div
@@ -135,7 +136,7 @@ export const Navbar: React.FC = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.24, ease: MOTION_EASE }}
-            className="fixed inset-0 z-50 min-[1180px]:hidden flex flex-col justify-between p-6 bg-[#061230] text-white"
+            className="fixed inset-0 z-50 xl:hidden flex flex-col justify-between p-6 bg-[#061230] text-white"
           >
             <div className="flex items-center justify-between">
               <BrandLogo variant="dark-surface" />

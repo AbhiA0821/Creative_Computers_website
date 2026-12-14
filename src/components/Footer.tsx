@@ -94,6 +94,7 @@ export const Footer: React.FC = () => {
                 { label: 'Home', to: '/' },
                 { label: 'About Us', to: '/about' },
                 { label: 'Courses', to: '/courses' },
+                { label: 'Placement Partners', to: '/placement-partners' },
                 { label: 'Gallery', to: '/gallery' },
                 { label: 'Workshops', to: '/workshops' },
                 { label: 'Contact Us', to: '/contact' },

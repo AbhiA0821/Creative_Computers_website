@@ -1,5 +1,11 @@
 import { COURSES, formatFeeInr } from './courses';
 import { getCeoProfile } from './ceoProfile';
+import {
+  getMajorPreviewPartners,
+  getPartnerSectionCounts,
+  getPartnerSummaryStats,
+  getPartnersBySection,
+} from './placementPartners';
 import { PAST_WORKSHOPS, getWorkshopsSummaryCounts } from './pastWorkshops';
 import {
   ABOUT_CORE_CARDS,
@@ -196,6 +202,39 @@ export function queryCreativeAiKnowledgeBase(input: string): AiReply {
         label: 'Explore AI Smart Tech Course',
         to: '/enquiry?course=AI-assisted%20design%20and%20smart%20manufacturing',
       },
+    };
+  }
+
+  if (
+    q.includes('partner') ||
+    q.includes('client') ||
+    q.includes('company') ||
+    q.includes('companies') ||
+    q.includes('recruiter') ||
+    q.includes('fie') ||
+    q.includes('ghodawat') ||
+    q.includes('builder') ||
+    q.includes('architect') ||
+    q.includes('industry') ||
+    q.includes('industries')
+  ) {
+    const stats = getPartnerSummaryStats();
+    const counts = getPartnerSectionCounts();
+    const majorSamples = getMajorPreviewPartners(4)
+      .map((p) => p.name)
+      .join(', ');
+    const mechSamples = getPartnersBySection('mechanical')
+      .slice(0, 3)
+      .map((p) => p.name)
+      .join(', ');
+    const civilSamples = getPartnersBySection('civil')
+      .slice(0, 3)
+      .map((p) => p.name)
+      .join(', ');
+
+    return {
+      text: `Creative Computers collaborates with ${stats.totalUnique} industry partners, engineering consultants, and civil design firms across ${stats.totalPlaces} locations:\n• Major Clients (${counts.major}): e.g. ${majorSamples}\n• Mechanical (${counts.mechanical}): e.g. ${mechSamples}\n• Civil (${counts.civil}): e.g. ${civilSamples}`,
+      suggestedAction: { label: 'View All Placement Partners', to: '/placement-partners' },
     };
   }
 

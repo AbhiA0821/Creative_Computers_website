@@ -4,6 +4,7 @@ import { HeroSection } from '@/sections/HeroSection';
 import { StatsSection } from '@/sections/StatsSection';
 import { AboutTeaserSection } from '@/sections/AboutTeaserSection';
 import { CoursesSection } from '@/sections/CoursesSection';
+import { PlacementPartnersStrip } from '@/sections/PlacementPartnersStrip';
 import { CeoSection } from '@/components/CeoSection';
 import { SectionDivider } from '@/components/SectionDivider';
 import { LazySection } from '@/components/LazySection';
@@ -54,9 +55,10 @@ const HomePage: React.FC = () => {
 
       <SectionDivider fromColor="#0A1A3F" toColor="#F4F8FF" variant="wave" flip />
 
-      {/* 4. Courses, Why Choose Us & Workshops */}
+      {/* 4. Courses, Placement Partners Strip, Why Choose Us & Workshops */}
       <div data-surface="light" className="light-section-bg">
         <CoursesSection />
+        <PlacementPartnersStrip />
         <LazySection minHeightClass="min-h-[380px]">
           <WhyChooseUsSection />
         </LazySection>

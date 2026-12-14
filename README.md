@@ -73,6 +73,8 @@
   Edit [`src/config/siteConfig.ts`](src/config/siteConfig.ts) (`LINKEDIN_URL`, `INSTAGRAM_URL`, `YOUTUBE_URL`, `contact.email`).
 - **Courses (all 12 programs):**  
   Edit [`src/data/courses.ts`](src/data/courses.ts).
+- **Placement Partners (Major Clients, Mechanical & Civil):**  
+  Edit [`src/data/placementPartners.ts`](src/data/placementPartners.ts).
 - **Workshops (Upcoming & Past):**  
   Edit [`src/data/workshops.ts`](src/data/workshops.ts).
 - **Gallery Images:**  

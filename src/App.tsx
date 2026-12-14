@@ -25,6 +25,7 @@ const AskCreativeAiWidget = React.lazy(() =>
 const HomePage = React.lazy(() => import('@/pages/HomePage'));
 const AboutPage = React.lazy(() => import('@/pages/AboutPage'));
 const CoursesPage = React.lazy(() => import('@/pages/CoursesPage'));
+const PlacementPartnersPage = React.lazy(() => import('@/pages/PlacementPartnersPage'));
 const GalleryPage = React.lazy(() => import('@/pages/GalleryPage'));
 const WorkshopsPage = React.lazy(() => import('@/pages/WorkshopsPage'));
 const WorkshopDetailPage = React.lazy(() => import('@/pages/WorkshopDetailPage'));
@@ -35,6 +36,7 @@ const ROUTE_TITLES: Record<string, string> = {
   '/': 'Creative Computers | Master in Training & Placement — CAD/CAM, CNC/VMC & AI',
   '/about': 'About Us | Creative Computers Ichalkaranji',
   '/courses': 'Our Courses & Services | Creative Computers Ichalkaranji',
+  '/placement-partners': 'Placement Partners | Creative Computers Ichalkaranji',
   '/gallery': 'Gallery | Creative Computers Lab & Showcase',
   '/workshops': 'Workshops Conducted | Creative Computers',
   '/contact': 'Contact Us | Mahasatta Chowk, Ichalkaranji',
@@ -47,6 +49,8 @@ const ROUTE_DESCRIPTIONS: Record<string, string> = {
     'Since 1999, Creative Computers in Ichalkaranji provides Total Solutions across CAD/CAM, CNC training, consultancy, job placement, and technical courseware.',
   '/courses':
     'Explore all 12 engineering courses and standard fees at Creative Computers, Ichalkaranji: CAD Mechanical, Sheet Metal, Civil, Interior, Electrical, Textile, Packaging, SketchUp V-Ray, CAM, CNC/VMC/HMC, CAE & AI Smart Manufacturing.',
+  '/placement-partners':
+    'Explore industries, engineering consultants, and civil design firms Creative Computers works with across Major Clients, Mechanical, and Civil sections.',
   '/gallery':
     'Photos from Creative Computers practical CAD/CAM labs, industrial visits, and training sessions in Ichalkaranji.',
   '/workshops':
@@ -129,6 +133,7 @@ const AnimatedRoutes: React.FC = () => {
               <Route path="/" element={<HomePage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/courses" element={<CoursesPage />} />
+              <Route path="/placement-partners" element={<PlacementPartnersPage />} />
               <Route path="/gallery" element={<GalleryPage />} />
               <Route path="/workshops" element={<WorkshopsPage />} />
               <Route path="/workshops/:id" element={<WorkshopDetailPage />} />

@@ -32,6 +32,13 @@ export function getYearsOfExperience(): number {
  */
 export const STUDENTS_TRAINED = '';
 export const PLACEMENT_RATE = '';
+export const STUDENTS_PLACED = ''; // Add only a number you can prove
+
+export const HOME_FEATURED_COURSE_IDS = [
+  'cad-mechanical-design',
+  'cam-programming',
+  'cnc-vmc-hmc-programming',
+] as const;
 
 /**
  * Social URL Placeholders
@@ -147,6 +154,7 @@ export const siteConfig = {
   metrics: {
     studentsTrained: STUDENTS_TRAINED,
     placementRate: PLACEMENT_RATE,
+    studentsPlaced: STUDENTS_PLACED,
   },
   courses: {
     feeLabel: 'Standard Fee',
@@ -182,5 +190,8 @@ export const siteConfig = {
   },
   aiAssistant: {
     externalEndpoint: import.meta.env.VITE_AI_API_ENDPOINT || '',
+  },
+  onlineTests: {
+    apiEndpoint: import.meta.env.VITE_TEST_API_URL || '',
   },
 } as const;

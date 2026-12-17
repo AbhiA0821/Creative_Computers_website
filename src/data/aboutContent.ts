@@ -39,13 +39,12 @@ export interface LabFacilityItem {
 
 export const SERVICE_AREAS: readonly string[] = [
   'Ichalkaranji',
+  'Pune',
   'Jaysingpur',
-  'Hatkanangale',
-  'Shiroli M.I.D.C.',
-  'Nidasoshi',
-  'C.B. Kore Polytechnic',
-  'DKTE Yadrav',
-  'Walchand College Sangli',
+  'Kolhapur',
+  'Mumbai',
+  'Walchand',
+  'DKTE',
 ];
 
 export const TRUST_BADGE_TEXT = 'Member of Ichalkaranji Engineering Association';

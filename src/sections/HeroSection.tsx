@@ -1,6 +1,6 @@
 import React, { Component, Suspense, useEffect, useRef, useState } from 'react';
 import { m } from 'framer-motion';
-import { ArrowRight, ChevronDown, Sparkles } from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { AiChipBadge } from '@/components/AiChipBadge';
 import { MagneticButton } from '@/components/MagneticButton';
@@ -12,7 +12,6 @@ import {
   useReducedMotion,
 } from '@/hooks/useReducedMotion';
 import { FOUNDED_YEAR, getYearsOfExperience, siteConfig } from '@/config/siteConfig';
-import { COURSES } from '@/data/courses';
 import { MOTION_DURATION, MOTION_EASE, SplitTextReveal } from '@/motion';
 
 const heroScenePromise = import('@/components/HeroScene3D');
@@ -66,7 +65,7 @@ const CompanyBrandHeading: React.FC<{ reducedMotion: boolean }> = ({ reducedMoti
     <div className="space-y-1.5">
       <h1
         aria-label="CREATIVE COMPUTERS"
-        className="font-heading font-extrabold tracking-tight text-white text-[clamp(2.5rem,6vw,4.5rem)] leading-[0.98]"
+        className="font-heading font-extrabold tracking-tight text-white text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[0.98]"
       >
         {reducedMotion || settled ? (
           <span>CREATIVE COMPUTERS</span>
@@ -195,7 +194,7 @@ export const HeroSection: React.FC = () => {
       ref={sectionRef}
       data-surface="dark"
       onMouseMove={handleMouseMove}
-      className="relative min-h-[min(90vh,756px)] pt-24 pb-12 md:pb-20 lg:pb-20 flex items-center overflow-hidden hero-gradient-bg surface-dark text-white"
+      className="relative min-h-[80svh] lg:min-h-[min(80svh,640px)] lg:max-h-[640px] pt-24 pb-8 lg:pt-24 lg:pb-10 flex items-center overflow-hidden hero-gradient-bg surface-dark text-white"
     >
       {/* Subtle 3.5% film-grain noise overlay (desktop only via CSS) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 film-grain" />
@@ -216,7 +215,7 @@ export const HeroSection: React.FC = () => {
 
       <div className="site-container w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
         {/* Left Column — Company H1 + < 1.2s reveal + H2 + CTAs sized cleanly above fold */}
-        <div className="lg:col-span-7 space-y-3 sm:space-y-3.5">
+        <div className="lg:col-span-7 space-y-2.5 sm:space-y-3">
           <m.div
             initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -228,7 +227,7 @@ export const HeroSection: React.FC = () => {
           <CompanyBrandHeading reducedMotion={reducedMotion} />
 
           <div>
-            <h2 className="font-heading font-extrabold text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.06]">
+            <h2 className="font-heading font-extrabold text-white text-[clamp(1.75rem,3.2vw,2.75rem)] leading-[1.06]">
               <SplitTextReveal
                 text="Now Learn with"
                 delay={0.22}
@@ -261,11 +260,10 @@ export const HeroSection: React.FC = () => {
             initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: MOTION_DURATION.micro, delay: 0.62, ease: MOTION_EASE }}
-            className="text-sm sm:text-base text-[#DCE6F7] leading-snug sm:leading-relaxed max-w-[66ch]"
+            className="text-sm sm:text-base text-[#DCE6F7] leading-snug sm:leading-relaxed max-w-[60ch]"
           >
-            <strong className="text-white font-semibold">Unlock Your Power by Learning</strong> —
-            Global Technology for Innovative Engineers in Ichalkaranji. Master in CAD, CAM, CAE, CAD MECHANICAL, CAD ELECTRICAL,
-            CNC/VMC/HMC programming, CAD-Architecture/Interior & Civil, SketchUp with V-Ray, and AI-assisted smart manufacturing.
+            <strong className="text-white font-semibold">Global Technology for Innovative Engineers</strong>{' '}
+            — hands-on training in CAD, CAM, CAE, CNC/VMC and AI-assisted smart manufacturing.
           </m.p>
 
           <m.div
@@ -290,20 +288,6 @@ export const HeroSection: React.FC = () => {
               <span>Enquire Now</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
-          </m.div>
-
-          <m.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: MOTION_DURATION.micro, delay: 0.82, ease: MOTION_EASE }}
-            className="pt-0.5 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs sm:text-sm text-[#B8C4DB]"
-          >
-            <span className="inline-flex items-center gap-1.5 text-[#DCE6F7]">
-              <Sparkles className="w-3.5 h-3.5 text-[#29B6FF]" />
-              {COURSES.length} Industry-Focused Tracks
-            </span>
-            <span>• Mahasatta Chowk, Ichalkaranji</span>
-            <span>• Hands-On CNC / VMC Lab</span>
           </m.div>
         </div>
 
@@ -379,21 +363,6 @@ export const HeroSection: React.FC = () => {
           </div>
         </div>
       </div>
-
-      {/* Scroll-Down Indicator positioned bottom center with guaranteed clearance */}
-      <button
-        type="button"
-        onClick={scrollToCourses}
-        aria-label="Scroll down to explore stats and courses"
-        className="hidden md:flex flex-col items-center gap-1 absolute bottom-4 left-1/2 -translate-x-1/2 text-xs font-medium text-[#B8C4DB] hover:text-[#29B6FF] transition-colors z-10"
-      >
-        <span>Scroll to explore</span>
-        <ChevronDown
-          className={`w-4 h-4 text-[#29B6FF] ${
-            reducedMotion || !isHeroInView ? '' : 'animate-bounce'
-          }`}
-        />
-      </button>
     </section>
   );
 };

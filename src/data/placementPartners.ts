@@ -245,11 +245,6 @@ const RAW_PARTNERS: PlacementPartnerInput[] = [
     sections: ['mechanical'],
   },
   {
-    name: 'Sri Sainath Auto Industries',
-    place: 'Hatkanangale',
-    sections: ['mechanical'],
-  },
-  {
     name: 'Metallurgy Collaboration',
     place: 'Kolhapur',
     sections: ['mechanical'],
@@ -286,11 +281,6 @@ const RAW_PARTNERS: PlacementPartnerInput[] = [
     place: 'Yadrav',
     sections: ['mechanical'],
     needsReview: true,
-  },
-  {
-    name: 'Hydropol Industries (Gangajal)',
-    place: 'Yadrav',
-    sections: ['mechanical'],
   },
   {
     name: 'ACE Valves Pvt. Ltd.',

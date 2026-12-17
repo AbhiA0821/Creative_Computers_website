@@ -1,0 +1,19 @@
+section	question	optionA	optionB	optionC	optionD	correctLetters	marks	explanation
+Reasoning & Aptitude	Find the next number: 2, 4, 8, 16, ?	24	32	30	36	B	1	Each number doubles.
+Reasoning & Aptitude	Find the odd one out.	Apple	Mango	Carrot	Banana	C	1	Carrot is a vegetable; the others are fruits.
+Reasoning & Aptitude	A is taller than B. B is taller than C. Who is the shortest?	A	B	C	Cannot determine	C	1	A > B > C.
+Reasoning & Aptitude	A clock shows 3:00. What is the angle between its hour and minute hands?	45°	90°	180°	60°	B	1	At 3:00 the hands are a quarter of the dial apart.
+Reasoning & Aptitude	If CAT is coded as DBU, how is DOG coded?	EPH	EOG	FPH	DPH	A	1	Each letter moves one step forward.
+Verbal Ability & English	Choose the correct synonym of "Intelligent".	Foolish	Smart	Weak	Lazy	B	1	Smart means intelligent.
+Verbal Ability & English	Fill in the blank: She _____ to college every day.	go	goes	going	gone	B	1	A singular subject takes "goes".
+Verbal Ability & English	Choose the grammatically correct sentence.	He don't like coffee.	He doesn't likes coffee.	He doesn't like coffee.	He not like coffee.	C	1	After "doesn't" use the base verb.
+Verbal Ability & English	What is the plural form of "Child"?	Childs	Childes	Children	Childrens	C	1	Child has an irregular plural.
+Technical & General Knowledge	Which language is widely used for AI and Machine Learning?	HTML	Python	CSS	XML	B	1	Python has the main AI and ML libraries.
+Technical & General Knowledge	Which of the following is an example of Generative AI?	ChatGPT	MS Paint	Calculator	Claude	A,D	1	ChatGPT and Claude generate new text.
+Technical & General Knowledge	Which keyword is used to define a function in Python?	function	def	fun	define	B	1	Python uses def.
+Technical & General Knowledge	Which data type is used to store True or False values?	int	str	bool	float	C	1	bool stores True or False.
+Technical & General Knowledge	What is the output of this code?\nnumbers = [1, 2, 3, 4]\nprint(len(numbers))	3	4	5	10	B	1	len returns the number of items.
+Technical & General Knowledge	What is the output?\nfor i in range(1, 4):\n    print(i)	0 1 2	1 2 3	1 2 3 4	0 1 2 3	B	1	range(1, 4) stops before 4.
+Technical & General Knowledge	What does this code check?\nnum = 7\nif num % 2 == 0:\n    print("Even")\nelse:\n    print("Odd")	Even	Odd	Cannot Specify	Error	B	1	7 % 2 is 1, so it prints Odd.
+Technical & General Knowledge	Which SQL command is used to retrieve data from a table?	INSERT	SELECT	UPDATE	DELETE	B	1	SELECT reads data.
+Technical & General Knowledge	Which command is used to add a new record to a table?	INSERT INTO	ADD	UPDATE	CREATE	A	1	INSERT INTO adds a row.

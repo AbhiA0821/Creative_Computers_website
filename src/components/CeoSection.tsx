@@ -188,7 +188,7 @@ export const CeoSection: React.FC<CeoSectionProps> = ({ compact = false }) => {
       data-surface="dark"
       style={{ background: 'linear-gradient(180deg, #061230 0%, #0A1A3F 100%)' }}
       className={`relative overflow-hidden surface-dark text-white ${
-        compact ? 'py-14 sm:py-16' : 'py-16 sm:py-20 border-b border-white/10'
+        compact ? 'py-10 md:py-14' : 'py-16 sm:py-20 border-b border-white/10'
       }`}
     >
       {/* Soft radial spotlight behind portrait + subtle cyan circuit dots */}
@@ -203,7 +203,11 @@ export const CeoSection: React.FC<CeoSectionProps> = ({ compact = false }) => {
         <span className="absolute bottom-14 right-[10%] w-1.5 h-1.5 rounded-full bg-[#29B6FF]/50" />
       </div>
 
-      <div className="site-container relative z-10 space-y-10 sm:space-y-12">
+      <div
+        className={`site-container relative z-10 ${
+          compact ? 'space-y-6' : 'space-y-10 sm:space-y-12'
+        }`}
+      >
         {/* Shared Header on Full Section; integrated or top header */}
         {!compact && (
           <div className="max-w-2xl">

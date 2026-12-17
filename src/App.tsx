@@ -12,6 +12,7 @@ import {
   siteConfig,
 } from '@/config/siteConfig';
 import { getCeoProfile } from '@/data/ceoProfile';
+import { SERVICE_AREAS } from '@/data/aboutContent';
 import { useIsDesktop, useReducedMotion } from '@/hooks/useReducedMotion';
 import { CursorGlow, MOTION_DURATION, MOTION_EASE, makePageTransitionVariant } from '@/motion';
 
@@ -31,6 +32,10 @@ const WorkshopsPage = React.lazy(() => import('@/pages/WorkshopsPage'));
 const WorkshopDetailPage = React.lazy(() => import('@/pages/WorkshopDetailPage'));
 const ContactPage = React.lazy(() => import('@/pages/ContactPage'));
 const EnquiryPage = React.lazy(() => import('@/pages/EnquiryPage'));
+const OnlineTestsPage = React.lazy(() => import('@/pages/OnlineTestsPage'));
+const ProctoredTestPage = React.lazy(() => import('@/pages/ProctoredTestPage'));
+const AdminTestsPage = React.lazy(() => import('@/pages/AdminTestsPage'));
+const MyReportPage = React.lazy(() => import('@/pages/MyReportPage'));
 
 const ROUTE_TITLES: Record<string, string> = {
   '/': 'Creative Computers | Master in Training & Placement — CAD/CAM, CNC/VMC & AI',
@@ -41,6 +46,9 @@ const ROUTE_TITLES: Record<string, string> = {
   '/workshops': 'Workshops Conducted | Creative Computers',
   '/contact': 'Contact Us | Mahasatta Chowk, Ichalkaranji',
   '/enquiry': 'Enquiry & Admissions | Creative Computers',
+  '/online-tests': 'Online Tests | Creative Computers',
+  '/admin/tests': 'Test Administration | Creative Computers',
+  '/my-report': 'My Evaluation Report | Creative Computers',
 };
 
 const ROUTE_DESCRIPTIONS: Record<string, string> = {
@@ -81,12 +89,30 @@ const AnimatedRoutes: React.FC = () => {
       ROUTE_TITLES[location.pathname] ||
       (location.pathname.startsWith('/workshops/')
         ? 'Workshop Details | Creative Computers'
+        : location.pathname.startsWith('/test/')
+        ? 'Protected Assessment | Creative Computers'
         : 'Creative Computers | Master in Training & Placement');
 
     const descMeta = document.querySelector('meta[name="description"]');
     if (descMeta) {
       const nextDesc = ROUTE_DESCRIPTIONS[location.pathname] || ROUTE_DESCRIPTIONS['/'];
       descMeta.setAttribute('content', nextDesc);
+    }
+
+    const isNoIndexRoute =
+      location.pathname.startsWith('/admin') ||
+      location.pathname.startsWith('/test/') ||
+      location.pathname === '/my-report';
+    let robotsMeta = document.querySelector('meta[name="robots"]');
+    if (isNoIndexRoute) {
+      if (!robotsMeta) {
+        robotsMeta = document.createElement('meta');
+        robotsMeta.setAttribute('name', 'robots');
+        document.head.appendChild(robotsMeta);
+      }
+      robotsMeta.setAttribute('content', 'noindex, nofollow');
+    } else if (robotsMeta) {
+      robotsMeta.remove();
     }
   }, [location.pathname]);
 
@@ -139,6 +165,10 @@ const AnimatedRoutes: React.FC = () => {
               <Route path="/workshops/:id" element={<WorkshopDetailPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/enquiry" element={<EnquiryPage />} />
+              <Route path="/online-tests" element={<OnlineTestsPage />} />
+              <Route path="/test/:testId" element={<ProctoredTestPage />} />
+              <Route path="/admin/tests" element={<AdminTestsPage />} />
+              <Route path="/my-report" element={<MyReportPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </Suspense>
@@ -148,11 +178,52 @@ const AnimatedRoutes: React.FC = () => {
   );
 };
 
-export function App() {
+const AppShell: React.FC = () => {
+  const location = useLocation();
   const reducedMotion = useReducedMotion();
   const isDesktop = useIsDesktop();
   const [mountChat, setMountChat] = useState(false);
 
+  const isAssessmentRoute =
+    location.pathname.startsWith('/test/') || location.pathname.startsWith('/admin');
+
+  // Defer mounting AskCreativeAiWidget until idle / user scroll (after initial mobile TBT window)
+  useEffect(() => {
+    const mount = () => setMountChat(true);
+    const t = window.setTimeout(mount, 2600);
+    window.addEventListener('scroll', mount, { once: true, passive: true });
+    return () => {
+      window.clearTimeout(t);
+      window.removeEventListener('scroll', mount);
+    };
+  }, []);
+
+  return (
+    <div
+      data-surface="light"
+      className="min-h-screen app-shell-bg surface-light relative selection:bg-[#29B6FF]/25"
+    >
+      {isDesktop && !isAssessmentRoute && <Preloader />}
+      {isDesktop && !reducedMotion && !isAssessmentRoute && (
+        <Suspense fallback={null}>
+          <NeuralBackground />
+        </Suspense>
+      )}
+      <CursorGlow />
+      <Navbar />
+      <AnimatedRoutes />
+      <Footer />
+      {!isAssessmentRoute && <FloatingActions />}
+      {mountChat && !isAssessmentRoute && (
+        <Suspense fallback={null}>
+          <AskCreativeAiWidget />
+        </Suspense>
+      )}
+    </div>
+  );
+};
+
+export function App() {
   // Build structured data email and department contactPoint entries at runtime
   useEffect(() => {
     const primaryEmail = getPrimaryContactEmail();
@@ -168,6 +239,8 @@ export function App() {
         schema.address.streetAddress = streetAddress;
         schema.address.addressLocality = addressLocality;
       }
+      schema.openingHours = schema.openingHours || 'Mo-Sa 09:00-20:00';
+      schema.areaServed = [...SERVICE_AREAS];
       schema.founder = {
         '@type': 'Person',
         name: ceo.name,
@@ -205,42 +278,11 @@ export function App() {
     }
   }, []);
 
-  // Defer mounting AskCreativeAiWidget until idle / user scroll (after initial mobile TBT window)
-  useEffect(() => {
-    const mount = () => setMountChat(true);
-    const t = window.setTimeout(mount, 2600);
-    window.addEventListener('scroll', mount, { once: true, passive: true });
-    return () => {
-      window.clearTimeout(t);
-      window.removeEventListener('scroll', mount);
-    };
-  }, []);
-
   return (
     <LazyMotion features={domAnimation}>
       <BrowserRouter>
         <ScrollManager />
-        <div
-          data-surface="light"
-          className="min-h-screen app-shell-bg surface-light relative selection:bg-[#29B6FF]/25"
-        >
-          {isDesktop && <Preloader />}
-          {isDesktop && !reducedMotion && (
-            <Suspense fallback={null}>
-              <NeuralBackground />
-            </Suspense>
-          )}
-          <CursorGlow />
-          <Navbar />
-          <AnimatedRoutes />
-          <Footer />
-          <FloatingActions />
-          {mountChat && (
-            <Suspense fallback={null}>
-              <AskCreativeAiWidget />
-            </Suspense>
-          )}
-        </div>
+        <AppShell />
       </BrowserRouter>
     </LazyMotion>
   );

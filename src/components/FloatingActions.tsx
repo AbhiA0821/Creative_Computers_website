@@ -53,7 +53,7 @@ export const FloatingActions: React.FC = () => {
           ? { duration: MOTION_DURATION.micro, ease: MOTION_EASE }
           : { type: 'spring', stiffness: 260, damping: 22 }
       }
-      className="fixed bottom-4 left-4 sm:bottom-5 sm:left-6 z-40 flex items-center gap-2.5"
+      className="floating-actions print:hidden fixed bottom-4 left-4 sm:bottom-5 sm:left-6 z-40 flex items-center gap-2.5"
     >
       <a
         href={siteConfig.contact.whatsappHref}

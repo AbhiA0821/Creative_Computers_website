@@ -86,14 +86,13 @@ export function queryCreativeAiKnowledgeBase(input: string): AiReply {
     q.includes('area') ||
     q.includes('college') ||
     q.includes('serve') ||
+    q.includes('ichalkaranji') ||
+    q.includes('pune') ||
     q.includes('jaysingpur') ||
-    q.includes('hatkanangale') ||
-    q.includes('shiroli') ||
-    q.includes('nidasoshi') ||
-    q.includes('kore') ||
+    q.includes('kolhapur') ||
+    q.includes('mumbai') ||
     q.includes('dkte') ||
-    q.includes('walchand') ||
-    q.includes('sangli')
+    q.includes('walchand')
   ) {
     return {
       text: `We serve engineering professionals and students in ${SERVICE_AREAS.join(', ')} and surrounding areas. Facilities under one roof include: ${FACILITIES_UNDER_ONE_ROOF.map((f) => f.title).join(', ')}.`,

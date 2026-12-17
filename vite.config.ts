@@ -1,6 +1,7 @@
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
+import { devTestMockPlugin } from './dev/devTestMockPlugin';
 
 function hero3DPreloadPlugin(): Plugin {
   return {
@@ -24,7 +25,7 @@ function hero3DPreloadPlugin(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), hero3DPreloadPlugin()],
+  plugins: [react(), hero3DPreloadPlugin(), devTestMockPlugin()],
   server: {
     host: true,
     port: 5173,

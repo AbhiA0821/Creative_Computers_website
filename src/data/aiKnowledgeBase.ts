@@ -1,6 +1,8 @@
 import { COURSES, formatFeeInr } from './courses';
+import { getVisibleAlumni } from './alumni';
 import { getCeoProfile } from './ceoProfile';
 import {
+  PLACEMENT_PARTNERS_INTRO,
   getMajorPreviewPartners,
   getPartnerSectionCounts,
   getPartnerSummaryStats,
@@ -232,8 +234,45 @@ export function queryCreativeAiKnowledgeBase(input: string): AiReply {
       .join(', ');
 
     return {
-      text: `Creative Computers collaborates with ${stats.totalUnique} industry partners, engineering consultants, and civil design firms across ${stats.totalPlaces} locations:\n• Major Clients (${counts.major}): e.g. ${majorSamples}\n• Mechanical (${counts.mechanical}): e.g. ${mechSamples}\n• Civil (${counts.civil}): e.g. ${civilSamples}`,
+      text: `${PLACEMENT_PARTNERS_INTRO}\n\nCreative Computers collaborates with ${stats.totalUnique}+ partners across ${stats.totalPlaces}+ locations:\n• Major Clients (${counts.major}): e.g. ${majorSamples}\n• Mechanical (${counts.mechanical}): e.g. ${mechSamples}\n• Civil (${counts.civil}): e.g. ${civilSamples}`,
       suggestedAction: { label: 'View All Placement Partners', to: '/placement-partners' },
+    };
+  }
+
+  if (
+    q.includes('alumni') ||
+    q.includes('alumnus') ||
+    q.includes('alumna') ||
+    q.includes('past student') ||
+    q.includes('former student')
+  ) {
+    const alumni = getVisibleAlumni();
+    if (alumni.length > 0) {
+      const sampleNames = alumni
+        .slice(0, 4)
+        .map((a) => {
+          const meta = [
+            a.currentRole,
+            a.company,
+            a.course,
+            typeof a.batchYear === 'number' ? `Batch of ${a.batchYear}` : '',
+          ]
+            .filter(Boolean)
+            .join(', ');
+          return meta ? `${a.name} (${meta})` : a.name;
+        })
+        .join(', ');
+      return {
+        text: `Yes! We currently feature ${alumni.length} verified alumni ${
+          alumni.length === 1 ? 'profile' : 'profiles'
+        } with student consent, including ${sampleNames}.`,
+        suggestedAction: { label: 'Meet Our Alumni', to: '/alumni' },
+      };
+    }
+
+    return {
+      text: 'Our alumni stories page is coming soon as we collect permissions from former students. You can visit the Alumni page or submit an enquiry to connect with our team.',
+      suggestedAction: { label: 'Visit Alumni Page', to: '/alumni' },
     };
   }
 

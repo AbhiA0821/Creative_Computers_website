@@ -10,6 +10,8 @@ interface SectionHeadingProps {
   subtitle?: string;
   align?: 'left' | 'center';
   theme?: 'dark' | 'light';
+  containerClassName?: string;
+  subtitleClassName?: string;
 }
 
 /**
@@ -23,6 +25,8 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
   subtitle,
   align = 'left',
   theme,
+  containerClassName = 'max-w-2xl',
+  subtitleClassName = 'text-base leading-relaxed max-w-[68ch]',
 }) => {
   const ref = useRef<HTMLDivElement | null>(null);
   const active = useSmartInView(ref);
@@ -33,7 +37,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
     <div
       ref={ref}
       data-surface={theme}
-      className={isCenter ? 'text-center mx-auto max-w-2xl' : 'max-w-2xl'}
+      className={isCenter ? `text-center mx-auto ${containerClassName}` : containerClassName}
     >
       <m.p
         initial={{ opacity: 0 }}
@@ -61,7 +65,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
           initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
           animate={active ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: MOTION_DURATION.micro, delay: 0.16, ease: MOTION_EASE }}
-          className={`mt-3 text-base leading-relaxed max-w-[68ch] text-[var(--surface-body)] ${
+          className={`mt-3 ${subtitleClassName} text-[var(--surface-body)] ${
             isCenter ? 'mx-auto' : ''
           }`}
         >

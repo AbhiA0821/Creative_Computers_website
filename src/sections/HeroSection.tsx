@@ -3,6 +3,10 @@ import { m } from 'framer-motion';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { AiChipBadge } from '@/components/AiChipBadge';
+import {
+  DesktopHeroAffiliationBadge,
+  MobileHeroAffiliationBadge,
+} from '@/components/AffiliationBadge';
 import { MagneticButton } from '@/components/MagneticButton';
 import { scrollToTargetId } from '@/components/ScrollManager';
 import {
@@ -194,7 +198,7 @@ export const HeroSection: React.FC = () => {
       ref={sectionRef}
       data-surface="dark"
       onMouseMove={handleMouseMove}
-      className="relative min-h-[80svh] lg:min-h-[min(80svh,640px)] lg:max-h-[640px] pt-24 pb-8 lg:pt-24 lg:pb-10 flex items-center overflow-hidden hero-gradient-bg surface-dark text-white"
+      className="relative min-h-[80svh] lg:min-h-[min(80svh,640px)] pt-24 pb-8 lg:pt-24 lg:pb-10 flex items-center overflow-hidden hero-gradient-bg surface-dark text-white"
     >
       {/* Subtle 3.5% film-grain noise overlay (desktop only via CSS) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 film-grain" />
@@ -213,9 +217,9 @@ export const HeroSection: React.FC = () => {
         className="hidden md:block pointer-events-none absolute bottom-10 left-1/4 w-[280px] h-[280px] rounded-full bg-[#D8403C]/15 blur-[120px]"
       />
 
-      <div className="site-container w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
+      <div className="site-container w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center lg:items-start relative z-10">
         {/* Left Column — Company H1 + < 1.2s reveal + H2 + CTAs sized cleanly above fold */}
-        <div className="lg:col-span-7 space-y-2.5 sm:space-y-3">
+        <div className="lg:col-span-7 lg:pt-3 space-y-2.5 sm:space-y-3">
           <m.div
             initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -289,15 +293,24 @@ export const HeroSection: React.FC = () => {
               <ArrowRight className="w-4 h-4" />
             </Link>
           </m.div>
+
+          {/* Below 1024px: compact one-row affiliation badge directly under hero buttons */}
+          <MobileHeroAffiliationBadge reducedMotion={reducedMotion} />
         </div>
 
-        {/* Right Column — Pre-rendered 3D Poster transitioning seamlessly into Live 3D Gear Showcase */}
-        <div className="lg:col-span-5 relative">
-          {/* Radial spotlight behind 3D gear showcase (desktop only blur) */}
-          <div
-            aria-hidden="true"
-            className="hidden md:block pointer-events-none absolute -inset-6 rounded-full bg-[radial-gradient(circle,rgba(41,182,255,0.28)_0%,rgba(11,95,181,0.12)_45%,transparent_72%)] blur-2xl"
+        {/* Right Column — Desktop corner affiliation badge + Live 3D Gear Showcase */}
+        <div className="lg:col-span-5 flex flex-col items-end gap-3.5 relative">
+          <DesktopHeroAffiliationBadge
+            reducedMotion={reducedMotion}
+            isPaused={is3DPaused}
           />
+
+          <div className="w-full lg:max-w-[490px] xl:max-w-[500px] relative">
+            {/* Radial spotlight behind 3D gear showcase (desktop only blur) */}
+            <div
+              aria-hidden="true"
+              className="hidden md:block pointer-events-none absolute -inset-6 rounded-full bg-[radial-gradient(circle,rgba(41,182,255,0.28)_0%,rgba(11,95,181,0.12)_45%,transparent_72%)] blur-2xl"
+            />
 
           <div
             style={{
@@ -360,6 +373,7 @@ export const HeroSection: React.FC = () => {
                 {chip.label}
               </div>
             ))}
+          </div>
           </div>
         </div>
       </div>

@@ -27,6 +27,7 @@ const HomePage = React.lazy(() => import('@/pages/HomePage'));
 const AboutPage = React.lazy(() => import('@/pages/AboutPage'));
 const CoursesPage = React.lazy(() => import('@/pages/CoursesPage'));
 const PlacementPartnersPage = React.lazy(() => import('@/pages/PlacementPartnersPage'));
+const AlumniPage = React.lazy(() => import('@/pages/AlumniPage'));
 const GalleryPage = React.lazy(() => import('@/pages/GalleryPage'));
 const WorkshopsPage = React.lazy(() => import('@/pages/WorkshopsPage'));
 const WorkshopDetailPage = React.lazy(() => import('@/pages/WorkshopDetailPage'));
@@ -42,6 +43,7 @@ const ROUTE_TITLES: Record<string, string> = {
   '/about': 'About Us | Creative Computers Ichalkaranji',
   '/courses': 'Our Courses & Services | Creative Computers Ichalkaranji',
   '/placement-partners': 'Placement Partners | Creative Computers Ichalkaranji',
+  '/alumni': 'Our Alumni | Creative Computers Ichalkaranji',
   '/gallery': 'Gallery | Creative Computers Lab & Showcase',
   '/workshops': 'Workshops Conducted | Creative Computers',
   '/contact': 'Contact Us | Mahasatta Chowk, Ichalkaranji',
@@ -59,6 +61,8 @@ const ROUTE_DESCRIPTIONS: Record<string, string> = {
     'Explore all 12 engineering courses and standard fees at Creative Computers, Ichalkaranji: CAD Mechanical, Sheet Metal, Civil, Interior, Electrical, Textile, Packaging, SketchUp V-Ray, CAM, CNC/VMC/HMC, CAE & AI Smart Manufacturing.',
   '/placement-partners':
     'Explore industries, engineering consultants, and civil design firms Creative Computers works with across Major Clients, Mechanical, and Civil sections.',
+  '/alumni':
+    'Meet the students who learned CAD, CAM, CAE, CNC/VMC/HMC, and AI-assisted manufacturing with Creative Computers in Ichalkaranji.',
   '/gallery':
     'Photos from Creative Computers practical CAD/CAM labs, industrial visits, and training sessions in Ichalkaranji.',
   '/workshops':
@@ -160,6 +164,7 @@ const AnimatedRoutes: React.FC = () => {
               <Route path="/about" element={<AboutPage />} />
               <Route path="/courses" element={<CoursesPage />} />
               <Route path="/placement-partners" element={<PlacementPartnersPage />} />
+              <Route path="/alumni" element={<AlumniPage />} />
               <Route path="/gallery" element={<GalleryPage />} />
               <Route path="/workshops" element={<WorkshopsPage />} />
               <Route path="/workshops/:id" element={<WorkshopDetailPage />} />
@@ -203,7 +208,7 @@ const AppShell: React.FC = () => {
       data-surface="light"
       className="min-h-screen app-shell-bg surface-light relative selection:bg-[#29B6FF]/25"
     >
-      {isDesktop && !isAssessmentRoute && <Preloader />}
+      {!isAssessmentRoute && location.pathname !== '/my-report' && <Preloader />}
       {isDesktop && !reducedMotion && !isAssessmentRoute && (
         <Suspense fallback={null}>
           <NeuralBackground />

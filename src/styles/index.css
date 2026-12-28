@@ -544,6 +544,44 @@ button:focus:not(:focus-visible),
   animation-play-state: paused !important;
 }
 
+/* Affiliation badge gentle 4px float + one-time shine sweep */
+@keyframes affiliationFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+.affiliation-float {
+  animation: affiliationFloat 6s ease-in-out infinite;
+}
+
+.affiliation-float-paused {
+  animation-play-state: paused !important;
+}
+
+@keyframes affiliationShineOnce {
+  0% {
+    transform: translate3d(0, 0, 0) skewX(-20deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(420%, 0, 0) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+.affiliation-shine-once {
+  opacity: 0;
+  animation: affiliationShineOnce 1.15s cubic-bezier(0.22, 1, 0.36, 1) 1.35s 1 forwards;
+}
+
 /* Mobile performance: disable film-grain & continuous decorative animations below 768px */
 @media (max-width: 767px) {
   .film-grain {

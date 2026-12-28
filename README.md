@@ -75,6 +75,8 @@
   Edit [`src/data/courses.ts`](src/data/courses.ts).
 - **Placement Partners (Major Clients, Mechanical & Civil):**  
   Edit [`src/data/placementPartners.ts`](src/data/placementPartners.ts).
+- **Alumni Profiles:**  
+  Edit [`src/data/alumni.ts`](src/data/alumni.ts) (see [Adding an alumnus](#adding-an-alumnus) below).
 - **Workshops (Upcoming & Past):**  
   Edit [`src/data/workshops.ts`](src/data/workshops.ts).
 - **Gallery Images:**  
@@ -83,6 +85,21 @@
   Replace the clearly marked placeholders in [`src/data/statsAndTestimonials.ts`](src/data/statsAndTestimonials.ts).
 - **"Ask Creative AI" FAQ Knowledge Base:**  
   Update responses in [`src/data/aiKnowledgeBase.ts`](src/data/aiKnowledgeBase.ts) or point `VITE_AI_API_ENDPOINT` to a real LLM backend.
+
+---
+
+## Adding an alumnus
+
+1. **Confirm permission first:** Only add people who gave permission. Set `consent: true` (entries without `consent: true` are never displayed).
+2. **Prepare the photo (optional):**
+   - Place the portrait image inside `/public/assets/alumni/` using a lowercase-hyphen filename, for example `firstname-lastname.jpg` (about `600x750`, under `150 KB`).
+   - If no photo is provided or a file is missing, the site automatically shows a monogram circle with the alumnus's initials (and logs a dev warning if a configured filename is missing).
+3. **Add the entry in [`src/data/alumni.ts`](src/data/alumni.ts):**
+   - Uncomment the template inside `ALUMNI` and fill in `id`, `name`, `course` (must match an exact course name in [`src/data/courses.ts`](src/data/courses.ts)), `batchYear`, and `consent: true`.
+   - Optional fields: `currentRole`, `company`, `place`, `photo` (filename such as `'firstname-lastname.jpg'`), `quote`, `linkedin`, and `needsReview`.
+4. **Verify locally:**
+   - Run `npm run dev` and open `/alumni` to check the page and console for any duplicate ID, missing photo, or unknown course warnings.
+   - To preview the layout with 6 clearly labelled sample cards while `ALUMNI` is empty, visit `/alumni?demo=1` in development (`?demo=1` is excluded from the production build).
 
 ---
 

@@ -8,6 +8,7 @@ import {
   PARTNER_SECTION_META,
   PARTNER_SECTION_TABS,
   PLACEMENT_PARTNERS,
+  PLACEMENT_PARTNERS_INTRO,
   PartnerFilterSectionKey,
   PartnerGroupName,
   PlacementPartner,
@@ -28,7 +29,8 @@ const StatCountUpChip: React.FC<{
   target: number;
   label: string;
   reducedMotion: boolean;
-}> = ({ target, label, reducedMotion }) => {
+  suffix?: string;
+}> = ({ target, label, reducedMotion, suffix = '+' }) => {
   const [val, setVal] = useState<number>(reducedMotion ? target : 0);
 
   useEffect(() => {
@@ -54,6 +56,7 @@ const StatCountUpChip: React.FC<{
     <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-white/10 border border-[#29B6FF]/35 text-sm shadow-sm">
       <span className="font-heading text-lg sm:text-xl font-extrabold text-gradient tabular-nums">
         {val}
+        {suffix}
       </span>
       <span className="text-xs sm:text-sm font-medium text-[#DCE6F7]">{label}</span>
     </div>
@@ -254,8 +257,8 @@ const PlacementPartnersPage: React.FC = () => {
                 className="text-gradient"
               />
             </h1>
-            <p className="text-base sm:text-lg text-[#DCE6F7] leading-relaxed max-w-[65ch]">
-              Industries, consultants and design firms Creative Computers works with.
+            <p className="text-base sm:text-[18px] text-[#DCE6F7] leading-relaxed max-w-[720px]">
+              {PLACEMENT_PARTNERS_INTRO}
             </p>
           </div>
 

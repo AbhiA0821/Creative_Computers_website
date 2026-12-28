@@ -8,6 +8,7 @@ import { COURSES } from '@/data/courses';
 import { PAST_WORKSHOPS } from '@/data/pastWorkshops';
 import {
   PARTNER_SECTION_META,
+  PLACEMENT_PARTNERS_INTRO,
   getMajorPreviewPartners,
   getPartnerSectionCounts,
   getPartnerSummaryStats,
@@ -74,7 +75,7 @@ const StatCountUpValue: React.FC<{
   active: boolean;
   delay: number;
   reducedMotion: boolean;
-}> = ({ target, suffix = '', active, delay, reducedMotion }) => {
+}> = ({ target, suffix = '+', active, delay, reducedMotion }) => {
   const [value, setValue] = useState(() => (reducedMotion ? target : 0));
 
   useEffect(() => {
@@ -142,7 +143,7 @@ export const PlacementPartnersStrip: React.FC = () => {
     rawDisplay?: string;
   }> = [
     { label: 'Placement Partners', numericTarget: partnerStats.totalUnique },
-    { label: 'Towns and Cities Covered', numericTarget: partnerStats.totalPlaces },
+    { label: 'Towns and Cities Covered', numericTarget: 25 },
     { label: 'Years of Experience', numericTarget: yearsExperience, suffix: '+' },
     { label: 'Workshops Conducted', numericTarget: PAST_WORKSHOPS.length },
     { label: 'Courses Offered', numericTarget: COURSES.length },
@@ -150,9 +151,12 @@ export const PlacementPartnersStrip: React.FC = () => {
 
   if (hasPlacedMetric) {
     if (Number.isFinite(numericPlaced) && /^\d+$/.test(trimmedPlaced)) {
-      statItems.push({ label: 'Students Placed', numericTarget: numericPlaced });
+      statItems.push({ label: 'Students Placed', numericTarget: numericPlaced, suffix: '+' });
     } else {
-      statItems.push({ label: 'Students Placed', rawDisplay: trimmedPlaced });
+      statItems.push({
+        label: 'Students Placed',
+        rawDisplay: trimmedPlaced.endsWith('+') ? trimmedPlaced : `${trimmedPlaced}+`,
+      });
     }
   }
 
@@ -178,7 +182,9 @@ export const PlacementPartnersStrip: React.FC = () => {
             eyebrow="Placement & Industry Network"
             title="Our Placement"
             highlight="Partners"
-            subtitle="Industries, engineering consultants and design firms we work with across our network."
+            subtitle={PLACEMENT_PARTNERS_INTRO}
+            containerClassName="max-w-3xl"
+            subtitleClassName="text-base sm:text-[18px] leading-relaxed max-w-[720px]"
             theme="dark"
           />
 

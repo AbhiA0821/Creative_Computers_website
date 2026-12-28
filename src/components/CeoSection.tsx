@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { m, useInView, useScroll, useTransform } from 'framer-motion';
-import { ArrowRight, Award, CheckCircle2, Maximize2, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Award, CheckCircle2, MapPin, Maximize2, ShieldCheck } from 'lucide-react';
 import { getCeoProfile } from '@/data/ceoProfile';
 import { LightboxPhoto, PhotoLightbox } from '@/components/PhotoLightbox';
 import { useIsDesktop, useIsTouchDevice, useReducedMotion } from '@/hooks/useReducedMotion';
@@ -365,6 +365,10 @@ export const CeoSection: React.FC<CeoSectionProps> = ({ compact = false }) => {
             )}
 
             <div>
+              <p className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#29B6FF] mb-1">
+                <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>{profile.location}</span>
+              </p>
               {compact ? (
                 <h3 className="font-heading text-xl sm:text-2xl font-extrabold text-white leading-tight">
                   {profile.name}

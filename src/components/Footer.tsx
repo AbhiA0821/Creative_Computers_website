@@ -12,6 +12,19 @@ import {
 import { COURSES } from '@/data/courses';
 import { TRUST_BADGE_TEXT, getFooterAboutSummary } from '@/data/aboutContent';
 
+const FOOTER_QUICK_LINKS = [
+  { label: 'Home', to: '/' },
+  { label: 'About Us', to: '/about' },
+  { label: 'Courses', to: '/courses' },
+  { label: 'Placement Partners', to: '/placement-partners' },
+  { label: 'Alumni', to: '/alumni' },
+  { label: 'Gallery', to: '/gallery' },
+  { label: 'Workshops', to: '/workshops' },
+  { label: 'Online Tests', to: '/online-tests' },
+  { label: 'Contact Us', to: '/contact' },
+  { label: 'Enquiry', to: '/enquiry' },
+] as const;
+
 export const Footer: React.FC = () => {
   const footerSummary = getFooterAboutSummary();
   const infoEmail = getContactEmailById('info');
@@ -54,7 +67,7 @@ export const Footer: React.FC = () => {
       className="relative z-10 border-t border-white/10 dark-section-bg surface-dark text-[#DCE6F7]"
     >
       <div className="site-container py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand Column */}
           <div className="space-y-4">
             <Link to="/">
@@ -82,6 +95,25 @@ export const Footer: React.FC = () => {
                 );
               })}
             </div>
+          </div>
+
+          {/* Explore / Quick Links Column */}
+          <div>
+            <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-white mb-4">
+              Quick Links
+            </h3>
+            <ul className="space-y-2 text-xs sm:text-sm">
+              {FOOTER_QUICK_LINKS.map((item) => (
+                <li key={item.to}>
+                  <Link
+                    to={item.to}
+                    className="text-[#DCE6F7] hover:text-[#29B6FF] transition-colors rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#29B6FF]"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Courses Column */}

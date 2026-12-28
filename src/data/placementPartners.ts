@@ -37,6 +37,9 @@ export interface PartnerSectionMeta {
   subtitle: string;
 }
 
+export const PLACEMENT_PARTNERS_INTRO =
+  'Building Strong & Lasting Professional Relationships with Engineering Colleges, Industries, Engineering Consultants and Design Firms Across India.';
+
 export const PARTNER_SECTION_META: Record<PartnerFilterSectionKey, PartnerSectionMeta> = {
   all: {
     key: 'all',

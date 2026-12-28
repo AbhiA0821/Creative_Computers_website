@@ -73,7 +73,7 @@ function buildGalleryItems(): GalleryItem[] {
         : `${categoryLabel} — ${filename}`;
     const fallbackCaption =
       section === 'awards'
-        ? 'Certificate of appreciation awarded to Raju Kage.\nArchived in Creative Computers certifications collection.'
+        ? 'Certificate of appreciation awarded to Raju .B. Kage.\nArchived in Creative Computers certifications collection.'
         : undefined;
 
     const meta = getImageCaption(publicUrl, fallbackTitle, fallbackCaption);

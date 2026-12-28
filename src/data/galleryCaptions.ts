@@ -16,8 +16,8 @@ export const GALLERY_CAPTIONS: Record<string, ImageCaptionEntry> = {
   '/assets/gallery/company/01.jpeg': {
     title: 'Opening Ceremony of CNC Machine @IEA Building',
     caption:
-      'Opening ceremony beside a blue CNC machine marked "200 3A" with a floral garland.\nPrinted label reads: "Opening Ceremony of CNC Machine @IEA Building By Shri: Raju Kage Sir."',
-    alt: 'Opening Ceremony of CNC Machine @IEA Building By Shri: Raju Kage Sir',
+      'Opening ceremony beside a blue CNC machine marked "200 3A" with a floral garland.\nPrinted label reads: "Opening Ceremony of CNC Machine @IEA Building By Raju .B. Kage."',
+    alt: 'Opening Ceremony of CNC Machine @IEA Building By Raju .B. Kage',
     needsReview: true,
   },
   '/assets/gallery/company/02.jpeg': {
@@ -44,8 +44,8 @@ export const GALLERY_CAPTIONS: Record<string, ImageCaptionEntry> = {
   '/assets/gallery/company/05.jpeg': {
     title: 'JYOTI DX 200 3A CNC Lathe Installation',
     caption:
-      'Raju Kage standing beside the "JYOTI" "DX 200 3A" CNC turning center inside the green-floored hall.\nMachine plaques read "ICHALKARANJI ENGINEERING ASSOCIATION" and "KEIHIN FIE PVT. LTD.".',
-    alt: 'Raju Kage standing beside the JYOTI DX 200 3A CNC lathe controller in the green-floored lab',
+      'Raju .B. Kage standing beside the "JYOTI" "DX 200 3A" CNC turning center inside the green-floored hall.\nMachine plaques read "ICHALKARANJI ENGINEERING ASSOCIATION" and "KEIHIN FIE PVT. LTD.".',
+    alt: 'Raju .B. Kage standing beside the JYOTI DX 200 3A CNC lathe controller in the green-floored lab',
     needsReview: true,
   },
 
@@ -83,8 +83,8 @@ export const GALLERY_CAPTIONS: Record<string, ImageCaptionEntry> = {
   '/assets/gallery/visit/02.jpeg': {
     title: 'Felicitation Ceremony in Auditorium',
     caption:
-      'Two attendees presenting a potted plant while colleagues applaud before a screen.\nPrinted label reads: "Felicitation of Shri: Raju Kage Sir By Biradar Sir".',
-    alt: 'Felicitation of Shri Raju Kage Sir by Biradar Sir in auditorium',
+      'Two attendees presenting a potted plant while colleagues applaud before a screen.\nPrinted label reads: "Felicitation of Raju .B. Kage By Biradar Sir".',
+    alt: 'Felicitation of Raju .B. Kage by Biradar Sir in auditorium',
     needsReview: true,
   },
   '/assets/gallery/visit/03.jpeg': {
@@ -202,29 +202,29 @@ export const GALLERY_CAPTIONS: Record<string, ImageCaptionEntry> = {
   '/assets/workshops/sanjayghodawat-atigrah-2023/cover.jpeg': {
     title: 'Sanjay Ghodawat University Campus Visit',
     caption:
-      'Faculty coordinator standing with Raju Kage on the drive outside "Sanjay Ghodawat University".\nCampus facade with "A Block" and university rooftop lettering appears behind them.',
-    alt: 'Raju Kage standing on the campus entrance plaza at Sanjay Ghodawat University',
+      'Faculty coordinator standing with Raju .B. Kage on the drive outside "Sanjay Ghodawat University".\nCampus facade with "A Block" and university rooftop lettering appears behind them.',
+    alt: 'Raju .B. Kage standing on the campus entrance plaza at Sanjay Ghodawat University',
     needsReview: true,
   },
   '/assets/workshops/sanjayghodawat-atigrah-2023/01.jpeg': {
     title: 'Group Photo Beside CNC Machine at SGU Lab',
     caption:
       'Students and faculty lined up inside the CNC laboratory beside a blue-and-white CNC unit.\nWorkshop session held at Sanjay Ghodawat University in 2023.',
-    alt: 'Workshop participants and Raju Kage lined up beside the CNC turning center at Sanjay Ghodawat University',
+    alt: 'Workshop participants and Raju .B. Kage lined up beside the CNC turning center at Sanjay Ghodawat University',
     needsReview: true,
   },
   '/assets/workshops/sanjayghodawat-atigrah-2023/02.jpeg': {
-    title: 'Faculty & Raju Kage at JYOTI DX 135 CNC Machine',
+    title: 'Faculty & Raju .B. Kage at JYOTI DX 135 CNC Machine',
     caption:
-      'Faculty member and Raju Kage standing beside the "JYOTI" "135" CNC turning center.\nMachine chuck area, keypad controller, and safety labels are shown in the lab.',
-    alt: 'Raju Kage with faculty member beside the JYOTI CNC lathe at Sanjay Ghodawat University',
+      'Faculty member and Raju .B. Kage standing beside the "JYOTI" "135" CNC turning center.\nMachine chuck area, keypad controller, and safety labels are shown in the lab.',
+    alt: 'Raju .B. Kage with faculty member beside the JYOTI CNC lathe at Sanjay Ghodawat University',
     needsReview: true,
   },
   '/assets/workshops/sanjayghodawat-atigrah-2023/03.jpeg': {
-    title: 'Students & Raju Kage Around JYOTI CNC Lathe',
+    title: 'Students & Raju .B. Kage Around JYOTI CNC Lathe',
     caption:
-      'Raju Kage standing with engineering students around the "JYOTI" CNC turning center.\nPractical machine demonstration in the university laboratory.',
-    alt: 'Students standing with Raju Kage beside the JYOTI CNC machine in the university workshop hall',
+      'Raju .B. Kage standing with engineering students around the "JYOTI" CNC turning center.\nPractical machine demonstration in the university laboratory.',
+    alt: 'Students standing with Raju .B. Kage beside the JYOTI CNC machine in the university workshop hall',
     needsReview: true,
   },
   '/assets/workshops/own-cnc-2023/1.jpeg': {
@@ -237,15 +237,15 @@ export const GALLERY_CAPTIONS: Record<string, ImageCaptionEntry> = {
   '/assets/workshops/own-cnc-2023/2.jpeg': {
     title: 'Classroom Lecture in the CNC Training Hall',
     caption:
-      'Raju Kage lecturing while uniformed students write notes inside the green-floored hall.\nClassroom briefing prior to practical CNC machine sessions.',
-    alt: 'Raju Kage lecturing seated students taking notes in the green-floored CNC training hall',
+      'Raju .B. Kage lecturing while uniformed students write notes inside the green-floored hall.\nClassroom briefing prior to practical CNC machine sessions.',
+    alt: 'Raju .B. Kage lecturing seated students taking notes in the green-floored CNC training hall',
     needsReview: true,
   },
   '/assets/workshops/own-cnc-2023/3.jpeg': {
     title: 'Hands-On CNC Controller Demonstration',
     caption:
-      'Raju Kage demonstrating controls to trainees beside the "DX 200 3A" CNC turning machine.\nMachine plaque reads "ICHALKARANJI ENGINEERING ASSOCIATION" / "KEIHIN FIE PVT. LTD.".',
-    alt: 'Raju Kage demonstrating CNC control panel operation to trainees beside the DX 200 3A lathe',
+      'Raju .B. Kage demonstrating controls to trainees beside the "DX 200 3A" CNC turning machine.\nMachine plaque reads "ICHALKARANJI ENGINEERING ASSOCIATION" / "KEIHIN FIE PVT. LTD.".',
+    alt: 'Raju .B. Kage demonstrating CNC control panel operation to trainees beside the DX 200 3A lathe',
     needsReview: true,
   },
   '/assets/workshops/own-cnc-2023/4.jpeg': {
@@ -274,15 +274,15 @@ export const GALLERY_CAPTIONS: Record<string, ImageCaptionEntry> = {
   '/assets/gallery/certifications/1..jpeg': {
     title: 'Diploma in Export Management — IIITBM Bangalore',
     caption:
-      'Diploma in Export Management awarded to "Raju Babu Kage" ("First" class).\n"Indian Institute of International Trade and Business Management", 2004.',
-    alt: 'Diploma in Export Management certificate awarded to Raju Babu Kage by Indian Institute of International Trade and Business Management',
+      'Diploma in Export Management awarded to "Raju .B. Kage" ("First" class).\n"Indian Institute of International Trade and Business Management", 2004.',
+    alt: 'Diploma in Export Management certificate awarded to Raju .B. Kage by Indian Institute of International Trade and Business Management',
     needsReview: true,
   },
   '/assets/gallery/certifications/2.jpeg': {
     title: 'Founder Member Certificate — Giants International',
     caption:
-      '"Giants International" admits "Raju Kage" — "Giants Group of Kabnoor".\nFounder member certificate dated "21 day of July, 2002" (Nana Chudasama).',
-    alt: 'Giants International founder member certificate admitting Raju Kage to Giants Group of Kabnoor dated 21 July 2002',
+      '"Giants International" admits "Raju .B. Kage" — "Giants Group of Kabnoor".\nFounder member certificate dated "21 day of July, 2002" (Nana Chudasama).',
+    alt: 'Giants International founder member certificate admitting Raju .B. Kage to Giants Group of Kabnoor dated 21 July 2002',
     needsReview: true,
   },
   '/assets/gallery/certifications/3.jpeg': {
@@ -295,8 +295,8 @@ export const GALLERY_CAPTIONS: Record<string, ImageCaptionEntry> = {
   '/assets/gallery/certifications/4.jpeg': {
     title: "German Language Course Certificate — D.K.T.E. Society's TEI",
     caption:
-      '"GERMAN LANGUAGE COURSE" certificate to "RAJU BABU KAGE" (TEQIP).\nD.K.T.E. Ichalkaranji, "23rd Jan 2006" to "31st Mar. 2006" ("1st April 2006.").',
-    alt: "German Language Course certificate awarded to Raju Babu Kage at D.K.T.E. Society's Textile and Engineering Institute, Ichalkaranji",
+      '"GERMAN LANGUAGE COURSE" certificate to "Raju .B. Kage" (TEQIP).\nD.K.T.E. Ichalkaranji, "23rd Jan 2006" to "31st Mar. 2006" ("1st April 2006.").',
+    alt: "German Language Course certificate awarded to Raju .B. Kage at D.K.T.E. Society's Textile and Engineering Institute, Ichalkaranji",
     needsReview: true,
   },
   '/assets/gallery/certifications/5.jpeg': {

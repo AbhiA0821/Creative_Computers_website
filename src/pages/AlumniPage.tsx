@@ -373,7 +373,7 @@ const AlumniPage: React.FC = () => {
                   {/* Search Box */}
                   <div className={`relative ${searchColSpanClass}`}>
                     <label htmlFor="alumni-search" className="sr-only">
-                      Search alumni by name, company, or course
+                      Search alumni by name, role, company, place, or course
                     </label>
                     <Search
                       className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#0B5FB5]"
@@ -387,7 +387,7 @@ const AlumniPage: React.FC = () => {
                         hasInteractedRef.current = true;
                         setSearchQuery(e.target.value);
                       }}
-                      placeholder="Search by name, company, or course..."
+                      placeholder="Search by name, role, company, or place..."
                       className={`${controlClass} pl-9 pr-8`}
                     />
                     {searchQuery && (

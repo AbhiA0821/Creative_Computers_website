@@ -12,6 +12,8 @@ import { collectUniquePublicPaths, warnDevOnce } from '@/utils/assetRegistry';
 export interface AlumniEntry {
   id: string;
   name: string;
+  /** Optional folder name under /public/assets/alumni/ or /public/assets/alumini/ for Info.txt matching */
+  folder?: string;
   /** Must match an exact course name in src/data/courses.ts when provided */
   course?: string;
   batchYear?: number;
@@ -35,6 +37,9 @@ export interface ResolvedAlumnus extends AlumniEntry {
 /**
  * Add only people who gave permission. Set consent to true. Photos go in /public/assets/alumni/ as lowercase-hyphen names, for example firstname-lastname.jpg (about 600x750, under 150 KB).
  *
+ * Or create a folder under /public/assets/alumni/<Person Name>/ containing a photo and an `Info.txt` file
+ * with one `Key: value` per line (Name, Role, Company, Place, Course, Batch, Quote, LinkedIn, Consent).
+ *
  * Template — uncomment and fill in verified details to add an alumnus:
  * {
  *   id: 'firstname-lastname-2024',
@@ -54,6 +59,7 @@ export interface ResolvedAlumnus extends AlumniEntry {
 export const ALUMNI: AlumniEntry[] = [
   {
     id: 'sanket-s-kumhojkar',
+    folder: 'Sanket s Kumhojkar',
     name: 'Sanket S. Kumhojkar',
     currentRole: 'Deputy Manager — Engine Design',
     company: 'R&D, Hero MotoCorp Ltd.',
@@ -68,7 +74,16 @@ const alumniPhotoModules = import.meta.glob(
   '/public/assets/{alumni,alumini}/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}'
 );
 
-const { relativeMap: ALUMNI_RELATIVE_PHOTO_MAP, basenameMap: ALUMNI_BASENAME_PHOTO_MAP } = (() => {
+const alumniInfoModules = import.meta.glob(
+  '/public/assets/{alumni,alumini}/**/*.txt',
+  { query: '?raw', import: 'default', eager: true }
+) as Record<string, string>;
+
+const {
+  relativeMap: ALUMNI_RELATIVE_PHOTO_MAP,
+  basenameMap: ALUMNI_BASENAME_PHOTO_MAP,
+  folderMap: ALUMNI_FOLDER_PHOTO_MAP,
+} = (() => {
   const uniquePaths = collectUniquePublicPaths(
     alumniPhotoModules,
     (publicUrl) => /^\/assets\/(?:alumni|alumini)\/(.+)$/i.test(publicUrl),
@@ -76,20 +91,120 @@ const { relativeMap: ALUMNI_RELATIVE_PHOTO_MAP, basenameMap: ALUMNI_BASENAME_PHO
   );
   const relativeMap = new Map<string, string>();
   const basenameMap = new Map<string, string>();
+  const folderMap = new Map<string, string>();
   for (const publicUrl of uniquePaths) {
     const match = publicUrl.match(/^\/assets\/(?:alumni|alumini)\/(.+)$/i);
     if (!match) continue;
     const relPath = match[1].toLowerCase();
     relativeMap.set(relPath, publicUrl);
-    const filename = relPath.split('/').pop();
+    const parts = relPath.split('/');
+    if (parts.length > 1) {
+      const folderKey = parts[0];
+      if (!folderMap.has(folderKey)) {
+        folderMap.set(folderKey, publicUrl);
+      }
+    }
+    const filename = parts[parts.length - 1];
     if (filename && !basenameMap.has(filename)) {
       basenameMap.set(filename, publicUrl);
     }
   }
-  return { relativeMap, basenameMap };
+  return { relativeMap, basenameMap, folderMap };
 })();
 
 const KNOWN_COURSE_NAMES = new Set<string>(COURSES.map((c) => c.name));
+
+function toAlumniSlug(value: string): string {
+  return value
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function parseStructuredInfoTxt(rawText: string, folderName: string): AlumniEntry | null {
+  const fields = new Map<string, string>();
+
+  for (const line of rawText.split(/\r?\n/)) {
+    const match = line.match(/^\s*([A-Za-z][A-Za-z\s_-]*?)\s*:\s*(.*)$/);
+    if (!match) continue;
+    const key = match[1].trim().toLowerCase().replace(/[\s_-]+/g, '');
+    const value = match[2].trim();
+    if (
+      key === 'name' ||
+      key === 'role' ||
+      key === 'currentrole' ||
+      key === 'company' ||
+      key === 'place' ||
+      key === 'course' ||
+      key === 'batch' ||
+      key === 'batchyear' ||
+      key === 'quote' ||
+      key === 'linkedin' ||
+      key === 'consent' ||
+      key === 'photo'
+    ) {
+      fields.set(key, value);
+    }
+  }
+
+  // Ignore unformatted notes (e.g. plain multi-line text without Key: value format)
+  if (!fields.has('name') && !fields.has('consent')) {
+    return null;
+  }
+
+  const clean = (k: string): string | undefined => {
+    const val = fields.get(k)?.trim();
+    return val ? val : undefined;
+  };
+
+  const name = clean('name') ?? folderName.trim();
+  if (!name) return null;
+
+  const batchStr = clean('batch') ?? clean('batchyear');
+  const parsedBatch = batchStr && /^\d{4}$/.test(batchStr) ? Number(batchStr) : undefined;
+  const consentVal = (clean('consent') ?? '').toLowerCase();
+
+  return {
+    id: toAlumniSlug(folderName),
+    folder: folderName,
+    name,
+    currentRole: clean('role') ?? clean('currentrole'),
+    company: clean('company'),
+    place: clean('place'),
+    course: clean('course'),
+    batchYear: parsedBatch,
+    quote: clean('quote'),
+    linkedin: clean('linkedin'),
+    photo: clean('photo'),
+    consent: consentVal === 'true',
+    needsReview: true,
+  };
+}
+
+function getFolderInfoEntries(): Map<string, AlumniEntry> {
+  const folderEntries = new Map<string, AlumniEntry>();
+  const sortedKeys = Object.keys(alumniInfoModules).sort((a, b) =>
+    a.localeCompare(b, undefined, { numeric: true })
+  );
+
+  for (const key of sortedKeys) {
+    const normalized = key.replace(/^\/public/, '');
+    const match = normalized.match(/^\/assets\/(?:alumni|alumini)\/([^/]+)\/info\.txt$/i);
+    if (!match) continue;
+
+    const folderName = match[1];
+    const folderKey = folderName.trim().toLowerCase();
+    if (folderEntries.has(folderKey)) continue;
+
+    const parsed = parseStructuredInfoTxt(alumniInfoModules[key] ?? '', folderName);
+    if (parsed) {
+      folderEntries.set(folderKey, parsed);
+    }
+  }
+
+  return folderEntries;
+}
 
 export function getAlumniInitials(name: string): string {
   const words = name
@@ -101,27 +216,41 @@ export function getAlumniInitials(name: string): string {
   return `${words[0][0]}${words[words.length - 1][0]}`.toUpperCase();
 }
 
-function resolvePhotoByFilename(photo: string | undefined, alumnusId: string): string | undefined {
-  const raw = photo?.trim();
-  if (!raw) return undefined;
-  const normalized = raw
-    .replace(/^\/?assets\/(?:alumni|alumini)\//i, '')
-    .replace(/^\/+/, '')
-    .toLowerCase();
-  if (!normalized) return undefined;
-
-  const found =
-    ALUMNI_RELATIVE_PHOTO_MAP.get(normalized) ??
-    ALUMNI_BASENAME_PHOTO_MAP.get(normalized.split('/').pop() ?? '');
-
-  if (!found) {
-    warnDevOnce(
-      'alumni-missing-photo',
-      `[alumni] Missing photo "${raw}" in /public/assets/alumni/ for alumnus "${alumnusId}". Showing monogram initials instead.`
-    );
-    return undefined;
+function resolveAlumnusPhoto(entry: AlumniEntry, cleanId: string): string | undefined {
+  const raw = entry.photo?.trim();
+  if (raw) {
+    const normalized = raw
+      .replace(/^\/?assets\/(?:alumni|alumini)\//i, '')
+      .replace(/^\/+/, '')
+      .toLowerCase();
+    if (normalized) {
+      const found =
+        ALUMNI_RELATIVE_PHOTO_MAP.get(normalized) ??
+        ALUMNI_BASENAME_PHOTO_MAP.get(normalized.split('/').pop() ?? '');
+      if (found) return found;
+      if (entry.consent) {
+        warnDevOnce(
+          `alumni-missing-photo:${cleanId}`,
+          `[alumni] Missing photo "${raw}" in /public/assets/alumni/ for alumnus "${cleanId}". Showing monogram initials instead.`
+        );
+      }
+      return undefined;
+    }
   }
-  return found;
+
+  const folderKey = entry.folder?.trim().toLowerCase();
+  if (folderKey) {
+    const folderPhoto = ALUMNI_FOLDER_PHOTO_MAP.get(folderKey);
+    if (folderPhoto) return folderPhoto;
+    if (entry.consent) {
+      warnDevOnce(
+        `alumni-missing-folder-photo:${cleanId}`,
+        `[alumni] No photo file found in folder "${entry.folder}" for "${entry.name}". Showing monogram initials instead.`
+      );
+    }
+  }
+
+  return undefined;
 }
 
 function getDevDemoAlumni(): ResolvedAlumnus[] {
@@ -199,9 +328,36 @@ function getDevDemoAlumni(): ResolvedAlumnus[] {
 
 export function getVisibleAlumni(options?: { demo?: boolean }): ResolvedAlumnus[] {
   const seenIds = new Set<string>();
+  const seenNames = new Set<string>();
   const resolved: ResolvedAlumnus[] = [];
 
-  for (const entry of ALUMNI) {
+  const folderEntries = getFolderInfoEntries();
+  const consumedFolders = new Set<string>();
+  const combinedEntries: AlumniEntry[] = [];
+
+  for (const staticEntry of ALUMNI) {
+    const folderKey = staticEntry.folder?.trim().toLowerCase();
+    const override = folderKey ? folderEntries.get(folderKey) : undefined;
+    if (override && folderKey) {
+      consumedFolders.add(folderKey);
+      combinedEntries.push({
+        ...staticEntry,
+        ...override,
+        id: staticEntry.id.trim() || override.id,
+        photo: override.photo ?? staticEntry.photo,
+      });
+    } else {
+      combinedEntries.push(staticEntry);
+    }
+  }
+
+  for (const [folderKey, folderEntry] of folderEntries.entries()) {
+    if (!consumedFolders.has(folderKey)) {
+      combinedEntries.push(folderEntry);
+    }
+  }
+
+  for (const entry of combinedEntries) {
     const cleanId = entry.id.trim();
     if (!cleanId) {
       warnDevOnce('alumni-empty-id', '[alumni] Entry with empty id ignored.');
@@ -217,14 +373,24 @@ export function getVisibleAlumni(options?: { demo?: boolean }): ResolvedAlumnus[
     }
     seenIds.add(cleanId);
 
+    const normalizedName = entry.name.trim().toLowerCase();
+    if (normalizedName && seenNames.has(normalizedName)) {
+      warnDevOnce(
+        `alumni-duplicate-person:${cleanId}`,
+        `[alumni] Duplicate alumnus "${entry.name}" (${cleanId}) ignored.`
+      );
+      continue;
+    }
+    if (normalizedName) seenNames.add(normalizedName);
+
     if (entry.course && !KNOWN_COURSE_NAMES.has(entry.course)) {
       warnDevOnce(
-        'alumni-unknown-course',
+        `alumni-unknown-course:${cleanId}`,
         `[alumni] Unknown course "${entry.course}" for alumnus "${cleanId}". Must match an exact course name in courses.ts.`
       );
     }
 
-    const resolvedPhotoSrc = resolvePhotoByFilename(entry.photo, cleanId);
+    const resolvedPhotoSrc = resolveAlumnusPhoto(entry, cleanId);
 
     if (entry.consent !== true) {
       continue;

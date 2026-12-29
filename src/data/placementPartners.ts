@@ -295,6 +295,12 @@ const RAW_PARTNERS: PlacementPartnerInput[] = [
     place: 'Ichalkaranji',
     sections: ['mechanical'],
   },
+  {
+    name: 'New Sai Fiber',
+    place: 'Miraj',
+    sections: ['mechanical'],
+    needsReview: true,
+  },
 
   /* ─── CIVIL (Architects, Engineers, Builders & Interior Designers) ─── */
   {

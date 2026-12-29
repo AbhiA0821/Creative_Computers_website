@@ -256,6 +256,7 @@ export function queryCreativeAiKnowledgeBase(input: string): AiReply {
           const meta = [
             a.currentRole,
             a.company,
+            a.place,
             a.course,
             typeof a.batchYear === 'number' ? `Batch of ${a.batchYear}` : '',
           ]

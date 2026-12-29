@@ -269,7 +269,7 @@ const PlacementPartnersPage: React.FC = () => {
               reducedMotion={reducedMotion}
             />
             <StatCountUpChip
-              target={stats.totalPlaces}
+              target={25}
               label="Places"
               reducedMotion={reducedMotion}
             />

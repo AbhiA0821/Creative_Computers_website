@@ -582,6 +582,15 @@ button:focus:not(:focus-visible),
   animation: affiliationShineOnce 1.15s cubic-bezier(0.22, 1, 0.36, 1) 1.35s 1 forwards;
 }
 
+@keyframes bannerProgressFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 /* Mobile performance: disable film-grain & continuous decorative animations below 768px */
 @media (max-width: 767px) {
   .film-grain {

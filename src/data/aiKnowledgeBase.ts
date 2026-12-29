@@ -53,6 +53,8 @@ export function queryCreativeAiKnowledgeBase(input: string): AiReply {
   if (
     q.includes('ceo') ||
     q.includes('founder') ||
+    q.includes('rajeevvo') ||
+    q.includes('rajeev') ||
     q.includes('raju') ||
     q.includes('kage') ||
     q.includes('owner') ||

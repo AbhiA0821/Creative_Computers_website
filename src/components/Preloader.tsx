@@ -6,8 +6,7 @@ import { useIsDesktop, useReducedMotion } from '@/hooks/useReducedMotion';
 import { MOTION_DURATION, MOTION_EASE } from '@/motion';
 import { collectUniquePublicPaths, warnDevOnce } from '@/utils/assetRegistry';
 
-const WELCOME_SESSION_KEY = 'cc-welcome-seen';
-const WELCOME_AUTO_CLOSE_MS = 3500;
+const WELCOME_AUTO_CLOSE_MS = 5000;
 const GEAR_FALLBACK_DELAY_MS = 1000;
 const MAX_BANNER_BYTES = 400 * 1024;
 
@@ -40,27 +39,10 @@ function isExcludedPath(pathname: string): boolean {
   );
 }
 
-function readSessionSeen(): boolean {
-  try {
-    return sessionStorage.getItem(WELCOME_SESSION_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
-
-function writeSessionSeen(): void {
-  try {
-    sessionStorage.setItem(WELCOME_SESSION_KEY, '1');
-  } catch {
-    // Ignore storage quota or restricted storage errors
-  }
-}
-
 function shouldShowInitialWelcome(): boolean {
   if (typeof window === 'undefined') return false;
   if (typeof navigator !== 'undefined' && navigator.webdriver === true) return false;
   if (isExcludedPath(window.location.pathname)) return false;
-  if (readSessionSeen()) return false;
   return true;
 }
 
@@ -84,7 +66,6 @@ export const Preloader: React.FC = () => {
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
   const dismiss = useCallback(() => {
-    writeSessionSeen();
     setVisible(false);
   }, []);
 
@@ -228,31 +209,18 @@ export const Preloader: React.FC = () => {
             transition: { duration: 0.45, ease: MOTION_EASE },
           }}
           onClick={dismiss}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center p-6 overflow-hidden hero-gradient-bg text-white cursor-pointer select-none"
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center p-3 sm:p-6 overflow-hidden hero-gradient-bg text-white cursor-pointer select-none"
         >
-          {/* Full-screen banner image with object-fit: cover + navy gradient scrim */}
-          {showBannerImg && (
-            <img
-              src={activeBannerUrl}
-              alt="Creative Computers Welcome Banner"
-              onLoad={() => setImgStatus('loaded')}
-              onError={() => setImgStatus('error')}
-              decoding="async"
-              {...({ fetchpriority: 'high' } as Record<string, string>)}
-              className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
-            />
-          )}
-
-          {/* Navy gradient overlay for text readability */}
+          {/* Subtle ambient radial glow behind half-screen banner */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#061230]/85 via-[#061230]/75 to-[#061230]/92"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(41,182,255,0.16)_0%,rgba(6,18,48,0.45)_55%,rgba(6,18,48,0.92)_100%)]"
           />
 
           {/* Top-right Skip option */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="absolute top-5 right-5 sm:top-7 sm:right-8 z-20"
+            className="absolute top-4 right-4 sm:top-7 sm:right-8 z-20"
           >
             <button
               ref={skipButtonRef}
@@ -264,11 +232,41 @@ export const Preloader: React.FC = () => {
             </button>
           </div>
 
-          {/* Center Content */}
+          {/* Center Large Screen-Fitted Banner Showcase + Welcome Text */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative z-10 max-w-2xl w-full flex flex-col items-center text-center space-y-5 cursor-default"
+            className="relative z-10 max-w-[min(95vw,1380px)] w-full flex flex-col items-center text-center space-y-3 sm:space-y-4 cursor-default"
           >
+            {showBannerImg ? (
+              <m.div
+                initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 16 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ duration: MOTION_DURATION.reveal, ease: MOTION_EASE }}
+                className="relative w-full rounded-2xl overflow-hidden border border-[#29B6FF]/45 bg-[#061230] shadow-[0_24px_64px_rgba(2,8,23,0.75)]"
+              >
+                <img
+                  src={activeBannerUrl}
+                  alt="Creative Computers Welcome Banner"
+                  onLoad={() => setImgStatus('loaded')}
+                  onError={() => setImgStatus('error')}
+                  decoding="async"
+                  {...({ fetchpriority: 'high' } as Record<string, string>)}
+                  className="w-full h-auto max-h-[62vh] object-contain mx-auto block"
+                />
+                {!reducedMotion && (
+                  <div aria-hidden="true" className="h-1 w-full bg-[#061230]">
+                    <m.div
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: 1 }}
+                      transition={{ duration: WELCOME_AUTO_CLOSE_MS / 1000, ease: 'linear' }}
+                      style={{ transformOrigin: '0% 50%' }}
+                      className="h-full w-full bg-gradient-to-r from-[#29B6FF] via-[#0B5FB5] to-[#D8403C]"
+                    />
+                  </div>
+                )}
+              </m.div>
+            ) : null}
+
             {/* Fallback brand mark when no banner image exists, or gear mark if image takes >1s */}
             {(!showBannerImg || showGearFallback) && (
               <m.div
@@ -284,13 +282,17 @@ export const Preloader: React.FC = () => {
               </m.div>
             )}
 
-            <div className="space-y-3 flex flex-col items-center">
+            <div className="space-y-2 sm:space-y-2.5 flex flex-col items-center">
               <m.h1
                 id="welcome-banner-heading"
                 initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: MOTION_DURATION.reveal, ease: MOTION_EASE }}
-                className="font-heading font-extrabold text-3xl sm:text-5xl text-white tracking-tight leading-tight drop-shadow-[0_4px_20px_rgba(6,18,48,0.7)]"
+                transition={{
+                  duration: MOTION_DURATION.reveal,
+                  delay: reducedMotion ? 0 : 0.1,
+                  ease: MOTION_EASE,
+                }}
+                className="font-heading font-extrabold text-2xl sm:text-4xl text-white tracking-tight leading-tight drop-shadow-[0_4px_20px_rgba(6,18,48,0.7)]"
               >
                 Welcome to{' '}
                 <span className="text-gradient">Creative Computers</span>
@@ -301,10 +303,10 @@ export const Preloader: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
                   duration: MOTION_DURATION.micro,
-                  delay: reducedMotion ? 0 : 0.14,
+                  delay: reducedMotion ? 0 : 0.22,
                   ease: MOTION_EASE,
                 }}
-                className="text-sm sm:text-lg font-semibold uppercase tracking-[0.14em] text-[#7FD8FF]"
+                className="text-xs sm:text-base font-semibold uppercase tracking-[0.14em] text-[#7FD8FF]"
               >
                 Master in Training &amp; Placement
               </m.p>
@@ -316,7 +318,7 @@ export const Preloader: React.FC = () => {
                 animate={reducedMotion ? { opacity: 1 } : { scaleX: 1, opacity: 1 }}
                 transition={{
                   duration: MOTION_DURATION.reveal,
-                  delay: reducedMotion ? 0 : 0.28,
+                  delay: reducedMotion ? 0 : 0.34,
                   ease: MOTION_EASE,
                 }}
                 style={{ transformOrigin: '50% 50%' }}
@@ -329,10 +331,10 @@ export const Preloader: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{
                 duration: MOTION_DURATION.micro,
-                delay: reducedMotion ? 0 : 0.36,
+                delay: reducedMotion ? 0 : 0.42,
                 ease: MOTION_EASE,
               }}
-              className="pt-2"
+              className="pt-1"
             >
               <button
                 ref={enterButtonRef}

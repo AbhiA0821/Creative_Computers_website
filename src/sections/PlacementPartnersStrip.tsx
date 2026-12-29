@@ -5,7 +5,6 @@ import { Link } from 'react-router-dom';
 import { SectionHeading } from '@/components/SectionHeading';
 import { STUDENTS_PLACED, getYearsOfExperience } from '@/config/siteConfig';
 import { COURSES } from '@/data/courses';
-import { PAST_WORKSHOPS } from '@/data/pastWorkshops';
 import {
   PARTNER_SECTION_META,
   PLACEMENT_PARTNERS_INTRO,
@@ -145,7 +144,7 @@ export const PlacementPartnersStrip: React.FC = () => {
     { label: 'Placement Partners', numericTarget: partnerStats.totalUnique },
     { label: 'Towns and Cities Covered', numericTarget: 25 },
     { label: 'Years of Experience', numericTarget: yearsExperience, suffix: '+' },
-    { label: 'Workshops Conducted', numericTarget: PAST_WORKSHOPS.length },
+    { label: 'Workshops Conducted', numericTarget: 40 },
     { label: 'Courses Offered', numericTarget: COURSES.length },
   ];
 

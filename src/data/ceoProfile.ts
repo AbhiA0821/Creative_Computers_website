@@ -113,7 +113,7 @@ export function getCeoProfile(): CeoProfile {
   const years = getYearsOfExperience();
 
   return {
-    name: 'Raju .B. Kage',
+    name: 'Rajeevvo .B. Kage',
     location: 'Ichalkaranji',
     title: 'CEO, Creative Computers',
     membership: 'Member of Ichalkaranji Engineering Association (IEA)',
@@ -122,7 +122,7 @@ export function getCeoProfile(): CeoProfile {
     portrait: chosenPortraitUrl,
     portraitFilename: chosenPortraitFilename,
     portraitWidth: 1055,
-    portraitHeight: 1491,
+    portraitHeight: 1490,
     portraitAvailable: Boolean(chosenPortraitUrl),
     photos: extraCeoPhotos,
     stats: [
@@ -145,7 +145,7 @@ export function getCeoProfile(): CeoProfile {
         label: 'Founded in Ichalkaranji',
       },
     ],
-    intro: `Raju .B. Kage is the CEO of Creative Computers and a Member of the Ichalkaranji Engineering Association (IEA), bringing 30+ years of Industrial Experience alongside ${years}+ years leading the Institute since ${FOUNDED_YEAR}. A Mechanical Engineering graduate from K.L.E. Chikodi who served as Design Engineer at Krystal Elmech, Ichalkaranji and studied Import & Export Management at I.I.I.T. Bangalore, he specializes in industrial CNC/VMC consultancy, corporate training, and student placement.`,
+    intro: `Rajeevvo .B. Kage is the CEO of Creative Computers and a Member of the Ichalkaranji Engineering Association (IEA), bringing 30+ years of Industrial Experience alongside ${years}+ years leading the Institute since ${FOUNDED_YEAR}. A Mechanical Engineering graduate from K.L.E. Chikodi who served as Design Engineer at Krystal Elmech, Ichalkaranji and studied Import & Export Management at I.I.I.T. Bangalore, he specializes in industrial CNC/VMC consultancy, corporate training, and student placement.`,
     timeline: [
       {
         period: '1992',

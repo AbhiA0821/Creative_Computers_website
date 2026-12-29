@@ -184,6 +184,23 @@ const RAW_WORKSHOPS: PastWorkshopEntry[] = [
     needsReview: true,
   }),
   buildEntry({
+    id: 'Entrepreneurship Development and Guidence Program -2015-16',
+    title: 'Entrepreneurship Development and Guidance Training Programme (2015–16)',
+    collegeOrOrganization: 'District Industries Centre, Kolhapur',
+    place: 'Kolhapur',
+    date: '2015–16',
+    topic: 'Entrepreneurship Development',
+    description:
+      'Entrepreneurship Development and Guidance Training Programme under the Special Component Scheme (2015–16), organised by the District Industries Centre, Kolhapur.',
+    highlights: [
+      'Special Component Scheme (2015–16)',
+      'Organised by the District Industries Centre, Kolhapur',
+      'Technical & entrepreneurship guidance on CAD/CAM and CNC/VMC',
+    ],
+    featured: true,
+    needsReview: false,
+  }),
+  buildEntry({
     id: 'ichalkaranhi-eng-ssociation',
     title: 'Training Workshop at Ichalkaranji Engineering Association',
     collegeOrOrganization: 'Ichalkaranji Engineering Association',

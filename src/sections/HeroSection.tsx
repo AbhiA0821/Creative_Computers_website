@@ -67,52 +67,54 @@ const CompanyBrandHeading: React.FC<{ reducedMotion: boolean }> = ({ reducedMoti
 
   return (
     <div className="space-y-1.5">
-      <h1
-        aria-label="CREATIVE COMPUTERS"
-        className="font-heading font-extrabold tracking-tight text-white text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[0.98]"
-      >
-        {reducedMotion || settled ? (
-          <span>CREATIVE COMPUTERS</span>
-        ) : (
-          <span aria-hidden="true" className="inline-flex flex-wrap gap-x-[0.28em] gap-y-0.5">
-            {COMPANY_WORDS.map((word) => (
-              <span key={word} className="inline-block whitespace-nowrap">
-                {word.split('').map((ch) => {
-                  const idx = charCounter++;
-                  return (
-                    <m.span
-                      key={`${word}-${idx}`}
-                      initial={{ opacity: 0, y: 12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{
-                        duration: 0.45,
-                        delay: idx * 0.036,
-                        ease: MOTION_EASE,
-                      }}
-                      className="inline-block"
-                    >
-                      {ch}
-                    </m.span>
-                  );
-                })}
-              </span>
-            ))}
-          </span>
-        )}
-      </h1>
+      <div className="inline-block max-w-full space-y-1.5">
+        <h1
+          aria-label="CREATIVE COMPUTERS"
+          className="font-heading font-extrabold tracking-tight text-white text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[0.98]"
+        >
+          {reducedMotion || settled ? (
+            <span>CREATIVE COMPUTERS</span>
+          ) : (
+            <span aria-hidden="true" className="inline-flex flex-wrap gap-x-[0.28em] gap-y-0.5">
+              {COMPANY_WORDS.map((word) => (
+                <span key={word} className="inline-block whitespace-nowrap">
+                  {word.split('').map((ch) => {
+                    const idx = charCounter++;
+                    return (
+                      <m.span
+                        key={`${word}-${idx}`}
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                          duration: 0.45,
+                          delay: idx * 0.036,
+                          ease: MOTION_EASE,
+                        }}
+                        className="inline-block"
+                      >
+                        {ch}
+                      </m.span>
+                    );
+                  })}
+                </span>
+              ))}
+            </span>
+          )}
+        </h1>
 
-      <m.div
-        initial={reducedMotion ? { scaleX: 1, opacity: 1 } : { scaleX: 0, opacity: 0.9 }}
-        animate={{ scaleX: 1, opacity: 1 }}
-        transition={{
-          duration: reducedMotion ? 0 : 0.42,
-          delay: reducedMotion ? 0 : 0.56,
-          ease: MOTION_EASE,
-        }}
-        style={{ transformOrigin: '0% 50%' }}
-        className="h-[3px] w-28 sm:w-36 rounded-full bg-[#D8403C]"
-        aria-hidden="true"
-      />
+        <m.div
+          initial={reducedMotion ? { scaleX: 1, opacity: 1 } : { scaleX: 0, opacity: 0.9 }}
+          animate={{ scaleX: 1, opacity: 1 }}
+          transition={{
+            duration: reducedMotion ? 0 : 0.42,
+            delay: reducedMotion ? 0 : 0.56,
+            ease: MOTION_EASE,
+          }}
+          style={{ transformOrigin: '0% 50%' }}
+          className="h-[3px] w-full rounded-full bg-[#D8403C]"
+          aria-hidden="true"
+        />
+      </div>
 
       <m.p
         initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}

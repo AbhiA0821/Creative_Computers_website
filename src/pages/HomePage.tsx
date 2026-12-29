@@ -1,5 +1,6 @@
 import React from 'react';
 import { HeroSection } from '@/sections/HeroSection';
+import { HomeBannerSlider } from '@/components/HomeBannerSlider';
 import { PlacementPartnersStrip } from '@/sections/PlacementPartnersStrip';
 import { CoursesSection } from '@/sections/CoursesSection';
 import { CeoSection } from '@/components/CeoSection';
@@ -11,7 +12,10 @@ const HomePage: React.FC = () => {
       {/* 1. Compact Hero */}
       <HeroSection />
 
-      {/* 2. Placement & Industry Network (continues navy surface directly from hero) */}
+      {/* 2. Featured Home Banners Slider */}
+      <HomeBannerSlider />
+
+      {/* 3. Placement & Industry Network (continues navy surface directly from hero) */}
       <PlacementPartnersStrip />
 
       {/* 3. Featured Engineering Courses (3 cards) */}

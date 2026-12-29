@@ -20,7 +20,7 @@ export interface AlumniEntry {
   currentRole?: string;
   company?: string;
   place?: string;
-  /** Filename inside /public/assets/alumni/ or subpath such as 'Sanket s Kumhojkar/Photo.jpeg' */
+  /** Filename inside /public/assets/alumni/ or subpath such as 'Sanket s Kumbhojkar/Photo.jpeg' */
   photo?: string;
   quote?: string;
   linkedin?: string;
@@ -58,13 +58,13 @@ export interface ResolvedAlumnus extends AlumniEntry {
  */
 export const ALUMNI: AlumniEntry[] = [
   {
-    id: 'sanket-s-kumhojkar',
-    folder: 'Sanket s Kumhojkar',
-    name: 'Sanket S. Kumhojkar',
+    id: 'sanket-s-kumbhojkar',
+    folder: 'Sanket s Kumbhojkar',
+    name: 'Sanket S. Kumbhojkar',
     currentRole: 'Deputy Manager — Engine Design',
     company: 'R&D, Hero MotoCorp Ltd.',
     place: 'Jaipur',
-    photo: 'Sanket s Kumhojkar/Photo.jpeg',
+    photo: 'Sanket s Kumbhojkar/Photo.jpeg',
     consent: true,
     needsReview: true,
   },

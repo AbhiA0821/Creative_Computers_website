@@ -218,6 +218,8 @@ export function queryCreativeAiKnowledgeBase(input: string): AiReply {
     q.includes('ghodawat') ||
     q.includes('builder') ||
     q.includes('architect') ||
+    q.includes('packaging') ||
+    q.includes('carton') ||
     q.includes('industry') ||
     q.includes('industries')
   ) {
@@ -234,9 +236,13 @@ export function queryCreativeAiKnowledgeBase(input: string): AiReply {
       .slice(0, 3)
       .map((p) => p.name)
       .join(', ');
+    const packagingSamples = getPartnersBySection('packaging')
+      .slice(0, 3)
+      .map((p) => p.name)
+      .join(', ');
 
     return {
-      text: `${PLACEMENT_PARTNERS_INTRO}\n\nCreative Computers collaborates with ${stats.totalUnique}+ partners across ${stats.totalPlaces}+ locations:\n• Major Clients (${counts.major}): e.g. ${majorSamples}\n• Mechanical (${counts.mechanical}): e.g. ${mechSamples}\n• Civil (${counts.civil}): e.g. ${civilSamples}`,
+      text: `${PLACEMENT_PARTNERS_INTRO}\n\nCreative Computers collaborates with ${stats.totalUnique}+ partners across ${stats.totalPlaces}+ locations:\n• Major Clients (${counts.major}): e.g. ${majorSamples}\n• Mechanical (${counts.mechanical}): e.g. ${mechSamples}\n• Civil (${counts.civil}): e.g. ${civilSamples}\n• Packaging (${counts.packaging}): e.g. ${packagingSamples}`,
       suggestedAction: { label: 'View All Placement Partners', to: '/placement-partners' },
     };
   }

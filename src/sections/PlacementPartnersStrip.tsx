@@ -159,7 +159,7 @@ export const PlacementPartnersStrip: React.FC = () => {
     }
   }
 
-  const sectionSummaries = (['major', 'mechanical', 'civil'] as const).map((key) => ({
+  const sectionSummaries = (['major', 'mechanical', 'civil', 'packaging'] as const).map((key) => ({
     key,
     label: PARTNER_SECTION_META[key].label,
     count: counts[key],
@@ -259,7 +259,7 @@ export const PlacementPartnersStrip: React.FC = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {sectionSummaries.map((sec) => (
               <Link
                 key={sec.key}

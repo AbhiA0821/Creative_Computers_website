@@ -128,7 +128,9 @@ const PartnerCard: React.FC<{
                       ? 'bg-[#0B5FB5]/12 text-[#0B5FB5] border border-[#0B5FB5]/25'
                       : sec === 'mechanical'
                         ? 'bg-[#29B6FF]/15 text-[#0A1A3F] border border-[#29B6FF]/35'
-                        : 'bg-[#D8403C]/10 text-[#A1201D] border border-[#D8403C]/25'
+                        : sec === 'packaging'
+                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-600/25'
+                          : 'bg-[#D8403C]/10 text-[#A1201D] border border-[#D8403C]/25'
                   }`}
                 >
                   {PARTNER_SECTION_META[sec].badgeLabel}

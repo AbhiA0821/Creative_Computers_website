@@ -14,7 +14,7 @@
  * 3. Keep colleges and polytechnics out of this file (workshops live in `pastWorkshops.ts`).
  */
 
-export type PartnerSectionKey = 'major' | 'mechanical' | 'civil';
+export type PartnerSectionKey = 'major' | 'mechanical' | 'civil' | 'packaging';
 export type PartnerFilterSectionKey = 'all' | PartnerSectionKey;
 export type PartnerGroupName = 'FIE Group' | 'Sanjay Ghodawat Group';
 
@@ -65,6 +65,12 @@ export const PARTNER_SECTION_META: Record<PartnerFilterSectionKey, PartnerSectio
     badgeLabel: 'Civil',
     subtitle: 'Architects, engineers, builders and interior designers',
   },
+  packaging: {
+    key: 'packaging',
+    label: 'Packaging',
+    badgeLabel: 'Packaging',
+    subtitle: 'Packaging, print and carton manufacturing partners',
+  },
 };
 
 export const PARTNER_SECTION_TABS: readonly PartnerFilterSectionKey[] = [
@@ -72,6 +78,7 @@ export const PARTNER_SECTION_TABS: readonly PartnerFilterSectionKey[] = [
   'major',
   'mechanical',
   'civil',
+  'packaging',
 ];
 
 export const PARTNER_GROUPS: readonly PartnerGroupName[] = [
@@ -155,6 +162,11 @@ const RAW_PARTNERS: PlacementPartnerInput[] = [
     place: 'Ichalkaranji',
     sections: ['major'],
     needsReview: true,
+  },
+  {
+    name: 'Arundhati Color Cartons',
+    place: 'Yadrav (Ichalkaranji)',
+    sections: ['major', 'packaging'],
   },
 
   /* ─── MECHANICAL INDUSTRIES (Technical Design & Consultancy Clients) ─── */
@@ -301,6 +313,11 @@ const RAW_PARTNERS: PlacementPartnerInput[] = [
     sections: ['mechanical'],
     needsReview: true,
   },
+  {
+    name: 'Hi-Tech Group',
+    place: 'Shri Laxmi Co-op Industrial Estate, Hatkanangale',
+    sections: ['mechanical'],
+  },
 
   /* ─── CIVIL (Architects, Engineers, Builders & Interior Designers) ─── */
   {
@@ -440,6 +457,11 @@ const RAW_PARTNERS: PlacementPartnerInput[] = [
     place: 'Koruchi',
     sections: ['civil'],
   },
+  {
+    name: 'San Mud Technologies',
+    place: 'Ichalkaranji',
+    sections: ['civil'],
+  },
 ];
 
 export const PLACEMENT_PARTNERS: PlacementPartner[] = RAW_PARTNERS.map((entry) => ({
@@ -469,6 +491,7 @@ export function getPartnerSectionCounts(): Record<PartnerFilterSectionKey, numbe
     major: PLACEMENT_PARTNERS.filter((p) => p.sections.includes('major')).length,
     mechanical: PLACEMENT_PARTNERS.filter((p) => p.sections.includes('mechanical')).length,
     civil: PLACEMENT_PARTNERS.filter((p) => p.sections.includes('civil')).length,
+    packaging: PLACEMENT_PARTNERS.filter((p) => p.sections.includes('packaging')).length,
   };
 }
 
@@ -486,7 +509,7 @@ export function getPartnerSummaryStats(): {
   return {
     totalUnique: PLACEMENT_PARTNERS.length,
     totalPlaces: getPartnerPlaces().length,
-    totalSections: 3,
+    totalSections: 4,
   };
 }
 
@@ -495,5 +518,5 @@ export function getMajorPreviewPartners(limit = 8): PlacementPartner[] {
 }
 
 export function isValidPartnerSection(val: string | null): val is PartnerSectionKey {
-  return val === 'major' || val === 'mechanical' || val === 'civil';
+  return val === 'major' || val === 'mechanical' || val === 'civil' || val === 'packaging';
 }

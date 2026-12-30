@@ -1,5 +1,9 @@
-Pruthvi Precision Works,
-loc-Hatkanangale , 
-role- Partner
-
-
+Name: Shrenik R Kagwade
+Role: CEO
+Company: Pruthvi Precision Works
+Place: Hatkanangale
+Course:
+Batch:
+Quote:
+LinkedIn:
+Consent: true

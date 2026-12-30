@@ -318,6 +318,11 @@ const RAW_PARTNERS: PlacementPartnerInput[] = [
     place: 'Shri Laxmi Co-op Industrial Estate, Hatkanangale',
     sections: ['mechanical'],
   },
+  {
+    name: 'Samarth Metallurgicals (Unit 3)',
+    place: 'Kallappanna Awade Integrated Textile Park',
+    sections: ['mechanical'],
+  },
 
   /* ─── CIVIL (Architects, Engineers, Builders & Interior Designers) ─── */
   {

@@ -69,6 +69,13 @@ export const ALUMNI: AlumniEntry[] = [
     needsReview: true,
   },
   {
+    id: 'yashraj-b-deshmuk',
+    folder: 'Yashraj B Deshmuk',
+    name: 'Yashraj B Deshmuk',
+    consent: true,
+    needsReview: true,
+  },
+  {
     id: 'bhuvan-d-ganthade',
     folder: 'Bhuvan D Ganthade',
     name: 'Bhuvan D Ganthade',
@@ -82,7 +89,7 @@ export const ALUMNI: AlumniEntry[] = [
     id: 'shrenik-r-kagwade',
     folder: 'Shrenik R Kagwade',
     name: 'Shrenik R Kagwade',
-    currentRole: 'Partner',
+    currentRole: 'CEO',
     company: 'Pruthvi Precision Works',
     place: 'Hatkanangale',
     consent: true,
@@ -125,6 +132,26 @@ export const ALUMNI: AlumniEntry[] = [
     currentRole: 'Business Development Manager',
     company: 'Nakshatra Sales & Services',
     place: 'Pune',
+    consent: true,
+    needsReview: true,
+  },
+  {
+    id: 'akshyay-p-kurkute',
+    folder: 'Akshyay P Kurkute',
+    name: 'Akshyay P Kurkute',
+    currentRole: 'Director',
+    company: 'Mechanimics Private Limited',
+    place: 'Ichalkaranji',
+    consent: true,
+    needsReview: true,
+  },
+  {
+    id: 'rahul-rajendra-badiger',
+    folder: 'Rahul Rajendra Badiger',
+    name: 'Rahul Rajendra Badiger',
+    currentRole: 'System Engineer',
+    company: 'Infosys',
+    place: 'Hinjewadi (Pune)',
     consent: true,
     needsReview: true,
   },
@@ -476,7 +503,7 @@ export function getVisibleAlumni(options?: { demo?: boolean }): ResolvedAlumnus[
   return resolved.sort((a, b) => {
     const yearDiff = (b.batchYear ?? 0) - (a.batchYear ?? 0);
     if (yearDiff !== 0) return yearDiff;
-    return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
+    return 0;
   });
 }
 

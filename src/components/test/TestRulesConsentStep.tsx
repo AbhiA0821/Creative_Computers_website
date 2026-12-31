@@ -82,13 +82,13 @@ export const TestRulesConsentStep: React.FC<TestRulesConsentStepProps> = ({
           </h2>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-[#334766]">
             <li className="rounded-xl bg-[#F4F8FF] border border-[#0B5FB5]/10 px-3.5 py-2.5">
-              <strong>Laptop or desktop only:</strong> Phones and tablets are not permitted.
+              <strong>Supported devices:</strong> Desktop, laptop, and Android mobile browsers.
             </li>
             <li className="rounded-xl bg-[#F4F8FF] border border-[#0B5FB5]/10 px-3.5 py-2.5">
               <strong>Camera &amp; microphone on:</strong> Keep both connected throughout the test.
             </li>
             <li className="rounded-xl bg-[#F4F8FF] border border-[#0B5FB5]/10 px-3.5 py-2.5">
-              <strong>Stay in fullscreen:</strong> Do not switch tabs, minimize, or open tools.
+              <strong>Stay on the test screen:</strong> Do not switch tabs, minimize, or switch apps.
             </li>
             <li className="rounded-xl bg-[#F4F8FF] border border-[#0B5FB5]/10 px-3.5 py-2.5">
               <strong>3 warnings rule:</strong> No other devices or books. Reaching 3 warnings auto-submits the test.

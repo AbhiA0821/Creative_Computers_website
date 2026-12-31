@@ -3,43 +3,23 @@ export interface DeviceEligibility {
   reason?: string;
 }
 
-export function checkDesktopTestEligibility(): DeviceEligibility {
-  const ua = typeof navigator !== 'undefined' ? navigator.userAgent : '';
-  const isMobileUa = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|Tablet/i.test(
-    ua
-  );
-  if (isMobileUa) {
-    return {
-      allowed: false,
-      reason:
-        'This protected assessment requires a laptop or desktop computer. Mobile phones and tablets are not permitted.',
-    };
+export function checkTestDeviceEligibility(): DeviceEligibility {
+  if (typeof window === 'undefined' || typeof navigator === 'undefined') {
+    return { allowed: true };
   }
 
-  const width = typeof window !== 'undefined' ? window.innerWidth : 0;
-  if (width < 1024) {
+  if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
     return {
       allowed: false,
       reason:
-        'A screen width of at least 1024px (laptop or desktop display) is required. Please maximize your browser window or switch to a laptop/desktop.',
-    };
-  }
-
-  const hasCoarsePrimary =
-    typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches;
-  const hasAnyFine =
-    typeof window !== 'undefined' && window.matchMedia?.('(any-pointer: fine)').matches;
-
-  if (hasCoarsePrimary && !hasAnyFine) {
-    return {
-      allowed: false,
-      reason:
-        'A touch-only device was detected. Please complete this test on a laptop or desktop with a mouse/trackpad and keyboard.',
+        'Camera and microphone access is unavailable in this browser. Please open this link over HTTPS in Google Chrome or another modern browser.',
     };
   }
 
   return { allowed: true };
 }
+
+export const checkDesktopTestEligibility = checkTestDeviceEligibility;
 
 export function pickSupportedAudioMimeType(): string {
   if (typeof MediaRecorder === 'undefined') return '';

@@ -3,12 +3,12 @@ import {
   AlertTriangle,
   Camera,
   CheckCircle2,
-  Laptop,
   Loader2,
   Mic,
   RefreshCw,
+  Smartphone,
 } from 'lucide-react';
-import { checkDesktopTestEligibility } from '@/utils/deviceChecks';
+import { checkTestDeviceEligibility } from '@/utils/deviceChecks';
 import { loadProctorAiMonitor, ProctorAiMonitor } from '@/utils/proctorAi';
 
 interface DeviceCheckStepProps {
@@ -26,7 +26,7 @@ export const DeviceCheckStep: React.FC<DeviceCheckStepProps> = ({
   onBack,
   onStartTest,
 }) => {
-  const [eligibility, setEligibility] = useState(() => checkDesktopTestEligibility());
+  const [eligibility, setEligibility] = useState(() => checkTestDeviceEligibility());
   const [cameraOk, setCameraOk] = useState(false);
   const [micOk, setMicOk] = useState(false);
   const [micLevel, setMicLevel] = useState(0);
@@ -42,7 +42,7 @@ export const DeviceCheckStep: React.FC<DeviceCheckStepProps> = ({
   const handedOffRef = useRef(false);
 
   useEffect(() => {
-    const onResize = () => setEligibility(checkDesktopTestEligibility());
+    const onResize = () => setEligibility(checkTestDeviceEligibility());
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
@@ -86,6 +86,9 @@ export const DeviceCheckStep: React.FC<DeviceCheckStepProps> = ({
       // Live mic level meter
       if (hasAudio && typeof AudioContext !== 'undefined') {
         const ctx = new AudioContext();
+        if (ctx.state === 'suspended') {
+          await ctx.resume().catch(() => {});
+        }
         audioCtxRef.current = ctx;
         const source = ctx.createMediaStreamSource(stream);
         const analyser = ctx.createAnalyser();
@@ -160,6 +163,9 @@ export const DeviceCheckStep: React.FC<DeviceCheckStepProps> = ({
 
   const handleLaunch = () => {
     if (!allChecksPassed || !streamRef.current || !monitorRef.current) return;
+    if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    }
     handedOffRef.current = true;
     onStartTest({
       stream: streamRef.current,
@@ -170,9 +176,9 @@ export const DeviceCheckStep: React.FC<DeviceCheckStepProps> = ({
   if (!eligibility.allowed) {
     return (
       <div className="max-w-2xl mx-auto rounded-2xl bg-white border border-red-200 p-6 sm:p-8 shadow-sm space-y-4 text-center">
-        <Laptop className="w-12 h-12 text-[#D8403C] mx-auto" />
+        <Smartphone className="w-12 h-12 text-[#D8403C] mx-auto" />
         <h2 className="font-heading text-xl font-bold text-[#0A1A3F]">
-          Laptop or Desktop Required
+          Browser Not Supported
         </h2>
         <p className="text-sm text-[#334766] leading-relaxed">{eligibility.reason}</p>
         <button
@@ -249,8 +255,8 @@ export const DeviceCheckStep: React.FC<DeviceCheckStepProps> = ({
         <div className="space-y-3 text-sm">
           <div className="flex items-center justify-between rounded-xl bg-[#F4F8FF] border border-[#0B5FB5]/12 px-4 py-3">
             <span className="font-semibold text-[#0A1A3F] flex items-center gap-2">
-              <Laptop className="w-4 h-4 text-[#0B5FB5]" />
-              <span>Desktop / Laptop Check</span>
+              <Smartphone className="w-4 h-4 text-[#0B5FB5]" />
+              <span>Device Compatibility (Desktop &amp; Mobile)</span>
             </span>
             <CheckCircle2 className="w-5 h-5 text-emerald-600" />
           </div>

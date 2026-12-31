@@ -716,7 +716,7 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
             />
           </div>
 
-          {!isFullscreen && (
+          {typeof document !== 'undefined' && document.fullscreenEnabled && !isFullscreen && (
             <button
               type="button"
               onClick={enterFullscreen}

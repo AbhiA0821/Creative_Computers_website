@@ -264,7 +264,7 @@ export function queryCreativeAiKnowledgeBase(input: string): AiReply {
     q.includes('onsite')
   ) {
     return {
-      text: `Backed by ${years}+ years of practicing AutoCAD, CAD/CAM and CNC since ${FOUNDED_YEAR}, our motto is "Master in Training & Placement". All facilities under one roof include ${FACILITIES_UNDER_ONE_ROOF.map((f) => f.title).join(', ')}.`,
+      text: `Backed by ${years}+ years of practicing CAD, CAD/CAM and CNC since ${FOUNDED_YEAR}, our motto is "Master in Training & Placement". All facilities under one roof include ${FACILITIES_UNDER_ONE_ROOF.map((f) => f.title).join(', ')}.`,
       suggestedAction: { label: 'Book Career Counselling', to: '/enquiry' },
     };
   }
@@ -308,7 +308,7 @@ export function queryCreativeAiKnowledgeBase(input: string): AiReply {
   }
 
   return {
-    text: `Thanks for asking Creative AI! Since ${FOUNDED_YEAR} (${years}+ years), Creative Computers (${TRUST_BADGE_TEXT}) has practiced AutoCAD, CAD/CAM and CNC, providing Total Solutions across Training, Consultancy, Job Placement, Industrial Visit, Design & Drafting, and On-site Training. How can I help you today?`,
+    text: `Thanks for asking Creative AI! Since ${FOUNDED_YEAR} (${years}+ years), Creative Computers (${TRUST_BADGE_TEXT}) has practiced CAD, CAD/CAM and CNC, providing Total Solutions across Training, Consultancy, Job Placement, Industrial Visit, Design & Drafting, and On-site Training. How can I help you today?`,
     suggestedAction: { label: 'Talk to Admission Counsellor', to: '/enquiry' },
   };
 }

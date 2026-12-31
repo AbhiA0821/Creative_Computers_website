@@ -41,7 +41,7 @@ export const COURSES: CourseItem[] = [
     shortDesc:
       'Master 2D drafting, parametric 3D part modeling, assembly design, GD&T, and production-ready manufacturing drawings.',
     aiIntegration: 'AI-assisted generative geometry exploration & automated BOM/drafting checks.',
-    tools: ['AutoCAD Mechanical', 'Parametric 3D', 'GD&T Standards'],
+    tools: ['CAD Mechanical', 'Parametric 3D', 'GD&T Standards'],
     outcomes: [
       'Create production drawings with tolerances & surface finish callouts',
       'Build complex multi-part mechanical assemblies & exploded views',
@@ -88,7 +88,7 @@ export const COURSES: CourseItem[] = [
     shortDesc:
       'Draft residential, commercial, and industrial floor plans, elevations, sections, structural layouts, and municipal submission sheets.',
     aiIntegration: 'AI space-planning optimization & automated structural layout validation.',
-    tools: ['AutoCAD Civil/Arch', '2D/3D Building Layouts', 'Estimation Sheets'],
+    tools: ['CAD Civil/Arch', '2D/3D Building Layouts', 'Estimation Sheets'],
     outcomes: [
       'Prepare sanction drawings, working plans, and structural centerlines',
       'Draft staircases, plumbing, drainage, and site layouts',
@@ -134,7 +134,7 @@ export const COURSES: CourseItem[] = [
     shortDesc:
       'Design single-line diagrams, control panel schematics, PLC wiring layouts, cable schedules, and industrial power distribution plans.',
     aiIntegration: 'AI-assisted wire-routing validation & automated component tag cross-checking.',
-    tools: ['AutoCAD Electrical', 'Control Panel Schematics', 'BOM & Wire Numbering'],
+    tools: ['CAD Electrical', 'Control Panel Schematics', 'BOM & Wire Numbering'],
     outcomes: [
       'Create IEC/IEEE compliant electrical schematics and panel layouts',
       'Automate wire numbering, terminal strips, and component reports',

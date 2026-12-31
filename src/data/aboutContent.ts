@@ -185,7 +185,7 @@ export function getAboutStory() {
     headingStart: 'Global Technology for',
     headingHighlight: 'Innovative Engineers',
     tagline: siteConfig.brand.primaryTagline,
-    storyText: `"Creative" Auto CAD, CAD/CAM and CNC has been the subject of our profound interest and achievement. We have practiced AutoCAD, CAD/CAM and CNC for more than ${years}+ years. Design is the basic step in the engineering field, and it is our prime motto to make engineering people aware of the pros and cons of design.`,
+    storyText: `"Creative" CAD, CAD/CAM and CNC has been the subject of our profound interest and achievement. We have practiced CAD, CAD/CAM and CNC for more than ${years}+ years. Design is the basic step in the engineering field, and it is our prime motto to make engineering people aware of the pros and cons of design.`,
     serviceAreasHeading: 'Serving engineering professionals, students and surrounding areas across:',
     serviceAreas: SERVICE_AREAS,
     trustBadge: TRUST_BADGE_TEXT,
@@ -196,9 +196,9 @@ export function getHomeAboutTeaser() {
   const years = getYearsOfExperience();
   return {
     eyebrow: `Since ${FOUNDED_YEAR} • ${TRUST_BADGE_TEXT}`,
-    title: 'Practicing Auto CAD, CAD/CAM & CNC for',
+    title: 'Practicing CAD, CAD/CAM & CNC for',
     highlight: `${years}+ Years`,
-    story: `"Creative" Auto CAD, CAD/CAM and CNC has been the subject of our profound interest and achievement. We have practiced AutoCAD, CAD/CAM and CNC for more than ${years}+ years. Design is the basic step in the engineering field, and it is our prime motto to make engineering people aware of the pros and cons of design.`,
+    story: `"Creative" CAD, CAD/CAM and CNC has been the subject of our profound interest and achievement. We have practiced CAD, CAD/CAM and CNC for more than ${years}+ years. Design is the basic step in the engineering field, and it is our prime motto to make engineering people aware of the pros and cons of design.`,
     goalTitle: 'Our Goal: Total Solutions',
     goalText:
       "Using the world's most advanced technology, Creative aims to provide 'Total Solutions', incorporating the highest level of technical assistance in terms of consultancy, training and courseware support.",
@@ -210,5 +210,5 @@ export function getHomeAboutTeaser() {
 
 export function getFooterAboutSummary(): string {
   const years = getYearsOfExperience();
-  return `Since ${FOUNDED_YEAR} (${years}+ years). Providing quality, innovative and reliable AutoCAD, CAD/CAM and CNC training, consultancy and Total Solutions in Ichalkaranji and surrounding areas.`;
+  return `Since ${FOUNDED_YEAR} (${years}+ years). Providing quality, innovative and reliable CAD, CAD/CAM and CNC training, consultancy and Total Solutions in Ichalkaranji and surrounding areas.`;
 }

@@ -84,7 +84,7 @@ export const MILESTONES_PLACEHOLDERS: MilestoneItem[] = [
     year: String(FOUNDED_YEAR),
     title: 'Founded in Ichalkaranji',
     description:
-      'Creative Computers began in 1999 at Ichalkaranji, practicing AutoCAD, CAD/CAM and CNC to provide quality, innovative and reliable technological solutions.',
+      'Creative Computers began in 1999 at Ichalkaranji, practicing CAD, CAD/CAM and CNC to provide quality, innovative and reliable technological solutions.',
     isPlaceholder: false,
   },
   {
@@ -147,7 +147,7 @@ export const FACULTY_PLACEHOLDERS: FacultyItem[] = [
 ];
 
 export const SOFTWARE_MARQUEE = [
-  'AutoCAD',
+  'CAD',
   'CAM',
   'CNC',
   'VMC',

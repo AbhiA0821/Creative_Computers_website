@@ -76,9 +76,9 @@ export const ALUMNI: AlumniEntry[] = [
     needsReview: true,
   },
   {
-    id: 'mansi-b-parit',
-    folder: 'Mansi B Parit',
-    name: 'Mansi B Parit',
+    id: 'mansi-m-parit',
+    folder: 'Mansi M Parit',
+    name: 'Mansi M Parit',
     currentRole: 'Team Leader',
     company: 'San Mud Technologies (MNC)',
     place: 'Shahapur',

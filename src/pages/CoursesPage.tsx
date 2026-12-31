@@ -566,34 +566,20 @@ const CoursesPage: React.FC = () => {
       {/* Compact Intro Header + Filter Bar (keeps first row visible above fold at 1366x768) */}
       <section className="pb-5 sm:pb-6">
         <div className="site-container space-y-3">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3">
-            <div className="max-w-2xl space-y-1.5">
-              <AiChipBadge label={`${COURSES.length} Industry-Focused Programs`} />
-              <h1 className="font-heading font-extrabold text-[var(--surface-heading)]">
-                <SplitTextReveal text="Our Courses &" delay={0.03} immediate />{' '}
-                <SplitTextReveal
-                  text="Services"
-                  delay={0.1}
-                  immediate
-                  className="text-gradient"
-                />
-              </h1>
-              <p className="text-base text-[var(--surface-body)] leading-snug max-w-[60ch]">
-                Compare CAD, CAM, CNC/VMC/HMC, CAE, Architectural 3D &amp; AI programs
-                with standard fees. Click any card for curriculum modules and career outcomes.
-              </p>
-            </div>
-
-            <Link
-              to="/courses#fee-summary"
-              className="self-start lg:self-end inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--surface-eyebrow)] hover:underline shrink-0 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#29B6FF]"
-            >
-              <span>Jump to Fee Summary Table</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
+          <div className="max-w-2xl space-y-1.5">
+            <AiChipBadge label={`${COURSES.length} Industry-Focused Programs`} />
+            <h1 className="font-heading font-extrabold text-[var(--surface-heading)]">
+              <SplitTextReveal text="Our Courses &" delay={0.03} immediate />{' '}
+              <SplitTextReveal
+                text="Services"
+                delay={0.1}
+                immediate
+                className="text-gradient"
+              />
+            </h1>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-0.5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <CourseCategoryChips
               activeCategory={activeCategory}
               onSelect={setCategoryFilter}

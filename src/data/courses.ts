@@ -18,8 +18,6 @@ export interface CourseItem {
   id: string;
   name: string;
   category: CourseCategory;
-  /** Standard fee in INR — verify before publishing */
-  feeInr: number;
   duration: string;
   level: string;
   shortDesc: string;
@@ -27,15 +25,9 @@ export interface CourseItem {
   tools: string[];
   outcomes: string[];
   modules: string[];
-  /** Marks feeInr, duration, level, outcomes, and modules for institute verification */
+  /** Marks duration, level, outcomes, and modules for institute verification */
   needsReview: boolean;
   featured?: boolean;
-}
-
-const inrFormatter = new Intl.NumberFormat('en-IN');
-
-export function formatFeeInr(feeInr: number): string {
-  return `₹${inrFormatter.format(feeInr)}`;
 }
 
 export const COURSES: CourseItem[] = [
@@ -43,14 +35,13 @@ export const COURSES: CourseItem[] = [
     id: 'cad-mechanical-design',
     name: 'CAD Mechanical Design',
     category: 'CAD / CAM / CAE',
-    feeInr: 25000,
     duration: '3 – 4 Months',
     needsReview: true,
     level: 'Beginner to Industry Pro',
     shortDesc:
       'Master 2D drafting, parametric 3D part modeling, assembly design, GD&T, and production-ready manufacturing drawings.',
     aiIntegration: 'AI-assisted generative geometry exploration & automated BOM/drafting checks.',
-    tools: ['AutoCAD Mechanical', 'SolidWorks-style Parametric 3D', 'GD&T Standards'],
+    tools: ['AutoCAD Mechanical', 'Parametric 3D', 'GD&T Standards'],
     outcomes: [
       'Create production drawings with tolerances & surface finish callouts',
       'Build complex multi-part mechanical assemblies & exploded views',
@@ -68,7 +59,6 @@ export const COURSES: CourseItem[] = [
     id: 'cad-sheet-metal',
     name: 'CAD Sheet Metal',
     category: 'CAD / CAM / CAE',
-    feeInr: 22000,
     duration: '1.5 – 2 Months',
     needsReview: true,
     level: 'Intermediate',
@@ -92,7 +82,6 @@ export const COURSES: CourseItem[] = [
     id: 'cad-civil-architecture',
     name: 'CAD Civil & Architecture Design',
     category: 'CAD / CAM / CAE',
-    feeInr: 25000,
     duration: '3 Months',
     needsReview: true,
     level: 'Beginner to Pro',
@@ -116,7 +105,6 @@ export const COURSES: CourseItem[] = [
     id: 'cad-interior-design',
     name: 'CAD Interior Design',
     category: 'CAD / CAM / CAE',
-    feeInr: 25000,
     duration: '2.5 – 3 Months',
     needsReview: true,
     level: 'Beginner to Pro',
@@ -140,7 +128,6 @@ export const COURSES: CourseItem[] = [
     id: 'cad-electrical-design',
     name: 'CAD Electrical Design',
     category: 'CAD / CAM / CAE',
-    feeInr: 18000,
     duration: '2 Months',
     needsReview: true,
     level: 'Intermediate',
@@ -164,7 +151,6 @@ export const COURSES: CourseItem[] = [
     id: 'cad-textile-design',
     name: 'CAD Textile Design',
     category: 'CAD / CAM / CAE',
-    feeInr: 20000,
     duration: '2 Months',
     needsReview: true,
     level: 'Specialized (Ichalkaranji Industry)',
@@ -188,7 +174,6 @@ export const COURSES: CourseItem[] = [
     id: 'cad-packaging-design',
     name: 'CAD Packaging Design',
     category: 'CAD / CAM / CAE',
-    feeInr: 18000,
     duration: '1.5 – 2 Months',
     needsReview: true,
     level: 'Specialized',
@@ -209,35 +194,9 @@ export const COURSES: CourseItem[] = [
     ],
   },
   {
-    id: 'sketchup-vray',
-    name: 'SketchUp with V-Ray',
-    category: 'CAD / CAM / CAE',
-    feeInr: 18000,
-    duration: '2 Months',
-    needsReview: true,
-    level: 'Beginner to Pro',
-    shortDesc:
-      'Build fast architectural & interior 3D models in SketchUp and render photorealistic daylight, night scenes, and walkthroughs with V-Ray.',
-    aiIntegration: 'AI denoising, smart material texture upscaling & lighting presets.',
-    tools: ['SketchUp Pro', 'V-Ray Photorealistic Renderer', 'PBR Materials'],
-    outcomes: [
-      'Model exteriors, interiors, and custom furniture rapidly in 3D',
-      'Master V-Ray sun/sky, IES lights, PBR shaders, and camera framing',
-      'Produce studio-grade architectural 3D rendering portfolios',
-    ],
-    modules: [
-      '3D Modeling, Groups, Components & Plugins',
-      'Materials, UV Mapping & Asset Libraries',
-      'V-Ray Lighting, Cameras & Render Elements',
-      'Photorealistic Exterior & Interior Portfolio',
-    ],
-    featured: true,
-  },
-  {
     id: 'cam-programming',
     name: 'CAM Programming',
     category: 'CAD / CAM / CAE',
-    feeInr: 22000,
     duration: '2.5 Months',
     needsReview: true,
     level: 'Intermediate to Pro',
@@ -262,7 +221,6 @@ export const COURSES: CourseItem[] = [
     id: 'cnc-vmc-hmc-programming',
     name: 'CNC / VMC / HMC Programming & Operation',
     category: 'CNC',
-    feeInr: 30000,
     duration: '3 Months',
     needsReview: true,
     level: 'Hands-On Job-Oriented',
@@ -287,7 +245,6 @@ export const COURSES: CourseItem[] = [
     id: 'cae-analysis',
     name: 'CAE (Analysis)',
     category: 'CAD / CAM / CAE',
-    feeInr: 22000,
     duration: '2.5 Months',
     needsReview: true,
     level: 'Engineering Graduates & Diploma',
@@ -311,7 +268,6 @@ export const COURSES: CourseItem[] = [
     id: 'ai-assisted-design-smart-manufacturing',
     name: 'AI-assisted design and smart manufacturing',
     category: 'AI & Smart Tech',
-    feeInr: 30000,
     duration: '2 Months',
     needsReview: true,
     level: 'Next-Gen Industry 4.0',

@@ -32,7 +32,7 @@ export const CoursesSection: React.FC = () => {
             eyebrow={`${COURSES.length} Specialized Programs`}
             title="Featured Engineering"
             highlight="Courses"
-            subtitle="Explore practical design, CAM programming, and CNC/VMC training tracks. Open any card for syllabus modules and standard fees."
+            subtitle="Explore practical design, CAM programming, and CNC/VMC training tracks. Open any card for syllabus modules and career outcomes."
             theme="light"
           />
         </div>

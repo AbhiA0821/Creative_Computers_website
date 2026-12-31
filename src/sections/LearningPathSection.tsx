@@ -17,7 +17,7 @@ const STAGES = [
     step: '02',
     title: 'Practice',
     subtitle: 'Daily Guided Lab Hours',
-    desc: 'Solve real industrial components, sheet metal bends, V-Ray renders, and CNC/VMC G-code exercises on dedicated systems.',
+    desc: 'Solve real industrial components, sheet metal bends, CAD assemblies, and CNC/VMC G-code exercises on dedicated systems.',
     icon: Cpu,
   },
   {

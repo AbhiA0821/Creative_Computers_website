@@ -131,8 +131,8 @@ export const FACULTY_PLACEHOLDERS: FacultyItem[] = [
   {
     id: 'fac-2',
     name: 'Architecture & Interior Mentor (Editable Placeholder)',
-    designation: 'Civil, Interior CAD & V-Ray Specialist',
-    expertise: 'Civil Drafting, Interior Detailing, SketchUp Pro & V-Ray',
+    designation: 'Civil & Interior CAD Specialist',
+    expertise: 'Civil Drafting, Interior Detailing & 3D CAD Modeling',
     experience: 'Editable Experience Placeholder',
     bio: 'Replace with actual trainer name, studio background, and mentoring focus in src/data/statsAndTestimonials.ts.',
   },
@@ -148,8 +148,6 @@ export const FACULTY_PLACEHOLDERS: FacultyItem[] = [
 
 export const SOFTWARE_MARQUEE = [
   'AutoCAD',
-  'SketchUp',
-  'V-Ray',
   'CAM',
   'CNC',
   'VMC',

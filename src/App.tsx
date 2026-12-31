@@ -57,11 +57,11 @@ const ROUTE_TITLES: Record<string, string> = {
 };
 
 const ROUTE_DESCRIPTIONS: Record<string, string> = {
-  '/': 'Creative Computers in Ichalkaranji (Since 1999) — Training & placement in CAD, CAM, CAE, CNC/VMC/HMC programming, Mechanical, Civil, Interior, Electrical, Textile, Packaging & SketchUp V-Ray.',
+  '/': 'Creative Computers in Ichalkaranji (Since 1999) — Training & placement in CAD, CAM, CAE, CNC/VMC/HMC programming, Mechanical, Civil, Interior, Electrical, Textile, Packaging & AI-Assisted Smart Manufacturing.',
   '/about':
     'Since 1999, Creative Computers in Ichalkaranji provides Total Solutions across CAD/CAM, CNC training, consultancy, job placement, and technical courseware.',
   '/courses':
-    'Explore all 12 engineering courses and standard fees at Creative Computers, Ichalkaranji: CAD Mechanical, Sheet Metal, Civil, Interior, Electrical, Textile, Packaging, SketchUp V-Ray, CAM, CNC/VMC/HMC, CAE & AI Smart Manufacturing.',
+    'Explore all 11 engineering courses at Creative Computers, Ichalkaranji: CAD Mechanical, Sheet Metal, Civil, Interior, Electrical, Textile, Packaging, CAM, CNC/VMC/HMC, CAE & AI Smart Manufacturing.',
   '/placement-partners':
     'Explore industries, engineering consultants, and civil design firms Creative Computers partners with across Major Clients, Mechanical, Civil, and Packaging sections.',
   '/alumni':

@@ -245,7 +245,7 @@ const EnquiryPage: React.FC = () => {
               />
             </h1>
             <p className="text-base text-[#334766] max-w-[60ch] mx-auto">
-              Get batch timings, syllabus details, fee structure, and a free live lab demo at
+              Get batch timings, syllabus details, and a free live lab demo at
               Creative Computers, Ichalkaranji.
             </p>
           </div>
@@ -527,7 +527,7 @@ const EnquiryPage: React.FC = () => {
                           id="enq-msg"
                           rows={3}
                           maxLength={600}
-                          placeholder="Ask about fee structure, combo courses, or demo class schedule..."
+                          placeholder="Ask about batch timings, combo courses, or demo class schedule..."
                           {...register('message')}
                           className="w-full px-4 py-3 rounded-[12px] bg-[#F4F8FF] border border-[#0B5FB5]/20 focus:border-[#29B6FF] text-sm text-[#0A1A3F] placeholder:text-[#475569]/70 focus:outline-none"
                         />

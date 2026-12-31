@@ -419,7 +419,7 @@ function getDevDemoAlumni(): ResolvedAlumnus[] {
     {
       id: 'sample-alumnus-5',
       name: 'Sample Alumnus 5',
-      course: 'SketchUp with V-Ray',
+      course: 'CAD Civil & Architecture Design',
       batchYear: 2023,
       company: 'Sample Visualization Lab',
       place: 'Sample City',

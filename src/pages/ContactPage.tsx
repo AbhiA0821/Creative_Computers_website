@@ -125,7 +125,7 @@ const ContactPage: React.FC = () => {
     },
     {
       name: 'WhatsApp',
-      description: 'Direct chat for batch timings, fees & syllabus details',
+      description: 'Direct chat for batch timings & syllabus details',
       url: siteConfig.contact.whatsappHref,
       icon: FaWhatsapp,
       hoverCard:

@@ -154,8 +154,8 @@ export const SMART_MFG_NODES: readonly SmartMfgNodeItem[] = [
 
 export const ABOUT_LAB_FACILITIES: readonly LabFacilityItem[] = [
   {
-    title: 'High-Spec CAD & V-Ray Lab',
-    desc: 'Dedicated workstations for smooth 3D assemblies, architectural rendering, and FEA simulation.',
+    title: 'High-Spec CAD & Visualization Lab',
+    desc: 'Dedicated workstations for smooth 3D assemblies, architectural modeling, and FEA simulation.',
     src: '/assets/site/banner-blueprint-monitor.webp',
     w: 1432,
     h: 736,

@@ -21,7 +21,7 @@ const PILLARS = [
   {
     icon: MonitorCog,
     title: 'Industry Software Suites',
-    desc: 'Hands-on mastery across AutoCAD, parametric 3D CAD, SketchUp + V-Ray, CAM, CAE/FEA, and domain-specific Textile & Packaging tools.',
+    desc: 'Hands-on mastery across AutoCAD, parametric 3D CAD, CAM, CAE/FEA, and domain-specific Textile & Packaging tools.',
   },
   {
     icon: Wrench,

@@ -1,4 +1,4 @@
-import { COURSES, formatFeeInr } from './courses';
+import { COURSES } from './courses';
 import { getVisibleAlumni } from './alumni';
 import { getCeoProfile } from './ceoProfile';
 import {
@@ -141,49 +141,17 @@ export function queryCreativeAiKnowledgeBase(input: string): AiReply {
   if (
     q.includes('fee') ||
     q.includes('cost') ||
-    q.includes('price') ||
-    q.includes('standard fee')
+    q.includes('price')
   ) {
-    const matchedCourse = COURSES.find((c) => {
-      const lower = c.name.toLowerCase();
-      return (
-        q.includes(lower) ||
-        (q.includes('mechanical') && c.id === 'cad-mechanical-design') ||
-        (q.includes('sheet metal') && c.id === 'cad-sheet-metal') ||
-        ((q.includes('civil') || q.includes('architecture')) &&
-          c.id === 'cad-civil-architecture') ||
-        (q.includes('interior') && c.id === 'cad-interior-design') ||
-        (q.includes('electrical') && c.id === 'cad-electrical-design') ||
-        (q.includes('textile') && c.id === 'cad-textile-design') ||
-        (q.includes('packaging') && c.id === 'cad-packaging-design') ||
-        ((q.includes('sketchup') || q.includes('v-ray') || q.includes('vray')) &&
-          c.id === 'sketchup-vray') ||
-        (q.includes('cam') && !q.includes('cnc') && c.id === 'cam-programming') ||
-        ((q.includes('cnc') || q.includes('vmc') || q.includes('hmc')) &&
-          c.id === 'cnc-vmc-hmc-programming') ||
-        (q.includes('cae') && c.id === 'cae-analysis') ||
-        ((q.includes('ai') || q.includes('smart')) &&
-          c.id === 'ai-assisted-design-smart-manufacturing')
-      );
-    });
-
-    if (matchedCourse) {
-      return {
-        text: `${matchedCourse.name} — ${siteConfig.courses.feeLabel}: ${formatFeeInr(matchedCourse.feeInr)} (Duration: ${matchedCourse.duration}).\n\n${siteConfig.courses.feeNote}`,
-        suggestedAction: { label: 'View on Courses Page', to: `/courses#${matchedCourse.id}` },
-      };
-    }
-
-    const feeList = COURSES.map((c) => `• ${c.name}: ${formatFeeInr(c.feeInr)}`).join('\n');
     return {
-      text: `Standard Fees for all ${COURSES.length} courses:\n${feeList}\n\n${siteConfig.courses.feeNote}`,
-      suggestedAction: { label: 'View All Courses & Fees', to: '/courses' },
+      text: `Please contact Creative Computers directly on ${siteConfig.contact.phoneDisplay} or submit an online enquiry for the latest batch schedules and course details.`,
+      suggestedAction: { label: 'Enquire Online', to: '/enquiry' },
     };
   }
 
   if (q.includes('timing') || q.includes('batch') || q.includes('duration')) {
     return {
-      text: `We run flexible morning, afternoon, and evening batches (${siteConfig.contact.workingHours}) for students and working professionals. Course durations range from 1.5 to 4 months depending on the track. Visit /courses to inspect fees and durations or send an enquiry.`,
+      text: `We run flexible morning, afternoon, and evening batches (${siteConfig.contact.workingHours}) for students and working professionals. Course durations range from 1.5 to 4 months depending on the track. Visit /courses to inspect course durations or send an enquiry.`,
       suggestedAction: { label: 'View Courses & Durations', to: '/courses' },
     };
   }
@@ -200,7 +168,7 @@ export function queryCreativeAiKnowledgeBase(input: string): AiReply {
 
   if (q.includes('ai') || q.includes('smart') || q.includes('technology')) {
     return {
-      text: '"Now Learn with Advanced AI Technology" — we integrate AI generative design, automated CAD drafting/BOM checks, AI-optimized CAM toolpath feed/speed tuning, and V-Ray AI denoising across our engineering programs, plus a dedicated course in AI-assisted design and smart manufacturing.',
+      text: '"Now Learn with Advanced AI Technology" — we integrate AI generative design, automated CAD drafting/BOM checks, and AI-optimized CAM toolpath feed/speed tuning across our engineering programs, plus a dedicated course in AI-assisted design and smart manufacturing.',
       suggestedAction: {
         label: 'Explore AI Smart Tech Course',
         to: '/enquiry?course=AI-assisted%20design%20and%20smart%20manufacturing',
@@ -320,16 +288,15 @@ export function queryCreativeAiKnowledgeBase(input: string): AiReply {
     q.includes('solidworks') ||
     q.includes('solid edge') ||
     q.includes('pro-e') ||
-    q.includes('sketchup') ||
     q.includes('cae') ||
     q.includes('expertise')
   ) {
     const names = COURSES.map(
-      (c) => `• ${c.name} [${c.category}] (${formatFeeInr(c.feeInr)})`
+      (c) => `• ${c.name} [${c.category}] (${c.duration})`
     ).join('\n');
     return {
-      text: `Areas of expertise: ${AREAS_OF_EXPERTISE.join(', ')}.\n\nWe offer ${COURSES.length} specialized industry programs across CAD / CAM / CAE, CNC, and AI & Smart Tech:\n${names}\n\nExplore full details, curriculum modules, and standard fees on our Courses page.`,
-      suggestedAction: { label: 'View All Courses & Fees', to: '/courses' },
+      text: `Areas of expertise: ${AREAS_OF_EXPERTISE.join(', ')}.\n\nWe offer ${COURSES.length} specialized industry programs across CAD / CAM / CAE, CNC, and AI & Smart Tech:\n${names}\n\nExplore full details and curriculum modules on our Courses page.`,
+      suggestedAction: { label: 'View All Courses', to: '/courses' },
     };
   }
 

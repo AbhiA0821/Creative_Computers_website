@@ -3,7 +3,6 @@ import { createPortal } from 'react-dom';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, m } from 'framer-motion';
 import {
-  ArrowDownUp,
   ArrowRight,
   Award,
   CheckCircle2,
@@ -20,7 +19,6 @@ import {
   COURSES,
   CourseFilterKey,
   CourseItem,
-  formatFeeInr,
   getCourseFilterTabs,
   normalizeCourseCategoryParam,
 } from '@/data/courses';
@@ -32,47 +30,6 @@ import { useIsDesktop, useReducedMotion } from '@/hooks/useReducedMotion';
 import { MOTION_EASE, SplitTextReveal, useSmartInView } from '@/motion';
 
 type DetailTab = 'overview' | 'modules' | 'outcomes';
-type FeeSort = 'default' | 'asc' | 'desc';
-
-/**
- * Counts up a course fee over 0.8s (ease-out) inside the Details Window modal,
- * or shows the final amount immediately when prefers-reduced-motion is enabled.
- */
-const ModalFeeCountUp: React.FC<{ amount: number; triggerKey: string }> = ({
-  amount,
-  triggerKey,
-}) => {
-  const reducedMotion = useReducedMotion();
-  const [displayValue, setDisplayValue] = useState<number>(reducedMotion ? amount : 0);
-
-  useEffect(() => {
-    if (reducedMotion) {
-      setDisplayValue(amount);
-      return;
-    }
-
-    setDisplayValue(0);
-    const duration = 800;
-    const start = performance.now();
-    let rafId = 0;
-
-    const tick = (now: number) => {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setDisplayValue(Math.round(amount * eased));
-      if (progress < 1) {
-        rafId = requestAnimationFrame(tick);
-      } else {
-        setDisplayValue(amount);
-      }
-    };
-
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, [amount, triggerKey, reducedMotion]);
-
-  return <span>{formatFeeInr(displayValue)}</span>;
-};
 
 interface CourseDetailsWindowProps {
   course: CourseItem | null;
@@ -272,9 +229,9 @@ const CourseDetailsWindow: React.FC<CourseDetailsWindowProps> = ({
               </button>
             </div>
 
-            {/* Course Header + Standard Fee */}
-            <div className="mt-5 flex flex-col md:flex-row md:items-start justify-between gap-5">
-              <div className="space-y-2.5 flex-1">
+            {/* Course Header */}
+            <div className="mt-5">
+              <div className="space-y-2.5">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#0B3A7A]/70 border border-[#29B6FF]/45 text-[#7FD8FF]">
                   <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
                   {course.category}
@@ -295,18 +252,6 @@ const CourseDetailsWindow: React.FC<CourseDetailsWindowProps> = ({
                     {course.level}
                   </span>
                 </div>
-              </div>
-
-              <div className="rounded-2xl p-4 sm:p-5 bg-[#061230]/80 border border-[#29B6FF]/30 md:min-w-[260px] space-y-1">
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#7FD8FF]">
-                  {siteConfig.courses.feeLabel}
-                </p>
-                <p className="font-heading font-extrabold text-3xl sm:text-4xl text-gradient">
-                  <ModalFeeCountUp amount={course.feeInr} triggerKey={course.id} />
-                </p>
-                <p className="text-xs text-[#B8C4DB] leading-relaxed">
-                  {siteConfig.courses.feeNote}
-                </p>
               </div>
             </div>
 
@@ -424,7 +369,7 @@ const CourseDetailsWindow: React.FC<CourseDetailsWindowProps> = ({
             <div className="mt-6 pt-5 border-t border-white/12 flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3">
               <a
                 href={`${siteConfig.contact.whatsappBaseHref}?text=${encodeURIComponent(
-                  `Hello Creative Computers, I would like to enquire about the ${course.name} course and standard fee details.`
+                  `Hello Creative Computers, I would like to enquire about the ${course.name} course details.`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -465,7 +410,6 @@ const CoursesPage: React.FC = () => {
     searchParams.get('category')
   );
 
-  const [feeSort, setFeeSort] = useState<FeeSort>('default');
   const modalPushedHistoryRef = useRef(false);
 
   const hashId = location.hash.replace(/^#/, '');
@@ -482,12 +426,6 @@ const CoursesPage: React.FC = () => {
         : COURSES.filter((course) => course.category === activeCategory),
     [activeCategory]
   );
-
-  const sortedSummaryCourses = useMemo(() => {
-    if (feeSort === 'asc') return [...COURSES].sort((a, b) => a.feeInr - b.feeInr);
-    if (feeSort === 'desc') return [...COURSES].sort((a, b) => b.feeInr - a.feeInr);
-    return COURSES;
-  }, [feeSort]);
 
   const modalList = filteredCourses.length > 0 ? filteredCourses : COURSES;
   const activeCourseIndex = activeCourse
@@ -557,10 +495,6 @@ const CoursesPage: React.FC = () => {
     }
   }, [activeCourse, activeCategory, searchParams, setSearchParams]);
 
-  const toggleFeeSort = () => {
-    setFeeSort((prev) => (prev === 'default' ? 'asc' : prev === 'asc' ? 'desc' : 'default'));
-  };
-
   return (
     <div className="pt-24 pb-14">
       {/* Compact Intro Header + Filter Bar (keeps first row visible above fold at 1366x768) */}
@@ -595,7 +529,7 @@ const CoursesPage: React.FC = () => {
       </section>
 
       {/* Equal-Height Compact Card Grid */}
-      <section className="pb-14 sm:pb-16">
+      <section className="pb-12 sm:pb-14">
         <div className="site-container">
           <AnimatePresence mode="wait">
             <m.div
@@ -669,37 +603,26 @@ const CoursesPage: React.FC = () => {
                         </div>
                       </div>
 
-                      {/* Pinned bottom block: Standard Fee + Footer Actions */}
-                      <div className="mt-auto pt-2.5">
-                        <div className="pt-2.5 border-t border-[#0B5FB5]/12">
-                          <p className="text-[14px] font-semibold uppercase tracking-[0.08em] text-[var(--surface-secondary)]">
-                            {siteConfig.courses.feeLabel}
-                          </p>
-                          <p className="font-heading text-[1.75rem] leading-tight font-extrabold text-gradient">
-                            {formatFeeInr(course.feeInr)}
-                          </p>
-                        </div>
+                      {/* Pinned bottom block: Footer Actions */}
+                      <div className="mt-auto pt-3 border-t border-[#0B5FB5]/12 flex items-center gap-2.5">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            openCourseModal(course.id);
+                          }}
+                          className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-[10px] border border-[#0B5FB5]/30 text-sm font-semibold text-[#0A1A3F] hover:border-[#29B6FF] transition-colors"
+                        >
+                          <span>View Details</span>
+                        </button>
 
-                        <div className="pt-2.5 flex items-center gap-2.5">
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              openCourseModal(course.id);
-                            }}
-                            className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-[10px] border border-[#0B5FB5]/30 text-sm font-semibold text-[#0A1A3F] hover:border-[#29B6FF] transition-colors"
-                          >
-                            <span>View Details</span>
-                          </button>
-
-                          <Link
-                            to={`/enquiry?course=${encodeURIComponent(course.name)}`}
-                            onClick={(e) => e.stopPropagation()}
-                            className="inline-flex items-center justify-center gap-1 px-4 py-2 rounded-[10px] bg-[#C6332F] hover:bg-[#B42A26] text-white text-sm font-semibold transition-colors shrink-0"
-                          >
-                            <span>Enquire</span>
-                          </Link>
-                        </div>
+                        <Link
+                          to={`/enquiry?course=${encodeURIComponent(course.name)}`}
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-flex items-center justify-center gap-1 px-4 py-2 rounded-[10px] bg-[#C6332F] hover:bg-[#B42A26] text-white text-sm font-semibold transition-colors shrink-0"
+                        >
+                          <span>Enquire</span>
+                        </Link>
                       </div>
                     </div>
                   </m.div>
@@ -707,124 +630,6 @@ const CoursesPage: React.FC = () => {
               })}
             </m.div>
           </AnimatePresence>
-        </div>
-      </section>
-
-      {/* Compact Fee Summary Table Section */}
-      <section
-        id="fee-summary"
-        className="scroll-mt-24 py-12 sm:py-16 border-t border-[#0B5FB5]/15"
-      >
-        <div className="site-container space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <p className="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.12em] text-[var(--surface-eyebrow)]">
-                Complete Comparison
-              </p>
-              <h2 className="mt-1 font-heading font-bold text-[var(--surface-heading)]">
-                Course Fee Summary ({COURSES.length} Programs)
-              </h2>
-            </div>
-
-            <button
-              type="button"
-              onClick={toggleFeeSort}
-              className="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[var(--surface-chip-bg)] border border-[var(--surface-chip-border)] text-sm font-semibold text-[var(--surface-chip-text)] hover:border-[#29B6FF] transition-colors press-feedback"
-            >
-              <ArrowDownUp className="w-4 h-4 text-[var(--surface-eyebrow)]" aria-hidden="true" />
-              <span>
-                Sort:{' '}
-                {feeSort === 'default'
-                  ? 'Default Order'
-                  : feeSort === 'asc'
-                    ? 'Fee Low to High'
-                    : 'Fee High to Low'}
-              </span>
-            </button>
-          </div>
-
-          {/* Desktop Compact Table */}
-          <div className="hidden md:block glass-card overflow-hidden">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="border-b border-[#0B5FB5]/15 text-xs uppercase tracking-wider text-[#475569]">
-                  <th className="py-3 px-5 font-semibold">Course Name</th>
-                  <th className="py-3 px-5 font-semibold">Duration</th>
-                  <th className="py-3 px-5 font-semibold">{siteConfig.courses.feeLabel}</th>
-                  <th className="py-3 px-5 font-semibold text-right">Action</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#0B5FB5]/10">
-                {sortedSummaryCourses.map((course) => (
-                  <tr
-                    key={course.id}
-                    className="hover:bg-[#F4F8FF] transition-colors"
-                  >
-                    <td className="py-3 px-5 font-heading font-bold text-[var(--surface-heading)]">
-                      <button
-                        type="button"
-                        onClick={() => openCourseModal(course.id)}
-                        className="text-left hover:text-[var(--surface-eyebrow)]"
-                      >
-                        {course.name}
-                      </button>
-                    </td>
-                    <td className="py-3 px-5 text-sm text-[var(--surface-body)]">
-                      {course.duration}
-                    </td>
-                    <td className="py-3 px-5 font-heading font-bold text-base text-[var(--surface-eyebrow)]">
-                      {formatFeeInr(course.feeInr)}
-                    </td>
-                    <td className="py-3 px-5 text-right">
-                      <Link
-                        to={`/enquiry?course=${encodeURIComponent(course.name)}`}
-                        className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-[10px] bg-[#C6332F] hover:bg-[#B42A26] text-white text-xs font-semibold"
-                      >
-                        <span>Enquire</span>
-                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                      </Link>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          {/* Mobile Stacked Cards */}
-          <div className="md:hidden grid grid-cols-1 gap-3">
-            {sortedSummaryCourses.map((course) => (
-              <div key={course.id} className="glass-card p-4 space-y-2.5">
-                <div className="flex items-start justify-between gap-3">
-                  <button
-                    type="button"
-                    onClick={() => openCourseModal(course.id)}
-                    className="text-left font-heading font-bold text-base text-[var(--surface-heading)] leading-snug"
-                  >
-                    {course.name}
-                  </button>
-                  <span className="font-heading font-extrabold text-base text-[var(--surface-eyebrow)] shrink-0">
-                    {formatFeeInr(course.feeInr)}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between gap-3">
-                  <span className="text-sm text-[var(--surface-secondary)]">
-                    {course.duration}
-                  </span>
-                  <Link
-                    to={`/enquiry?course=${encodeURIComponent(course.name)}`}
-                    className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-[10px] bg-[#C6332F] hover:bg-[#B42A26] text-white text-xs font-semibold"
-                  >
-                    <span>Enquire</span>
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <p className="text-sm text-[var(--surface-secondary)]">
-            {siteConfig.courses.feeNote}
-          </p>
         </div>
       </section>
 

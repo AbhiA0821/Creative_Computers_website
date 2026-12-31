@@ -125,7 +125,7 @@ export function buildStrengthsAndImprovements(params: {
       headline: 'Explore Specialized Engineering & Smart Tech Tracks',
       detail:
         'You are ready to explore practical programs such as CAD Mechanical Design, CNC / VMC / HMC Programming & Operation, or AI-assisted design and smart manufacturing.',
-      primaryLinkLabel: 'Explore All 12 Courses',
+      primaryLinkLabel: 'Explore All Courses',
       primaryLinkTo: '/courses',
       secondaryLinkLabel: 'Book Career Counselling',
       secondaryLinkTo: '/enquiry',
@@ -135,7 +135,7 @@ export function buildStrengthsAndImprovements(params: {
       headline: 'Build Hands-On Foundations With Guided Lab Training',
       detail:
         'Discuss a structured learning path covering core drafting, CAD Mechanical Design, CAM Programming, or CAE (Analysis) with our instructors.',
-      primaryLinkLabel: 'View Course Syllabus & Fees',
+      primaryLinkLabel: 'View Course Syllabus',
       primaryLinkTo: '/courses',
       secondaryLinkLabel: 'Enquire for Guidance',
       secondaryLinkTo: '/enquiry',

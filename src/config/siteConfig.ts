@@ -13,7 +13,6 @@ export const GOOGLE_FORM_COURSE_OPTIONS = [
   'CAD Electrical Design',
   'CAD Textile Design',
   'CAD Packaging Design',
-  'SketchUp with V-Ray',
   'CAM Programming',
   'CNC / VMC / HMC Programming & Operation',
   'CAE (Analysis)',
@@ -92,7 +91,7 @@ export const CONTACT_EMAILS: ContactEmailEntry[] = [
     id: 'courses',
     label: 'Courses',
     address: 'creativecomputers42@gmail.com',
-    purpose: 'Course content, duration and fees',
+    purpose: 'Course content and duration',
     isPlaceholder: false,
   },
   {
@@ -155,11 +154,6 @@ export const siteConfig = {
     studentsTrained: STUDENTS_TRAINED,
     placementRate: PLACEMENT_RATE,
     studentsPlaced: STUDENTS_PLACED,
-  },
-  courses: {
-    feeLabel: 'Standard Fee',
-    feeNote:
-      'Fees are indicative and may change. Please contact us for the latest batch and fee details.',
   },
   contact: {
     email: 'creativecomputers42@gmail.com',

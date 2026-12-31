@@ -5,7 +5,7 @@
  * 1. Add or update an entry in `RAW_PARTNERS` below with:
  *    - `name`: Company / firm name in Title Case (keep acronyms like CNC, SPS, ACE, PNP, M/s.)
  *    - `place`: City or industrial town
- *    - `group`: Optional industrial group ('FIE Group' | 'Sanjay Ghodawat Group')
+ *    - `group`: Optional industrial group ('FIE Group')
  *    - `sections`: One or more of 'major' | 'mechanical' | 'civil'
  *      (If a company belongs to two sections, keep ONE entry with both in `sections`)
  *    - `needsReview`: Optional internal flag (never shown to visitors).
@@ -16,7 +16,7 @@
 
 export type PartnerSectionKey = 'major' | 'mechanical' | 'civil' | 'packaging';
 export type PartnerFilterSectionKey = 'all' | PartnerSectionKey;
-export type PartnerGroupName = 'FIE Group' | 'Sanjay Ghodawat Group';
+export type PartnerGroupName = 'FIE Group';
 
 export interface PlacementPartnerInput {
   name: string;
@@ -81,10 +81,7 @@ export const PARTNER_SECTION_TABS: readonly PartnerFilterSectionKey[] = [
   'packaging',
 ];
 
-export const PARTNER_GROUPS: readonly PartnerGroupName[] = [
-  'FIE Group',
-  'Sanjay Ghodawat Group',
-];
+export const PARTNER_GROUPS: readonly PartnerGroupName[] = ['FIE Group'];
 
 export function slugifyPartnerId(name: string): string {
   return name
@@ -224,7 +221,6 @@ const RAW_PARTNERS: PlacementPartnerInput[] = [
   {
     name: 'Shrenik Industries',
     place: 'Majale',
-    group: 'Sanjay Ghodawat Group',
     sections: ['mechanical'],
   },
   {

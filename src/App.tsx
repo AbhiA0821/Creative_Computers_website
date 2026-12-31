@@ -204,7 +204,9 @@ const AnimatedRoutes: React.FC = () => {
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/enquiry" element={<EnquiryPage />} />
               <Route path="/online-tests" element={<OnlineTestsPage />} />
+              <Route path="/test" element={<Navigate to="/online-tests" replace />} />
               <Route path="/test/:testId" element={<ProctoredTestPage />} />
+              <Route path="/admin" element={<Navigate to="/admin/tests" replace />} />
               <Route path="/admin/tests" element={<AdminTestsPage />} />
               <Route path="/my-report" element={<MyReportPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />

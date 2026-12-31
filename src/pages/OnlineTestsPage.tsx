@@ -39,7 +39,7 @@ const OnlineTestsPage: React.FC = () => {
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-          {ONLINE_TESTS.map((test) => {
+          {ONLINE_TESTS.filter((test) => test.isActive).map((test) => {
             const isProctored = test.mode === 'proctored';
             return (
               <article

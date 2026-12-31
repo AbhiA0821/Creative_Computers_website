@@ -211,6 +211,7 @@ export const AdminSpeakingTab: React.FC<AdminSpeakingTabProps> = ({
   const [saveMessage, setSaveMessage] = useState('');
 
   const [confirmDeleteRecordings, setConfirmDeleteRecordings] = useState(false);
+  const [confirmDeleteAttemptId, setConfirmDeleteAttemptId] = useState<string | null>(null);
   const [deletingRecordings, setDeletingRecordings] = useState(false);
 
   const loadAttempts = async () => {
@@ -371,6 +372,22 @@ export const AdminSpeakingTab: React.FC<AdminSpeakingTabProps> = ({
     }
   };
 
+  const handleDeleteAttemptRecordingsNow = async () => {
+    if (!confirmDeleteAttemptId) return;
+    setDeletingRecordings(true);
+    setError('');
+    try {
+      const res = await adminDeleteAttemptRecordings(adminKey, confirmDeleteAttemptId);
+      setSaveMessage(`Deleted ${res.deletedCount} recording(s) for attempt ${confirmDeleteAttemptId}.`);
+      setConfirmDeleteAttemptId(null);
+      await loadAttempts();
+    } catch (err: any) {
+      setError(err?.message || 'Failed to delete attempt recordings.');
+    } finally {
+      setDeletingRecordings(false);
+    }
+  };
+
   if (loading) {
     return (
       <div className="rounded-2xl bg-white border border-[#0B5FB5]/15 p-10 text-center">
@@ -522,8 +539,20 @@ export const AdminSpeakingTab: React.FC<AdminSpeakingTabProps> = ({
                   </h3>
                   <p className="text-xs text-[#475569]">{selectedAttempt.testTitle}</p>
                 </div>
-                <div className="rounded-xl bg-[#0A1A3F] text-white px-4 py-2 text-xs font-bold">
-                  Overall: {overallSpeakingScore} / 5 • {overallLevel}
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="rounded-xl bg-[#0A1A3F] text-white px-4 py-2 text-xs font-bold">
+                    Overall: {overallSpeakingScore} / 5 • {overallLevel}
+                  </div>
+                  {selectedAttempt.recordings.some((r) => !r.deleted) && (
+                    <button
+                      type="button"
+                      onClick={() => setConfirmDeleteAttemptId(selectedAttempt.attemptId)}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-red-50 border border-red-200 text-xs font-semibold text-[#A1201D] hover:bg-red-100"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      <span>Delete Clips</span>
+                    </button>
+                  )}
                 </div>
               </div>
 
@@ -653,6 +682,45 @@ export const AdminSpeakingTab: React.FC<AdminSpeakingTabProps> = ({
           )}
         </div>
       </div>
+
+      {/* Delete Single Attempt Recordings Confirmation Dialog */}
+      {confirmDeleteAttemptId && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 bg-[#061230]/75 flex items-center justify-center p-4"
+        >
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl">
+            <div className="flex items-center gap-2 text-[#A1201D]">
+              <AlertTriangle className="w-6 h-6" />
+              <h3 className="font-heading text-lg font-bold">Delete Attempt Audio Clips?</h3>
+            </div>
+            <p className="text-sm text-[#334766]">
+              This deletes stored speaking recordings for attempt{' '}
+              <strong className="font-mono text-xs">{confirmDeleteAttemptId}</strong> while
+              preserving written scores and staff rubric comments.
+            </p>
+            <div className="flex justify-end gap-2.5">
+              <button
+                type="button"
+                disabled={deletingRecordings}
+                onClick={() => setConfirmDeleteAttemptId(null)}
+                className="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-[#0A1A3F]"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={deletingRecordings}
+                onClick={handleDeleteAttemptRecordingsNow}
+                className="px-4 py-2 rounded-xl btn-primary-red text-sm font-semibold"
+              >
+                {deletingRecordings ? 'Deleting...' : 'Confirm Delete'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Delete Recordings Confirmation Dialog */}
       {confirmDeleteRecordings && (

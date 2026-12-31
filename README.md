@@ -195,7 +195,7 @@ The site uses a single fixed navy-and-light design system defined in [`src/style
 
 1. Create a new Google Sheet with tabs:  
    `Tests`, `Questions`, `AnswerKey`, `Results`, `Violations`, `Recordings`, `SpeakingReviews` (plus optional `Retakes` and `Sessions` created automatically below).
-2. Open **Extensions > Apps Script**, paste the complete script below, and replace no secrets in code:
+2. Open **Extensions > Apps Script**, paste the complete script from [`apps-script/Code.gs.txt`](apps-script/Code.gs.txt) (also included below), and replace no secrets in code:
 3. Go to **Project Settings > Script Properties** and add **only one property**:
    - Property name: `ADMIN_KEY`
    - Value: your chosen strong administrator passcode
@@ -313,7 +313,7 @@ function getAnswerKeyMap(testId) {
   const rows = sh.getDataRange().getValues();
   const map = {};
   for (let i = 1; i < rows.length; i++) {
-    if (rows[i][0] === testId) {
+    if (String(rows[i][0]).trim() === String(testId).trim()) {
       map[rows[i][1]] = {
         rowIndex: i + 1,
         correctLetters: String(rows[i][2] || "")
@@ -555,7 +555,13 @@ function doPost(e) {
       const attemptId = sanitizeText(body.attemptId, 100);
       const startToken = String(body.startToken || "").trim();
       const taskNum = Number(body.taskNumber);
-      if (taskNum !== 1 && taskNum !== 2) {
+      if (!attemptId || !startToken) {
+        return jsonOut({
+          ok: false,
+          error: "attemptId and startToken are required.",
+        });
+      }
+      if (!Number.isInteger(taskNum) || (taskNum !== 1 && taskNum !== 2)) {
         return jsonOut({
           ok: false,
           error: "Invalid task number (must be 1 or 2).",
@@ -578,8 +584,8 @@ function doPost(e) {
       let validSession = false;
       for (let i = 1; i < sRows.length; i++) {
         if (
-          String(sRows[i][0]) === startToken &&
-          String(sRows[i][1]) === attemptId &&
+          String(sRows[i][0]).trim() === startToken &&
+          String(sRows[i][1]).trim() === attemptId &&
           String(sRows[i][7]) !== "true"
         ) {
           validSession = true;
@@ -608,7 +614,7 @@ function doPost(e) {
       const rRows = recSh.getDataRange().getValues();
       for (let i = 1; i < rRows.length; i++) {
         if (
-          String(rRows[i][1]) === attemptId &&
+          String(rRows[i][1]).trim() === attemptId &&
           Number(rRows[i][2]) === taskNum &&
           rRows[i][7] !== "Deleted"
         ) {
@@ -620,6 +626,9 @@ function doPost(e) {
       }
 
       const base64 = String(body.base64 || "");
+      if (!base64) {
+        return jsonOut({ ok: false, error: "Recording audio data is required." });
+      }
       if (Math.floor((base64.length * 3) / 4) > 3 * 1024 * 1024) {
         return jsonOut({ ok: false, error: "Clip exceeds 3 MB." });
       }
@@ -974,9 +983,11 @@ function doPost(e) {
     }
     if (action === "saveTest") {
       const incoming = body.test || {};
-      if (!incoming.id || !incoming.title) {
+      const testIdTrimmed = sanitizeText(incoming.id, 80);
+      if (!testIdTrimmed || !incoming.title) {
         return jsonOut({ ok: false, error: "Test ID and title are required." });
       }
+      incoming.id = testIdTrimmed;
       if (
         incoming.communication &&
         incoming.communication.tasks &&
@@ -1004,17 +1015,17 @@ function doPost(e) {
       // Remove all existing AnswerKey rows for this testId so edits never leave stale keys
       const keyRows = keySh.getDataRange().getValues();
       for (let i = keyRows.length - 1; i >= 1; i--) {
-        if (String(keyRows[i][0]) === String(incoming.id)) {
+        if (String(keyRows[i][0]).trim() === testIdTrimmed) {
           keySh.deleteRow(i + 1);
         }
       }
 
-      const existing = getTestRowMap()[incoming.id];
+      const existing = getTestRowMap()[testIdTrimmed];
       const nowIso = new Date().toISOString();
       const publicCopy = JSON.parse(JSON.stringify(incoming));
       publicCopy.questions = (incoming.questions || []).map(function (q) {
         keySh.appendRow([
-          incoming.id,
+          testIdTrimmed,
           q.id,
           (q.correctLetters || []).join(","),
           q.marks,
@@ -1338,6 +1349,10 @@ function doPost(e) {
       });
     }
     if (action === "saveEvaluation") {
+      const targetAttemptId = sanitizeText(body.attemptId, 100);
+      if (!targetAttemptId) {
+        return jsonOut({ ok: false, error: "attemptId is required." });
+      }
       const revSh = ensureSheet("SpeakingReviews", [
         "attemptId",
         "overallScore",
@@ -1386,7 +1401,7 @@ function doPost(e) {
       const revRows = revSh.getDataRange().getValues();
       let revRowIdx = -1;
       for (let i = 1; i < revRows.length; i++) {
-        if (String(revRows[i][0]) === String(body.attemptId)) {
+        if (String(revRows[i][0]).trim() === targetAttemptId) {
           revRowIdx = i + 1;
           break;
         }
@@ -1404,7 +1419,7 @@ function doPost(e) {
           ]);
       } else {
         revSh.appendRow([
-          body.attemptId,
+          targetAttemptId,
           evalObj.overallScore,
           evalObj.level,
           evalObj.reviewedAt,
@@ -1415,7 +1430,7 @@ function doPost(e) {
       const resSh = ensureSheet("Results");
       const rows = resSh.getDataRange().getValues();
       for (let i = 1; i < rows.length; i++) {
-        if (rows[i][0] === body.attemptId) {
+        if (String(rows[i][0]).trim() === targetAttemptId) {
           const rep = JSON.parse(rows[i][10]);
           rep.speaking = evalObj;
           resSh.getRange(i + 1, 11).setValue(JSON.stringify(rep));
@@ -1425,11 +1440,11 @@ function doPost(e) {
       return jsonOut({ ok: true, evaluation: evalObj });
     }
     if (action === "deleteAttemptRecordings") {
-      const targetAttemptId = String(body.attemptId || "").trim();
+      const targetAttemptId = sanitizeText(body.attemptId, 100);
       if (!targetAttemptId && body.confirmAll !== true) {
         return jsonOut({
           ok: false,
-          error: "confirmAll: true is required to delete all recordings.",
+          error: "attemptId or confirmAll: true is required to delete recordings.",
         });
       }
       const deletedCount = cleanupRecordingsInternal(
@@ -1551,13 +1566,18 @@ function cleanupRecordingsInternal(targetAttemptId, forceAll) {
     "createdAt",
     "retentionDays",
     "status",
+    "prompt",
+    "taskType",
   ]);
   const rows = sh.getDataRange().getValues();
   let count = 0;
   const now = Date.now();
   for (let i = 1; i < rows.length; i++) {
     if (rows[i][7] === "Deleted") continue;
-    if (targetAttemptId && String(rows[i][1]) !== String(targetAttemptId))
+    if (
+      targetAttemptId &&
+      String(rows[i][1]).trim() !== String(targetAttemptId).trim()
+    )
       continue;
     const days = Number(rows[i][6] || DEFAULT_RETENTION_DAYS);
     const createdMs = new Date(rows[i][5]).getTime();

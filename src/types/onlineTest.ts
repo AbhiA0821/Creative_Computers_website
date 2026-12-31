@@ -50,6 +50,7 @@ export interface OnlineTestDirectoryItem {
   subtitle: string;
   category: string;
   mode: TestMode;
+  isActive: boolean;
   durationMinutes: number;
   questionCount?: number;
   externalUrl?: string;

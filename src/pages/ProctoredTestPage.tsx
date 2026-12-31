@@ -7,6 +7,7 @@ import { ProctoredExamRunner } from '@/components/test/ProctoredExamRunner';
 import { TestRulesConsentStep } from '@/components/test/TestRulesConsentStep';
 import {
   fetchStudentTest,
+  getMissingTestEnvVars,
   isTestApiConfigured,
   isUsingDevMockApi,
   startStudentAttempt,
@@ -20,6 +21,7 @@ const ProctoredTestPage: React.FC = () => {
   const { testId = '' } = useParams<{ testId: string }>();
   const apiReady = isTestApiConfigured();
   const isDevMock = isUsingDevMockApi();
+  const missingEnvVars = getMissingTestEnvVars();
 
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
@@ -110,8 +112,21 @@ const ProctoredTestPage: React.FC = () => {
               Online Test Service Not Configured
             </h1>
             <p className="text-sm text-[#334766]">
-              The test server URL (<code>VITE_TEST_API_URL</code>) is not configured for this
-              environment. Please contact Creative Computers for assistance.
+              The following required environment variable is missing for this build:
+            </p>
+            <ul className="inline-flex flex-wrap justify-center gap-2 text-xs font-mono text-[#A1201D]">
+              {(missingEnvVars.length > 0 ? missingEnvVars : ['VITE_TEST_API_URL']).map((name) => (
+                <li
+                  key={name}
+                  className="px-3 py-1 rounded-lg bg-red-50 border border-red-200 font-semibold"
+                >
+                  {name}
+                </li>
+              ))}
+            </ul>
+            <p className="text-xs text-[#475569]">
+              Add it to your hosting environment settings (without committing secrets) and redeploy,
+              or contact Creative Computers for assistance.
             </p>
             <Link
               to="/"

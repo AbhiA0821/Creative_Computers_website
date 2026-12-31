@@ -1,11 +1,16 @@
 import React, { useState } from 'react';
 import { AlertTriangle, FileSearch, Loader2, ShieldCheck } from 'lucide-react';
 import { DetailedReportView } from '@/components/test/DetailedReportView';
-import { isTestApiConfigured, lookupStudentReport } from '@/services/testApi';
+import {
+  getMissingTestEnvVars,
+  isTestApiConfigured,
+  lookupStudentReport,
+} from '@/services/testApi';
 import { DetailedTestReport } from '@/types/onlineTest';
 
 const MyReportPage: React.FC = () => {
   const apiReady = isTestApiConfigured();
+  const missingEnvVars = getMissingTestEnvVars();
   const [phone, setPhone] = useState('');
   const [reportCode, setReportCode] = useState('');
   const [loading, setLoading] = useState(false);
@@ -60,7 +65,9 @@ const MyReportPage: React.FC = () => {
             <AlertTriangle className="w-8 h-8 text-[#D8403C] mx-auto" />
             <p className="font-bold text-[#0A1A3F]">Service Not Configured</p>
             <p className="text-sm text-[#334766]">
-              VITE_TEST_API_URL is missing. Contact Creative Computers to verify your result.
+              Missing environment variable:{' '}
+              <code>{(missingEnvVars[0] || 'VITE_TEST_API_URL')}</code>. Contact Creative Computers
+              to verify your result.
             </p>
           </div>
         ) : (

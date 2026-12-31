@@ -7,12 +7,13 @@ import { OnlineTestDirectoryItem } from '@/types/onlineTest';
  */
 export const ONLINE_TESTS: readonly OnlineTestDirectoryItem[] = [
   {
-    id: 'creative-aptitude-test',
+    id: 'creative-aptitude',
     title: 'Creative Computers Aptitude & Technical Test',
     subtitle:
       'Aptitude, English, Python & SQL written assessment followed by a 2-task staff-evaluated communication section.',
     category: 'Aptitude & Technical',
     mode: 'proctored',
+    isActive: true,
     durationMinutes: 30,
     questionCount: 18,
   },

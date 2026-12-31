@@ -254,10 +254,18 @@ export function devTestMockPlugin(): Plugin {
         } catch {}
       };
 
-      if (!tests.has('creative-aptitude-test')) {
+      const DEFAULT_TEST_ID = 'creative-aptitude';
+      if (!tests.has(DEFAULT_TEST_ID)) {
+        const legacy = tests.get('creative-aptitude-test');
+        if (legacy) {
+          tests.set(DEFAULT_TEST_ID, { ...legacy, id: DEFAULT_TEST_ID });
+          persistState();
+        }
+      }
+      if (!tests.has(DEFAULT_TEST_ID)) {
         const aptQuestions = loadAptitudeQuestionsFromDisk(rootDir);
-        tests.set('creative-aptitude-test', {
-          id: 'creative-aptitude-test',
+        tests.set(DEFAULT_TEST_ID, {
+          id: DEFAULT_TEST_ID,
           title: 'Creative Computers Aptitude & Technical Test',
           instructions: [
             'This assessment has 3 written sections (18 questions, 1 mark each) followed by a 2-task spoken communication section.',

@@ -22,6 +22,7 @@ import {
   adminListTests,
   adminSaveTest,
   adminSetTestStatus,
+  getMissingTestEnvVars,
   isTestApiConfigured,
 } from '@/services/testApi';
 import { AdminTestRecord, TestStatus } from '@/types/onlineTest';
@@ -34,6 +35,7 @@ const MAX_WRONG_ATTEMPTS = 5;
 
 const AdminTestsPage: React.FC = () => {
   const apiReady = isTestApiConfigured();
+  const missingEnvVars = getMissingTestEnvVars();
 
   // Passcode stored strictly in React state (never persisted)
   const [adminKey, setAdminKey] = useState('');
@@ -205,14 +207,28 @@ const AdminTestsPage: React.FC = () => {
   if (!apiReady) {
     return (
       <div className="pt-28 pb-20 min-h-screen">
-        <div className="site-container max-w-xl mx-auto rounded-2xl bg-white border border-red-200 p-8 text-center space-y-3 shadow-sm">
+        <div className="site-container max-w-xl mx-auto rounded-2xl bg-white border border-red-200 p-8 text-center space-y-4 shadow-sm">
           <AlertTriangle className="w-10 h-10 text-[#D8403C] mx-auto" />
           <h1 className="font-heading text-xl font-bold text-[#0A1A3F]">
             Test Admin Service Not Configured
           </h1>
           <p className="text-sm text-[#334766]">
-            Set <code>VITE_TEST_API_URL</code> to your Google Apps Script Web App URL in environment
-            settings to use Test Administration.
+            The following required environment variable is missing for this build:
+          </p>
+          <ul className="inline-flex flex-wrap justify-center gap-2 text-xs font-mono text-[#A1201D]">
+            {(missingEnvVars.length > 0 ? missingEnvVars : ['VITE_TEST_API_URL']).map((name) => (
+              <li
+                key={name}
+                className="px-3 py-1 rounded-lg bg-red-50 border border-red-200 font-semibold"
+              >
+                {name}
+              </li>
+            ))}
+          </ul>
+          <p className="text-xs text-[#475569]">
+            Set <code>VITE_TEST_API_URL</code> to your Google Apps Script Web App URL in
+            Cloudflare Pages / <code>.env</code> and rebuild (also ensure <code>ADMIN_KEY</code>{' '}
+            is configured in Apps Script Properties).
           </p>
         </div>
       </div>

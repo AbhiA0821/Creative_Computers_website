@@ -14,6 +14,16 @@ import {
 
 const CONFIGURED_URL = (siteConfig.onlineTests.apiEndpoint || '').trim();
 
+export const REQUIRED_TEST_ENV_VARS = ['VITE_TEST_API_URL'] as const;
+
+export function getMissingTestEnvVars(): string[] {
+  const missing: string[] = [];
+  if (!CONFIGURED_URL) {
+    missing.push('VITE_TEST_API_URL');
+  }
+  return missing;
+}
+
 export function getResolvedTestApiUrl(): string {
   if (CONFIGURED_URL) return CONFIGURED_URL;
   if (import.meta.env.DEV) return '/__dev_test_api';
@@ -307,10 +317,14 @@ export async function adminDeleteAttemptRecordings(
   attemptId?: string,
   confirmAll?: boolean
 ): Promise<{ deletedCount: number }> {
+  const cleanAttemptId = attemptId?.trim() || '';
+  if (!cleanAttemptId && confirmAll !== true) {
+    throw new TestApiError('Attempt ID or confirmAll: true is required to delete recordings.');
+  }
   return postAction({
     action: 'deleteAttemptRecordings',
     adminKey,
-    attemptId: attemptId || '',
+    ...(cleanAttemptId ? { attemptId: cleanAttemptId } : {}),
     confirmAll: Boolean(confirmAll),
   });
 }

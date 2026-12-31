@@ -8,7 +8,7 @@
 import http from 'node:http';
 
 const PORT = Number(process.env.PORT || 5000);
-const TO_EMAIL = process.env.VITE_ENQUIRY_TO_EMAIL || 'admissions@creativecomputers-ichalkaranji.example';
+const TO_EMAIL = process.env.VITE_ENQUIRY_TO_EMAIL || 'creativecomputers42@gmail.com';
 
 const server = http.createServer((req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');

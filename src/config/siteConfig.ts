@@ -72,49 +72,49 @@ export interface ContactEmailEntry {
 export const SHOW_EMAILS = true;
 export const PRIMARY_EMAIL_ID: ContactEmailId = 'info';
 
-// DUMMY ADDRESSES. Replace each address with the real one when the mailboxes exist, then set isPlaceholder to false.
+// Official institute contact emails
 export const CONTACT_EMAILS: ContactEmailEntry[] = [
   {
     id: 'info',
     label: 'General Enquiries',
-    address: 'info@creativecomputers.com',
+    address: 'creativecomputers42@gmail.com',
     purpose: 'General questions about Creative Computers',
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     id: 'admissions',
     label: 'Admissions',
-    address: 'admissions@creativecomputers.com',
+    address: 'creativecomputers42@gmail.com',
     purpose: 'Admission process and enrolment',
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     id: 'courses',
     label: 'Courses',
-    address: 'courses@creativecomputers.com',
+    address: 'creativecomputers42@gmail.com',
     purpose: 'Course content, duration and fees',
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     id: 'support',
     label: 'Student Support',
-    address: 'support@creativecomputers.com',
+    address: 'creativecomputers42@gmail.com',
     purpose: 'Help for current students',
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     id: 'careers',
     label: 'Careers',
-    address: 'careers@creativecomputers.com',
+    address: 'creativecomputers42@gmail.com',
     purpose: 'Jobs, training and placement partnerships',
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     id: 'admin',
     label: 'Administration',
-    address: 'admin@creativecomputers.com',
+    address: 'creativecomputers42@gmail.com',
     purpose: 'Official and administrative matters',
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
 ];
 
@@ -162,6 +162,8 @@ export const siteConfig = {
       'Fees are indicative and may change. Please contact us for the latest batch and fee details.',
   },
   contact: {
+    email: 'creativecomputers42@gmail.com',
+    emailHref: 'mailto:creativecomputers42@gmail.com',
     phoneDisplay: '+91 93725 55234',
     phoneHref: 'tel:+919372555234',
     whatsappHref: `https://wa.me/919372555234?text=${WHATSAPP_PREFILL_TEXT}`,

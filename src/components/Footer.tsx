@@ -29,8 +29,15 @@ export const Footer: React.FC = () => {
   const footerSummary = getFooterAboutSummary();
   const infoEmail = getContactEmailById('info');
   const admissionsEmail = getContactEmailById('admissions');
+  const seenAddresses = new Set<string>();
   const footerEmails = [infoEmail, admissionsEmail].filter(
-    (entry): entry is NonNullable<typeof entry> => Boolean(entry)
+    (entry): entry is NonNullable<typeof entry> => {
+      if (!entry) return false;
+      const addr = entry.address.trim().toLowerCase();
+      if (!addr || seenAddresses.has(addr)) return false;
+      seenAddresses.add(addr);
+      return true;
+    }
   );
 
   const socialItems = [

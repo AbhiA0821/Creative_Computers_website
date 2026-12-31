@@ -19,6 +19,7 @@ import { FaInstagram, FaLinkedin, FaWhatsapp, FaYoutube } from 'react-icons/fa';
 import {
   ContactEmailId,
   buildDepartmentMailtoHref,
+  getPrimaryContactEmail,
   getVisibleContactEmails,
   siteConfig,
 } from '@/config/siteConfig';
@@ -55,6 +56,11 @@ const ContactPage: React.FC = () => {
   const stagger = isDesktop ? MOTION_STAGGER.cards : MOTION_STAGGER.cardsMobile;
 
   const visibleEmails = getVisibleContactEmails();
+  const primaryEmail = getPrimaryContactEmail();
+  const primaryEmailHref = primaryEmail
+    ? buildDepartmentMailtoHref(primaryEmail)
+    : siteConfig.contact.emailHref;
+  const primaryEmailAddress = primaryEmail?.address ?? siteConfig.contact.email;
 
   const handleCopyEmail = async (id: string, address: string) => {
     try {
@@ -189,6 +195,23 @@ const ContactPage: React.FC = () => {
               </div>
 
               <div className="flex items-start gap-3.5">
+                <div className="p-2.5 rounded-xl bg-[#0B5FB5]/10 border border-[#0B5FB5]/25 shrink-0">
+                  <Mail className="w-5 h-5 text-[#0B5FB5]" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#0B5FB5]">
+                    Email
+                  </p>
+                  <a
+                    href={primaryEmailHref}
+                    className="text-sm sm:text-base font-bold text-[#0A1A3F] hover:text-[#0B5FB5] transition-colors break-all"
+                  >
+                    {primaryEmailAddress}
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3.5">
                 <div className="p-2.5 rounded-xl bg-[#D8403C]/12 border border-[#D8403C]/30 shrink-0">
                   <Clock className="w-5 h-5 text-[#D8403C]" />
                 </div>
@@ -219,6 +242,14 @@ const ContactPage: React.FC = () => {
               >
                 <FaWhatsapp className="w-5 h-5" />
                 <span>WhatsApp Us</span>
+              </a>
+              <a
+                href={primaryEmailHref}
+                aria-label={`Email Creative Computers (${primaryEmailAddress})`}
+                className="sm:col-span-2 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-[12px] bg-[#0B5FB5] hover:bg-[#094d94] text-white text-sm font-semibold shadow-lg transition-transform hover:-translate-y-0.5"
+              >
+                <Mail className="w-4 h-4" />
+                <span>Email Us ({primaryEmailAddress})</span>
               </a>
             </div>
           </div>

@@ -212,6 +212,7 @@ export const ClipImageReveal: React.FC<ClipImageRevealProps> = ({
           width={width}
           height={height}
           loading={loading}
+          decoding="async"
           className={imgClassName}
         />
       </m.div>

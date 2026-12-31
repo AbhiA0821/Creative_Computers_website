@@ -494,10 +494,11 @@ const AboutPage: React.FC = () => {
             <div className="lg:col-span-5">
               <img
                 src="/assets/site/ai-robotic-manufacturing-cell.webp"
-                alt="AI-Enabled Smart Manufacturing Diagram"
+                alt="AI-enabled smart manufacturing and robotic CNC cell at Creative Computers, Ichalkaranji"
                 width={789}
                 height={504}
                 loading="lazy"
+                decoding="async"
                 className="w-full h-44 object-cover rounded-xl border border-white/15"
               />
             </div>
@@ -650,9 +651,10 @@ const AboutPage: React.FC = () => {
                 <div className="relative overflow-hidden">
                   <ClipImageReveal
                     src={fac.src}
-                    alt={fac.title}
+                    alt={`${fac.title} at Creative Computers, Ichalkaranji`}
                     width={fac.w}
                     height={fac.h}
+                    loading="lazy"
                     imgClassName="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#061230]/75 via-transparent to-transparent" />

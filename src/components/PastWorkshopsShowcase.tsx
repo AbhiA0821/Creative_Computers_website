@@ -53,8 +53,9 @@ export const PastWorkshopsShowcase: React.FC<PastWorkshopsShowcaseProps> = ({
                   <div className="relative aspect-[3/2] overflow-hidden bg-[#061230]">
                     <img
                       src={ws.coverImage}
-                      alt={ws.title}
+                      alt={`${ws.title} — ${ws.collegeOrOrganization}, ${ws.place}`}
                       loading="lazy"
+                      decoding="async"
                       style={
                         cropPct > 0
                           ? {

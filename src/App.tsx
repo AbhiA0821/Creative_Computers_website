@@ -13,6 +13,7 @@ import {
 } from '@/config/siteConfig';
 import { getCeoProfile } from '@/data/ceoProfile';
 import { SERVICE_AREAS } from '@/data/aboutContent';
+import { getWorkshopById } from '@/data/pastWorkshops';
 import { useIsDesktop, useReducedMotion } from '@/hooks/useReducedMotion';
 import { CursorGlow, MOTION_DURATION, MOTION_EASE, makePageTransitionVariant } from '@/motion';
 
@@ -38,39 +39,47 @@ const ProctoredTestPage = React.lazy(() => import('@/pages/ProctoredTestPage'));
 const AdminTestsPage = React.lazy(() => import('@/pages/AdminTestsPage'));
 const MyReportPage = React.lazy(() => import('@/pages/MyReportPage'));
 
+const SITE_ORIGIN = 'https://creativein6.in';
+
 const ROUTE_TITLES: Record<string, string> = {
-  '/': 'Creative Computers | Master in Training & Placement — CAD/CAM, CNC/VMC & AI',
+  '/': 'Creative Computers, Ichalkaranji | CAD, CAM, CAE, CNC & AI Courses',
   '/about': 'About Us | Creative Computers Ichalkaranji',
   '/courses': 'Our Courses & Services | Creative Computers Ichalkaranji',
   '/placement-partners': 'Placement Partners | Creative Computers Ichalkaranji',
   '/alumni': 'Our Alumni | Creative Computers Ichalkaranji',
   '/gallery': 'Gallery | Creative Computers Lab & Showcase',
   '/workshops': 'Workshops Conducted | Creative Computers',
-  '/contact': 'Contact Us | Mahasatta Chowk, Ichalkaranji',
-  '/enquiry': 'Enquiry & Admissions | Creative Computers',
-  '/online-tests': 'Online Tests | Creative Computers',
+  '/contact': 'Contact Us | Creative Computers, Mahasatta Chowk, Ichalkaranji',
+  '/enquiry': 'Enquiry & Admissions | Creative Computers Ichalkaranji',
+  '/online-tests': 'Online Tests & Assessments | Creative Computers',
   '/admin/tests': 'Test Administration | Creative Computers',
   '/my-report': 'My Evaluation Report | Creative Computers',
 };
 
 const ROUTE_DESCRIPTIONS: Record<string, string> = {
-  '/': 'Creative Computers, Ichalkaranji (Since 1999) — Master in Training & Placement. Industry-ready training in CAD Mechanical, Sheet Metal, Civil, Interior, Electrical, Textile, Packaging, SketchUp V-Ray, CAM, CNC/VMC/HMC, CAE & AI-Assisted Smart Manufacturing.',
+  '/': 'Creative Computers in Ichalkaranji (Since 1999) — Training & placement in CAD, CAM, CAE, CNC/VMC/HMC programming, Mechanical, Civil, Interior, Electrical, Textile, Packaging & SketchUp V-Ray.',
   '/about':
     'Since 1999, Creative Computers in Ichalkaranji provides Total Solutions across CAD/CAM, CNC training, consultancy, job placement, and technical courseware.',
   '/courses':
     'Explore all 12 engineering courses and standard fees at Creative Computers, Ichalkaranji: CAD Mechanical, Sheet Metal, Civil, Interior, Electrical, Textile, Packaging, SketchUp V-Ray, CAM, CNC/VMC/HMC, CAE & AI Smart Manufacturing.',
   '/placement-partners':
-    'Explore industries, engineering consultants, and civil design firms Creative Computers works with across Major Clients, Mechanical, and Civil sections.',
+    'Explore industries, engineering consultants, and civil design firms Creative Computers partners with across Major Clients, Mechanical, Civil, and Packaging sections.',
   '/alumni':
-    'Meet the students who learned CAD, CAM, CAE, CNC/VMC/HMC, and AI-assisted manufacturing with Creative Computers in Ichalkaranji.',
+    'Meet verified Creative Computers alumni trained in CAD, CAM, CAE, CNC/VMC/HMC, and AI-assisted manufacturing across Ichalkaranji, Pune, Kolhapur, and Sangli.',
   '/gallery':
-    'Photos from Creative Computers practical CAD/CAM labs, industrial visits, and training sessions in Ichalkaranji.',
+    'Photos from Creative Computers practical CAD/CAM labs, industrial visits, certifications, and training sessions in Ichalkaranji.',
   '/workshops':
-    'Hands-on CAD/CAM and CNC workshops conducted by Creative Computers at engineering colleges and institutes.',
+    'Hands-on CAD/CAM, SolidWorks, 3D Max, and CNC/VMC workshops conducted by Creative Computers at engineering colleges and institutes.',
   '/contact':
     'Visit Creative Computers at Mahasatta Chowk, Ichalkaranji, Maharashtra, India, or call +91 93725 55234.',
   '/enquiry':
-    'Enquire online for CAD/CAM, CNC/VMC/HMC, CAE, and AI-enabled engineering training admissions at Creative Computers.',
+    'Enquire online for CAD, CAM, CAE, CNC/VMC/HMC, and AI-assisted engineering courses at Creative Computers, Ichalkaranji.',
+  '/online-tests':
+    'Take Creative Computers aptitude and technical online assessments or check your submitted evaluation report.',
+  '/admin/tests':
+    'Test administration portal for managing Creative Computers online assessments and candidate evaluations.',
+  '/my-report':
+    'View your Creative Computers assessment evaluation report using your registered mobile number and report code.',
 };
 
 const PageLoader: React.FC = () => (
@@ -89,33 +98,57 @@ const AnimatedRoutes: React.FC = () => {
   const pageVariants = makePageTransitionVariant(reducedMotion);
 
   useEffect(() => {
-    document.title =
-      ROUTE_TITLES[location.pathname] ||
-      (location.pathname.startsWith('/workshops/')
+    const pathname = location.pathname;
+    const workshopId = pathname.startsWith('/workshops/')
+      ? decodeURIComponent(pathname.slice('/workshops/'.length))
+      : undefined;
+    const matchedWorkshop = workshopId ? getWorkshopById(workshopId) : undefined;
+
+    const nextTitle =
+      ROUTE_TITLES[pathname] ||
+      (matchedWorkshop
+        ? `${matchedWorkshop.title} | Creative Computers`
+        : pathname.startsWith('/workshops/')
         ? 'Workshop Details | Creative Computers'
-        : location.pathname.startsWith('/test/')
-        ? 'Protected Assessment | Creative Computers'
-        : 'Creative Computers | Master in Training & Placement');
+        : pathname.startsWith('/test/')
+        ? 'Online Assessment | Creative Computers'
+        : ROUTE_TITLES['/']);
 
-    const descMeta = document.querySelector('meta[name="description"]');
-    if (descMeta) {
-      const nextDesc = ROUTE_DESCRIPTIONS[location.pathname] || ROUTE_DESCRIPTIONS['/'];
-      descMeta.setAttribute('content', nextDesc);
+    const nextDesc =
+      ROUTE_DESCRIPTIONS[pathname] ||
+      (matchedWorkshop
+        ? `${matchedWorkshop.description} Conducted by Creative Computers (${matchedWorkshop.collegeOrOrganization}, ${matchedWorkshop.place}).`
+        : pathname.startsWith('/workshops/')
+        ? 'Workshop gallery, topics covered, and event details from Creative Computers.'
+        : pathname.startsWith('/test/')
+        ? 'Complete your scheduled technical and aptitude assessment on the Creative Computers testing portal.'
+        : ROUTE_DESCRIPTIONS['/']);
+
+    document.title = nextTitle;
+
+    const canonicalUrl = `${SITE_ORIGIN}${pathname === '/' ? '/' : pathname}`;
+    let canonicalLink = document.querySelector('link[rel="canonical"]');
+    if (!canonicalLink) {
+      canonicalLink = document.createElement('link');
+      canonicalLink.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalLink);
     }
+    canonicalLink.setAttribute('href', canonicalUrl);
 
-    const isNoIndexRoute =
-      location.pathname.startsWith('/admin') ||
-      location.pathname.startsWith('/test/') ||
-      location.pathname === '/my-report';
-    let robotsMeta = document.querySelector('meta[name="robots"]');
-    if (isNoIndexRoute) {
-      if (!robotsMeta) {
-        robotsMeta = document.createElement('meta');
-        robotsMeta.setAttribute('name', 'robots');
-        document.head.appendChild(robotsMeta);
-      }
-      robotsMeta.setAttribute('content', 'noindex, nofollow');
-    } else if (robotsMeta) {
+    const setMetaContent = (selector: string, content: string) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute('content', content);
+    };
+
+    setMetaContent('meta[name="description"]', nextDesc);
+    setMetaContent('meta[property="og:url"]', canonicalUrl);
+    setMetaContent('meta[property="og:title"]', nextTitle);
+    setMetaContent('meta[property="og:description"]', nextDesc);
+    setMetaContent('meta[name="twitter:title"]', nextTitle);
+    setMetaContent('meta[name="twitter:description"]', nextDesc);
+
+    const robotsMeta = document.querySelector('meta[name="robots"]');
+    if (robotsMeta) {
       robotsMeta.remove();
     }
   }, [location.pathname]);
@@ -244,8 +277,14 @@ export function App() {
         schema.address.streetAddress = streetAddress;
         schema.address.addressLocality = addressLocality;
       }
+      schema.url = SITE_ORIGIN;
+      schema['@id'] = `${SITE_ORIGIN}/#organization`;
+      schema.telephone = siteConfig.contact.phoneDisplay;
       schema.openingHours = schema.openingHours || 'Mo-Sa 09:00-20:00';
       schema.areaServed = [...SERVICE_AREAS];
+      schema.sameAs = Object.values(siteConfig.socials).filter(
+        (u) => typeof u === 'string' && u.trim().length > 0
+      );
       schema.founder = {
         '@type': 'Person',
         name: ceo.name,

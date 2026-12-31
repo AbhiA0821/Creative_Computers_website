@@ -15,7 +15,20 @@ export interface HomeBannerSlide {
  */
 export const HOME_BANNER_OVERRIDES: Partial<
   Record<number, { alt?: string; href?: string }>
-> = {};
+> = {
+  1: {
+    alt: 'Creative Computers, Ichalkaranji — CNC, VMC, HMC, CAD/CAM, Mechanical, AI and Automation, and Robotics training banner',
+  },
+  2: {
+    alt: 'Creative Computers, Ichalkaranji — Build your career in design and technology with CAD/CAM, Mechanical, and Robotics courses',
+  },
+  3: {
+    alt: 'Creative Computers, Ichalkaranji — CNC, VMC, HMC job-ready training with hands-on practice and placement support',
+  },
+  4: {
+    alt: 'Creative Computers, Ichalkaranji — AI Design and Technology courses at Mahasatta Chowk, Ichalkaranji',
+  },
+};
 
 export const EXPECTED_HOME_BANNER_COUNT = 5;
 export const MAX_HOME_BANNER_BYTES = 300 * 1024;

@@ -129,7 +129,11 @@ const AlumnusCard: React.FC<{
             <div className="h-full aspect-[4/5] rounded-[12px] overflow-hidden bg-white border border-[#0B5FB5]/12 shadow-sm">
               <img
                 src={alumnus.resolvedPhotoSrc}
-                alt={alumnus.name}
+                alt={
+                  [alumnus.name, alumnus.currentRole, alumnus.company, alumnus.place]
+                    .filter(Boolean)
+                    .join(' — ') || alumnus.name
+                }
                 loading={index < 4 ? 'eager' : 'lazy'}
                 decoding="async"
                 className="w-full h-full object-cover object-top"

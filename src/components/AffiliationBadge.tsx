@@ -23,7 +23,9 @@ const LogoMark: React.FC<{
       {logoSrc ? (
         <img
           src={logoSrc}
-          alt={AICPE_AFFILIATION.shortName}
+          alt={`${AICPE_AFFILIATION.fullName} (${AICPE_AFFILIATION.shortName}) badge`}
+          loading="eager"
+          decoding="async"
           onLoad={onLogoLoad}
           onError={onLogoError}
           className={`w-auto object-contain ${compact ? 'max-h-[22px]' : 'max-h-[32px]'}`}

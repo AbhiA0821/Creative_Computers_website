@@ -201,7 +201,13 @@ export const AlumniDetailModal: React.FC<AlumniDetailModalProps> = ({ alumnus, o
                   {alumnus.resolvedPhotoSrc ? (
                     <img
                       src={alumnus.resolvedPhotoSrc}
-                      alt={alumnus.name}
+                      alt={
+                        [alumnus.name, alumnus.currentRole, alumnus.company, alumnus.place]
+                          .filter(Boolean)
+                          .join(' — ') || alumnus.name
+                      }
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover object-top"
                     />
                   ) : (

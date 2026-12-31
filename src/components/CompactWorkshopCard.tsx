@@ -96,7 +96,7 @@ export const CompactWorkshopCard: React.FC<CompactWorkshopCardProps> = ({
             >
               <img
                 src={workshop.coverImage}
-                alt={workshop.title}
+                alt={`${workshop.title} — ${workshop.collegeOrOrganization}, ${workshop.place}`}
                 loading={index < 3 ? 'eager' : 'lazy'}
                 decoding="async"
                 ref={(el) => {

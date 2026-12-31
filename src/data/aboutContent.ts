@@ -47,7 +47,7 @@ export const SERVICE_AREAS: readonly string[] = [
   'Yadrav',
   'Hatkanangale',
   'Tardal',
-  'Atigrah',
+  'Atigre',
   'Majale',
   'Miraj',
   'Kurundwad',

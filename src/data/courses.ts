@@ -169,13 +169,13 @@ export const COURSES: CourseItem[] = [
     needsReview: true,
     level: 'Specialized (Ichalkaranji Industry)',
     shortDesc:
-      'Tailored for Ichalkaranji’s textile hub — weave structure CAD, jacquard/dobby graph design, repeat patterns, and fabric simulation.',
+      'Tailored for Ichalkaranji’s textile hub — weave structure CAD, Jacquard/Dobby graph design, repeat patterns, and fabric simulation.',
     aiIntegration: 'AI color-way generation & automated repeat pattern synthesis.',
     tools: ['Textile CAD Suites', 'Weave & Jacquard Graphs', 'Print Repeat Tools'],
     outcomes: [
-      'Design dobby, jacquard, shirting, suiting, and saree weave patterns',
+      'Design Dobby, Jacquard, shirting, suiting, and saree weave patterns',
       'Simulate yarn counts, reed/pick density, and color-ways digitally',
-      'Export production-ready loom punch/electronic jacquard files',
+      'Export production-ready loom punch/electronic Jacquard files',
     ],
     modules: [
       'Textile Weave Structures & Yarn Calculations',

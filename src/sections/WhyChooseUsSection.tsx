@@ -61,6 +61,7 @@ export const WhyChooseUsSection: React.FC = () => {
                 alt="AI-Enabled Smart Manufacturing robotic cell and CNC workstation"
                 width={789}
                 height={504}
+                loading="lazy"
                 parallax
                 imgClassName="w-full h-60 object-cover transition-transform duration-500 group-hover:scale-105"
               />

@@ -125,13 +125,13 @@ const RAW_WORKSHOPS: PastWorkshopEntry[] = [
   }),
   buildEntry({
     id: 'sanjayghodawat-atigrah-2023',
-    title: 'Training Workshop at Sanjay Ghodawat University, Atigrah',
+    title: 'Training Workshop at Sanjay Ghodawat University, Atigre',
     collegeOrOrganization: 'Sanjay Ghodawat University',
-    place: 'Atigrah',
+    place: 'Atigre',
     date: '2023',
     topic: 'Training Workshop',
     description:
-      'Creative Computers conducted a technical training workshop for engineering learners at Sanjay Ghodawat University, Atigrah in 2023.',
+      'Creative Computers conducted a technical training workshop for engineering learners at Sanjay Ghodawat University, Atigre in 2023.',
     featured: true,
     needsReview: true,
   }),

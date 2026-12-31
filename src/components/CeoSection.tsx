@@ -275,7 +275,7 @@ export const CeoSection: React.FC<CeoSectionProps> = ({ compact = false }) => {
                         alt={`${profile.name} — ${profile.title}`}
                         width={frameDims.width}
                         height={frameDims.height}
-                        loading="eager"
+                        loading="lazy"
                         decoding="async"
                         ref={(el) => {
                           if (
@@ -595,6 +595,7 @@ export const CeoSection: React.FC<CeoSectionProps> = ({ compact = false }) => {
                       src={photo.src}
                       alt={photo.alt}
                       loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover object-[50%_20%] transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                     <span
